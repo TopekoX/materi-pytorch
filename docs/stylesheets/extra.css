@@ -53,3 +53,48 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Sidebar: chapter (top-level group) titles bold, sub-chapters regular */
+.md-nav--primary > .md-nav__list > .md-nav__item--nested > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item--nested > label.md-nav__link {
+  font-weight: 700;
+}
+.md-nav--primary .md-nav__item .md-nav__item .md-nav__link {
+  font-weight: 400;
+}
+
+/* Slide-style illustrations (light card, theme-aware text) */
+.md-typeset .slide {
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #d5dbe5;
+  border-radius: 0.6rem;
+  padding: 1.6rem 2rem;
+  margin: 1.2rem 0;
+  line-height: 1.5;
+}
+.md-typeset .slide h3 {
+  color: #1f2937;
+  margin: 0 0 1rem;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+.md-typeset .slide ul {
+  margin: 0;
+}
+.md-typeset .slide li {
+  margin-bottom: 0.7rem;
+}
+.md-typeset .slide .hl {
+  color: #0b7a5c;
+  font-weight: 700;
+}
+.md-typeset .slide .blue {
+  color: #1565c0;
+  font-weight: 700;
+}
+.md-typeset .slide .note {
+  font-style: italic;
+  font-size: 0.85em;
+  opacity: 0.85;
+}

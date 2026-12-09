@@ -1,45 +1,79 @@
-# Getting Started
+# Prasyarat
 
-## Learning objectives
+Sebelum mulai belajar PyTorch, pastikan hal-hal berikut sudah siap.
 
-- Create a virtual environment and install dependencies.
-- Preview the site locally.
-- Build it with strict link checking.
+## Pengetahuan dasar
 
-## Steps
+- **Python**: fungsi, class, list/dict, *list comprehension*, dan dasar OOP.
+- **NumPy**: membuat dan memanipulasi array, *indexing*, *slicing*, *broadcasting*.
+- **Matematika dasar**:
+    - Aljabar linear: vektor, matriks, perkalian matriks.
+    - Kalkulus: turunan dan *chain rule* (dasar dari *backpropagation*).
+    - Probabilitas dan statistika dasar: rata-rata, varians, distribusi.
+- **Konsep machine learning** (membantu, tidak wajib): data latih/uji, *overfitting*, *loss function*.
 
-=== "Windows (PowerShell)"
+!!! tip "Belum menguasai semuanya?"
+    Tidak masalah. Konsep matematika akan diperkenalkan seperlunya saat dibutuhkan.
+
+## Perangkat
+
+| Kebutuhan | Keterangan |
+| --- | --- |
+| Python | Versi 3.9 atau lebih baru (cek versi yang didukung di [pytorch.org](https://pytorch.org/get-started/locally/)) |
+| `pip` / `venv` | Untuk membuat lingkungan terisolasi |
+| Editor | VS Code, PyCharm, atau Jupyter Notebook |
+| GPU (opsional) | GPU NVIDIA dengan CUDA mempercepat training, tetapi CPU sudah cukup untuk materi awal |
+
+## Menyiapkan lingkungan
+
+Pilih salah satu: `venv` (bawaan Python) atau Conda.
+
+=== "venv (Windows)"
 
     ```powershell
     python -m venv .venv
     .venv\Scripts\Activate.ps1
-    pip install -r requirements.txt
-    mkdocs serve
+    pip install torch
     ```
 
-=== "macOS / Linux"
+=== "venv (macOS / Linux)"
 
     ```bash
     python3 -m venv .venv
     source .venv/bin/activate
-    pip install -r requirements.txt
-    mkdocs serve
+    pip install torch
     ```
 
-Open <http://127.0.0.1:8000>. Pages reload as you save.
+=== "Conda"
 
-!!! note "Network access"
-    Equations are rendered by MathJax loaded from a CDN, so a network
-    connection is needed for math to display.
+    Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) atau Anaconda terlebih dahulu, lalu:
 
-## Build
+    ```bash
+    conda create -n belajar-pytorch python=3.11
+    conda activate belajar-pytorch
+    pip install torch
+    ```
 
-```bash
-mkdocs build --strict
+    Untuk keluar dari environment: `conda deactivate`.
+
+!!! note "Varian GPU"
+    Untuk versi CUDA tertentu, gunakan perintah instalasi dari
+    [pytorch.org/get-started/locally](https://pytorch.org/get-started/locally/).
+
+## Verifikasi instalasi
+
+```python
+import torch
+
+print(torch.__version__)
+print(torch.rand(2, 3))
+print("CUDA tersedia:", torch.cuda.is_available())
 ```
 
-The output goes to `site/`. `--strict` turns broken links and warnings into errors.
+Jika tidak ada error dan tensor tercetak, lingkungan sudah siap.
 
-## Summary
+## Ringkasan
 
-Install, `mkdocs serve` to preview, `mkdocs build --strict` to verify.
+- Kuasai dasar Python, NumPy, dan matematika.
+- Siapkan Python dan virtual environment.
+- Install PyTorch dan verifikasi dengan `import torch`.
