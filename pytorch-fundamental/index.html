@@ -1340,6 +1340,108 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#isi-bab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Isi bab
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Isi bab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pengantar-machine-learning-dan-deep-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pengantar machine learning dan deep learning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengenal-pytorch-dan-persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengenal PyTorch dan persiapan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#membuat-tensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Membuat tensor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operasi-pada-tensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operasi pada tensor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengubah-bentuk-dan-mengakses-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengubah bentuk dan mengakses data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numpy-reproducibility-dan-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NumPy, reproducibility, dan GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#penutup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Penutup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1404,7 +1506,67 @@
 
 
 <h1 id="pytorch-fundamental">PyTorch Fundamental<a class="headerlink" href="#pytorch-fundamental" title="Permanent link">&para;</a></h1>
-<p>Materi akan ditambahkan.</p>
+<p>Bab ini membahas dasar-dasar PyTorch: dari mengapa machine learning dan deep learning dipakai, sampai
+bekerja dengan <strong>tensor</strong>, blok bangunan utama PyTorch, termasuk di GPU. Konsep di sini dipakai terus di bab-bab berikutnya.</p>
+<h2 id="isi-bab">Isi bab<a class="headerlink" href="#isi-bab" title="Permanent link">&para;</a></h2>
+<h3 id="pengantar-machine-learning-dan-deep-learning">Pengantar machine learning dan deep learning<a class="headerlink" href="#pengantar-machine-learning-dan-deep-learning" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="kenapa-ml/">Kenapa Pakai ML</a></li>
+<li><a href="kegunaan-deep-learning/">Kegunaan Deep Learning</a></li>
+<li><a href="ml-vs-deep-learning/">ML vs Deep Learning</a></li>
+<li><a href="anatomi-neural-network/">Anatomi Neural Network</a></li>
+<li><a href="paradigma-belajar/">Paradigma Belajar</a></li>
+<li><a href="contoh-penggunaan-dl/">Contoh Penggunaan DL</a></li>
+</ol>
+<h3 id="mengenal-pytorch-dan-persiapan">Mengenal PyTorch dan persiapan<a class="headerlink" href="#mengenal-pytorch-dan-persiapan" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="apa-itu-pytorch/">Apa itu PyTorch</a></li>
+<li><a href="apa-itu-tensor/">Apa itu Tensor</a></li>
+<li><a href="cakupan-pytorch/">Cakupan PyTorch</a></li>
+<li><a href="cara-belajar/">Cara Belajar</a></li>
+<li><a href="sumber-belajar/">Sumber Belajar</a></li>
+<li><a href="setup-colab/">Setup Google Colab</a></li>
+</ol>
+<h3 id="membuat-tensor">Membuat tensor<a class="headerlink" href="#membuat-tensor" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="pengenalan-tensor/">Pengenalan Tensor</a></li>
+<li><a href="tensor-acak/">Tensor Acak</a></li>
+<li><a href="tensor-zeros-ones/">Tensor Zeros dan Ones</a></li>
+<li><a href="tensor-range-like/">Tensor Range dan Like</a></li>
+<li><a href="tipe-data-tensor/">Tipe Data Tensor</a></li>
+<li><a href="atribut-tensor/">Atribut Tensor</a></li>
+</ol>
+<h3 id="operasi-pada-tensor">Operasi pada tensor<a class="headerlink" href="#operasi-pada-tensor" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="operasi-tensor/">Operasi Tensor</a></li>
+<li><a href="perkalian-matriks-1/">Perkalian Matriks (1)</a></li>
+<li><a href="perkalian-matriks-2/">Perkalian Matriks (2)</a></li>
+<li><a href="perkalian-matriks-3/">Perkalian Matriks (3)</a></li>
+<li><a href="agregasi-tensor/">Agregasi Tensor</a></li>
+<li><a href="min-max-posisi/">Min dan Max Posisi</a></li>
+</ol>
+<h3 id="mengubah-bentuk-dan-mengakses-data">Mengubah bentuk dan mengakses data<a class="headerlink" href="#mengubah-bentuk-dan-mengakses-data" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="reshape-view-stack/">Reshape, View, dan Stack</a></li>
+<li><a href="squeeze-unsqueeze-permute/">Squeeze dan Permute</a></li>
+<li><a href="indexing-tensor/">Indexing Tensor</a></li>
+</ol>
+<h3 id="numpy-reproducibility-dan-gpu">NumPy, reproducibility, dan GPU<a class="headerlink" href="#numpy-reproducibility-dan-gpu" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="tensor-numpy/">Tensor dan NumPy</a></li>
+<li><a href="reproducibility/">Reproducibility</a></li>
+<li><a href="akses-gpu/">Akses GPU</a></li>
+<li><a href="tensor-di-gpu/">Tensor di GPU</a></li>
+</ol>
+<h3 id="penutup">Penutup<a class="headerlink" href="#penutup" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="latihan/">Latihan</a></li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Cara membaca</p>
+<p>Ikuti urutannya dan jalankan kodenya sendiri di Google Colab. Mengetik ulang kode lebih membantu
+daripada hanya membaca.</p>
+</div>
 
 
 
