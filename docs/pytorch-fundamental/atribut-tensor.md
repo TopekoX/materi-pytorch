@@ -20,7 +20,7 @@ int_32_tensor = torch.tensor([3, 6, 9], dtype=torch.int32)
 float_32_tensor * int_32_tensor
 ```
 
-```
+```text title="Output"
 tensor([ 9., 36., 81.])
 ```
 
@@ -31,7 +31,7 @@ long_tensor = torch.tensor([3, 6, 9], dtype=torch.long)
 float_32_tensor * long_tensor
 ```
 
-```
+```text title="Output"
 tensor([ 9., 36., 81.])
 ```
 
@@ -63,7 +63,7 @@ print(f"Shape of tensor: {some_tensor.shape}")
 print(f"Device tensor is on: {some_tensor.device}")
 ```
 
-```
+```text title="Output"
 Datatype of tensor: torch.float32
 Shape of tensor: torch.Size([3, 4])
 Device tensor is on: cpu

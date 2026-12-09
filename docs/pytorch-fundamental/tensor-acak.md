@@ -54,7 +54,7 @@ Isinya angka acak yang berbeda di setiap eksekusi, sehingga tidak dicantumkan. B
 random_tensor.shape, random_tensor.ndim
 ```
 
-```
+```text title="Output"
 (torch.Size([3, 4]), 2)
 ```
 
@@ -83,7 +83,7 @@ random_image_size_tensor = torch.rand(size=(224, 224, 3))
 random_image_size_tensor.shape, random_image_size_tensor.ndim
 ```
 
-```
+```text title="Output"
 (torch.Size([224, 224, 3]), 3)
 ```
 

@@ -44,7 +44,7 @@ import torch
 torch.cuda.is_available()
 ```
 
-```
+```text title="Output"
 True
 ```
 
@@ -61,7 +61,7 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 device
 ```
 
-```
+```text title="Output"
 'cuda'
 ```
 
@@ -73,7 +73,7 @@ Menghitung jumlah GPU:
 torch.cuda.device_count()
 ```
 
-```
+```text title="Output"
 1
 ```
 

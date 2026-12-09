@@ -17,7 +17,7 @@ x = torch.arange(1, 10).reshape(1, 3, 3)
 x, x.shape
 ```
 
-```
+```text title="Output"
 (tensor([[[1, 2, 3],
           [4, 5, 6],
           [7, 8, 9]]]),
@@ -34,7 +34,7 @@ Indeks pertama memilih dimensi 0 (kurung terluar):
 x[0]
 ```
 
-```
+```text title="Output"
 tensor([[1, 2, 3],
         [4, 5, 6],
         [7, 8, 9]])
@@ -46,7 +46,7 @@ Indeks kedua memilih dimensi 1 (kurung tengah):
 x[0][0]      # sama dengan x[0, 0]
 ```
 
-```
+```text title="Output"
 tensor([1, 2, 3])
 ```
 
@@ -56,7 +56,7 @@ Indeks ketiga memilih dimensi terakhir (kurung terdalam):
 x[0][0][0]
 ```
 
-```
+```text title="Output"
 tensor(1)
 ```
 
@@ -75,7 +75,7 @@ Tanda titik dua memilih **semua** elemen pada sebuah dimensi.
 x[:, 0]
 ```
 
-```
+```text title="Output"
 tensor([[1, 2, 3]])
 ```
 
@@ -86,7 +86,7 @@ tetapi hanya indeks 1 dari dimensi 2:
 x[:, :, 1]
 ```
 
-```
+```text title="Output"
 tensor([[2, 5, 8]])
 ```
 
@@ -96,7 +96,7 @@ Semua nilai dimensi 0, tetapi hanya indeks 1 untuk dimensi 1 dan 2:
 x[:, 1, 1]
 ```
 
-```
+```text title="Output"
 tensor([5])
 ```
 
@@ -109,7 +109,7 @@ Indeks 0 untuk dimensi 0 dan 1, semua nilai pada dimensi 2:
 x[0, 0, :]
 ```
 
-```
+```text title="Output"
 tensor([1, 2, 3])
 ```
 

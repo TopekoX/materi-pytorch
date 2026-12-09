@@ -16,7 +16,7 @@ import torch
 torch.arange(0, 10)
 ```
 
-```
+```text title="Output"
 tensor([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
 ```
 
@@ -27,7 +27,7 @@ one_to_ten = torch.arange(start=1, end=11, step=1)
 one_to_ten
 ```
 
-```
+```text title="Output"
 tensor([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10])
 ```
 
@@ -37,7 +37,7 @@ Parameternya: `start`, `end`, dan `step` (langkah, bawaannya 1). Contoh dengan l
 torch.arange(start=0, end=1000, step=77)
 ```
 
-```
+```text title="Output"
 tensor([  0,  77, 154, 231, 308, 385, 462, 539, 616, 693, 770, 847, 924])
 ```
 
@@ -54,7 +54,7 @@ ten_zeros = torch.zeros_like(input=one_to_ten)
 ten_zeros
 ```
 
-```
+```text title="Output"
 tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 ```
 

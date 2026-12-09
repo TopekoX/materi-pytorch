@@ -27,7 +27,7 @@ tensor = torch.tensor([1, 2, 3])
 tensor + 10
 ```
 
-```
+```text title="Output"
 tensor([11, 12, 13])
 ```
 
@@ -39,7 +39,7 @@ Operator `+` bekerja seperti di Python biasa: angka 10 ditambahkan ke setiap ele
 tensor * 10
 ```
 
-```
+```text title="Output"
 tensor([10, 20, 30])
 ```
 
@@ -49,7 +49,7 @@ Karena hasilnya tidak ditugaskan ke variabel (*reassign*), `tensor` masih berisi
 tensor
 ```
 
-```
+```text title="Output"
 tensor([1, 2, 3])
 ```
 
@@ -61,7 +61,7 @@ Jika ingin menyimpan hasilnya, tugaskan ulang, misalnya `tensor = tensor * 10`.
 tensor - 10
 ```
 
-```
+```text title="Output"
 tensor([-9, -8, -7])
 ```
 
@@ -73,7 +73,7 @@ PyTorch juga punya fungsi bawaan, seperti `torch.mul` (singkatan dari *multiply*
 torch.mul(tensor, 10)
 ```
 
-```
+```text title="Output"
 tensor([10, 20, 30])
 ```
 
@@ -81,7 +81,7 @@ tensor([10, 20, 30])
 torch.add(tensor, 10)
 ```
 
-```
+```text title="Output"
 tensor([11, 12, 13])
 ```
 

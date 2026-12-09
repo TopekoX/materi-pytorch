@@ -38,7 +38,7 @@ print(tensor, "*", tensor)
 print("Equals:", tensor * tensor)
 ```
 
-```
+```text title="Output"
 tensor([1, 2, 3]) * tensor([1, 2, 3])
 Equals: tensor([1, 4, 9])
 ```
@@ -52,7 +52,7 @@ PyTorch menyediakan `torch.matmul` (singkatan dari *matrix multiplication*), jug
 torch.matmul(tensor, tensor)
 ```
 
-```
+```text title="Output"
 tensor(14)
 ```
 
@@ -75,7 +75,7 @@ for i in range(len(tensor)):
 value
 ```
 
-```
+```text title="Output"
 tensor(14)
 ```
 
@@ -84,7 +84,7 @@ tensor(14)
 torch.matmul(tensor, tensor)
 ```
 
-```
+```text title="Output"
 tensor(14)
 ```
 

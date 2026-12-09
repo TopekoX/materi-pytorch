@@ -29,7 +29,7 @@ tensor = torch.from_numpy(array)
 array, tensor
 ```
 
-```
+```text title="Output"
 (array([1., 2., 3., 4., 5., 6., 7.]),
  tensor([1., 2., 3., 4., 5., 6., 7.], dtype=torch.float64))
 ```
@@ -42,7 +42,7 @@ Perhatikan `dtype=torch.float64`. Tipe data bawaan NumPy adalah `float64`, sedan
 torch.from_numpy(array).type(torch.float32).dtype
 ```
 
-```
+```text title="Output"
 torch.float32
 ```
 
@@ -57,7 +57,7 @@ array = array + 1
 array, tensor
 ```
 
-```
+```text title="Output"
 (array([2., 3., 4., 5., 6., 7., 8.]),
  tensor([1., 2., 3., 4., 5., 6., 7.], dtype=torch.float64))
 ```
@@ -73,7 +73,7 @@ numpy_tensor = tensor.numpy()
 tensor, numpy_tensor
 ```
 
-```
+```text title="Output"
 (tensor([1., 1., 1., 1., 1., 1., 1.]),
  array([1., 1., 1., 1., 1., 1., 1.], dtype=float32))
 ```
@@ -82,7 +82,7 @@ tensor, numpy_tensor
 numpy_tensor.dtype
 ```
 
-```
+```text title="Output"
 dtype('float32')
 ```
 
@@ -96,7 +96,7 @@ tensor = tensor + 1
 tensor, numpy_tensor
 ```
 
-```
+```text title="Output"
 (tensor([2., 2., 2., 2., 2., 2., 2.]),
  array([1., 1., 1., 1., 1., 1., 1.], dtype=float32))
 ```

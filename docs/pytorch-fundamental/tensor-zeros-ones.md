@@ -16,7 +16,7 @@ import torch
 torch.rand(3, 3).shape, torch.rand(size=(3, 3)).shape
 ```
 
-```
+```text title="Output"
 (torch.Size([3, 3]), torch.Size([3, 3]))
 ```
 
@@ -32,7 +32,7 @@ zeros = torch.zeros(size=(3, 4))
 zeros
 ```
 
-```
+```text title="Output"
 tensor([[0., 0., 0., 0.],
         [0., 0., 0., 0.],
         [0., 0., 0., 0.]])
@@ -48,7 +48,7 @@ random_tensor = torch.rand(3, 4)
 zeros * random_tensor
 ```
 
-```
+```text title="Output"
 tensor([[0., 0., 0., 0.],
         [0., 0., 0., 0.],
         [0., 0., 0., 0.]])
@@ -61,7 +61,7 @@ ones = torch.ones(size=(3, 4))
 ones
 ```
 
-```
+```text title="Output"
 tensor([[1., 1., 1., 1.],
         [1., 1., 1., 1.],
         [1., 1., 1., 1.]])
@@ -73,7 +73,7 @@ tensor([[1., 1., 1., 1.],
 ones.dtype
 ```
 
-```
+```text title="Output"
 torch.float32
 ```
 

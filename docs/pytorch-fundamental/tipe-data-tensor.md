@@ -19,7 +19,7 @@ float_32_tensor = torch.tensor([3.0, 6.0, 9.0],
 float_32_tensor
 ```
 
-```
+```text title="Output"
 tensor([3., 6., 9.])
 ```
 
@@ -27,7 +27,7 @@ tensor([3., 6., 9.])
 float_32_tensor.dtype
 ```
 
-```
+```text title="Output"
 torch.float32
 ```
 
@@ -82,7 +82,7 @@ float_16_tensor = float_32_tensor.type(torch.float16)
 float_16_tensor
 ```
 
-```
+```text title="Output"
 tensor([3., 6., 9.], dtype=torch.float16)
 ```
 

@@ -20,7 +20,7 @@ tensor = torch.tensor([1, 2, 3], device="cpu")
 print(tensor, tensor.device)
 ```
 
-```
+```text title="Output"
 tensor([1, 2, 3]) cpu
 ```
 
@@ -53,7 +53,7 @@ NumPy hanya bekerja dengan CPU. Tensor di GPU tidak bisa langsung diubah menjadi
 tensor_on_gpu.numpy()
 ```
 
-```
+```text title="Output"
 TypeError: can't convert cuda:0 device type tensor to numpy. Use Tensor.cpu() to copy the tensor to host memory first.
 ```
 
@@ -65,7 +65,7 @@ tensor_back_on_cpu = tensor_on_gpu.cpu().numpy()
 tensor_back_on_cpu
 ```
 
-```
+```text title="Output"
 array([1, 2, 3])
 ```
 
@@ -75,7 +75,7 @@ array([1, 2, 3])
 tensor_on_gpu
 ```
 
-```
+```text title="Output"
 tensor([1, 2, 3], device='cuda:0')
 ```
 

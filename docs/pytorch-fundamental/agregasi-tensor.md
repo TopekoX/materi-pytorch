@@ -17,7 +17,7 @@ x = torch.arange(0, 100, 10)
 x
 ```
 
-```
+```text title="Output"
 tensor([ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90])
 ```
 
@@ -27,7 +27,7 @@ tensor([ 0, 10, 20, 30, 40, 50, 60, 70, 80, 90])
 torch.min(x), x.min()
 ```
 
-```
+```text title="Output"
 (tensor(0), tensor(0))
 ```
 
@@ -35,7 +35,7 @@ torch.min(x), x.min()
 torch.max(x), x.max()
 ```
 
-```
+```text title="Output"
 (tensor(90), tensor(90))
 ```
 
@@ -59,7 +59,7 @@ dibutuhkan, jadi hal seperti ini baru ketahuan saat menulis kode. Solusinya: uba
 torch.mean(x.type(torch.float32)), x.type(torch.float32).mean()
 ```
 
-```
+```text title="Output"
 (tensor(45.), tensor(45.))
 ```
 
@@ -72,7 +72,7 @@ torch.mean(x.type(torch.float32)), x.type(torch.float32).mean()
 torch.sum(x), x.sum()
 ```
 
-```
+```text title="Output"
 (tensor(450), tensor(450))
 ```
 

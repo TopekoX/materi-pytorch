@@ -27,7 +27,7 @@ Setiap akhir bab biasanya ada dua bagian:
     torch.rand(7, 7).shape
     ```
 
-    ```
+    ```text title="Output"
     torch.Size([7, 7])
     ```
 

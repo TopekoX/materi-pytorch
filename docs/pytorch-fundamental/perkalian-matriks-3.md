@@ -24,7 +24,7 @@ tensor_B = torch.tensor([[7, 10],
 tensor_A.shape, tensor_B.shape
 ```
 
-```
+```text title="Output"
 (torch.Size([3, 2]), torch.Size([3, 2]))
 ```
 
@@ -35,7 +35,7 @@ umum sampai PyTorch menyediakan versi pendeknya). Di sini tetap dipakai `torch.m
 torch.matmul(tensor_A, tensor_B)
 ```
 
-```
+```text title="Output"
 RuntimeError: mat1 and mat2 shapes cannot be multiplied (3x2 and 3x2)
 ```
 
@@ -50,7 +50,7 @@ Transpose menukar sumbu atau dimensi sebuah tensor. Gunakan `.T`:
 tensor_B
 ```
 
-```
+```text title="Output"
 tensor([[ 7, 10],
         [ 8, 11],
         [ 9, 12]])
@@ -60,7 +60,7 @@ tensor([[ 7, 10],
 tensor_B.T
 ```
 
-```
+```text title="Output"
 tensor([[ 7,  8,  9],
         [10, 11, 12]])
 ```
@@ -76,7 +76,7 @@ disusun ulang.
 torch.matmul(tensor_A, tensor_B.T)
 ```
 
-```
+```text title="Output"
 tensor([[ 27,  30,  33],
         [ 61,  68,  75],
         [ 95, 106, 117]])
@@ -97,7 +97,7 @@ print(output)
 print(f"\nOutput shape: {output.shape}")
 ```
 
-```
+```text title="Output"
 Original shapes: tensor_A = torch.Size([3, 2]), tensor_B = torch.Size([3, 2])
 
 New shapes: tensor_A = torch.Size([3, 2]) (same as above), tensor_B.T = torch.Size([2, 3])

@@ -47,7 +47,7 @@ random_tensor_D = torch.rand(3, 4)
 print(random_tensor_C == random_tensor_D)
 ```
 
-```
+```text title="Output"
 tensor([[True, True, True, True],
         [True, True, True, True],
         [True, True, True, True]])

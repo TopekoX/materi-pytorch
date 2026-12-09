@@ -27,7 +27,7 @@ print(f"\nNew tensor: {x_squeezed}")
 print(f"New shape: {x_squeezed.shape}")
 ```
 
-```
+```text title="Output"
 Previous tensor: tensor([[1., 2., 3., 4., 5., 6., 7., 8., 9.]])
 Previous shape: torch.Size([1, 9])
 
@@ -52,7 +52,7 @@ print(f"\nNew tensor: {x_unsqueezed}")
 print(f"New shape: {x_unsqueezed.shape}")
 ```
 
-```
+```text title="Output"
 Previous target: tensor([1., 2., 3., 4., 5., 6., 7., 8., 9.])
 Previous shape: torch.Size([9])
 
@@ -79,7 +79,7 @@ print(f"Previous shape: {x_original.shape}")
 print(f"New shape: {x_permuted.shape}")
 ```
 
-```
+```text title="Output"
 Previous shape: torch.Size([224, 224, 3])
 New shape: torch.Size([3, 224, 224])
 ```

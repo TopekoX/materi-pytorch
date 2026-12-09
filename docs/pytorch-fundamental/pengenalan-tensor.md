@@ -31,7 +31,7 @@ scalar = torch.tensor(7)
 scalar
 ```
 
-```
+```text title="Output"
 tensor(7)
 ```
 
@@ -39,7 +39,7 @@ tensor(7)
 scalar.ndim   # jumlah dimensi
 ```
 
-```
+```text title="Output"
 0
 ```
 
@@ -49,7 +49,7 @@ Untuk mengambil angkanya sebagai bilangan bulat Python biasa, pakai `.item()`:
 scalar.item()
 ```
 
-```
+```text title="Output"
 7
 ```
 
@@ -68,7 +68,7 @@ vector = torch.tensor([7, 7])
 vector.ndim
 ```
 
-```
+```text title="Output"
 1
 ```
 
@@ -76,7 +76,7 @@ vector.ndim
 vector.shape
 ```
 
-```
+```text title="Output"
 torch.Size([2])
 ```
 
@@ -97,7 +97,7 @@ MATRIX = torch.tensor([[7, 8],
 MATRIX.ndim
 ```
 
-```
+```text title="Output"
 2
 ```
 
@@ -107,7 +107,7 @@ Indexing pada sumbu ke-0 (PyTorch dimulai dari indeks 0):
 MATRIX[0]
 ```
 
-```
+```text title="Output"
 tensor([7, 8])
 ```
 
@@ -115,7 +115,7 @@ tensor([7, 8])
 MATRIX[1]
 ```
 
-```
+```text title="Output"
 tensor([ 9, 10])
 ```
 
@@ -123,7 +123,7 @@ tensor([ 9, 10])
 MATRIX.shape
 ```
 
-```
+```text title="Output"
 torch.Size([2, 2])
 ```
 
@@ -140,7 +140,7 @@ TENSOR = torch.tensor([[[1, 2, 3],
 TENSOR.ndim
 ```
 
-```
+```text title="Output"
 3
 ```
 
@@ -148,7 +148,7 @@ TENSOR.ndim
 TENSOR.shape
 ```
 
-```
+```text title="Output"
 torch.Size([1, 3, 3])
 ```
 
@@ -162,7 +162,7 @@ Artinya ada **satu** tensor berukuran **3 x 3**:
 TENSOR[0]
 ```
 
-```
+```text title="Output"
 tensor([[1, 2, 3],
         [3, 6, 9],
         [2, 5, 4]])

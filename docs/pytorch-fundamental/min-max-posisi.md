@@ -13,7 +13,7 @@ x = torch.arange(1, 100, 10)
 x
 ```
 
-```
+```text title="Output"
 tensor([ 1, 11, 21, 31, 41, 51, 61, 71, 81, 91])
 ```
 
@@ -25,7 +25,7 @@ Mengembalikan indeks posisi nilai terkecil:
 x.argmin()
 ```
 
-```
+```text title="Output"
 tensor(0)
 ```
 
@@ -39,7 +39,7 @@ Mengembalikan indeks posisi nilai terbesar:
 x.argmax()
 ```
 
-```
+```text title="Output"
 tensor(9)
 ```
 

@@ -23,6 +23,10 @@ secara lokal juga bisa (lihat bagian akhir).
 print("Hello, I'm excited to learn PyTorch")
 ```
 
+```text title="Output"
+Hello, I'm excited to learn PyTorch
+```
+
 !!! note "Versi gratis dan berbayar"
     Colab punya versi gratis dan berbayar (Pro). Versi berbayar biasanya mendapat GPU yang lebih bagus,
     tetapi **versi gratis cukup** untuk menyelesaikan materi ini. Harga bisa berbeda tergantung negara.

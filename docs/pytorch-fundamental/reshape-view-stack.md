@@ -34,7 +34,7 @@ x = torch.arange(1., 10.)
 x, x.shape
 ```
 
-```
+```text title="Output"
 (tensor([1., 2., 3., 4., 5., 6., 7., 8., 9.]), torch.Size([9]))
 ```
 
@@ -47,7 +47,7 @@ x_reshaped = x.reshape(1, 9)
 x_reshaped, x_reshaped.shape
 ```
 
-```
+```text title="Output"
 (tensor([[1., 2., 3., 4., 5., 6., 7., 8., 9.]]), torch.Size([1, 9]))
 ```
 
@@ -63,7 +63,7 @@ RuntimeError: shape '[1, 7]' is invalid for input of size 9
 x.reshape(9, 1).shape
 ```
 
-```
+```text title="Output"
 torch.Size([9, 1])
 ```
 
@@ -79,7 +79,7 @@ z = x.view(1, 9)
 z, z.shape
 ```
 
-```
+```text title="Output"
 (tensor([[1., 2., 3., 4., 5., 6., 7., 8., 9.]]), torch.Size([1, 9]))
 ```
 
@@ -90,7 +90,7 @@ z[:, 0] = 5
 z, x
 ```
 
-```
+```text title="Output"
 (tensor([[5., 2., 3., 4., 5., 6., 7., 8., 9.]]),
  tensor([5., 2., 3., 4., 5., 6., 7., 8., 9.]))
 ```
@@ -104,7 +104,7 @@ x_stacked = torch.stack([x, x, x, x], dim=0)
 x_stacked.shape
 ```
 
-```
+```text title="Output"
 torch.Size([4, 9])
 ```
 
@@ -114,7 +114,7 @@ Dengan `dim=1`, tensor ditumpuk dengan susunan lain:
 torch.stack([x, x, x, x], dim=1).shape
 ```
 
-```
+```text title="Output"
 torch.Size([9, 4])
 ```
 
