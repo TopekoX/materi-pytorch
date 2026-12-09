@@ -13,9 +13,14 @@ Keduanya menghasilkan tensor dengan bentuk yang sama:
 ```python
 import torch
 
-torch.rand(3, 3)
-torch.rand(size=(3, 3))
+torch.rand(3, 3).shape, torch.rand(size=(3, 3)).shape
 ```
+
+```
+(torch.Size([3, 3]), torch.Size([3, 3]))
+```
+
+Isi tensornya angka acak (berbeda tiap eksekusi), tetapi bentuknya selalu `3 x 3`.
 
 ## Tensor berisi nol
 

@@ -54,6 +54,8 @@ some_tensor = torch.rand(3, 4)
 some_tensor
 ```
 
+Isinya angka acak berukuran 3 x 4 (berbeda di setiap eksekusi).
+
 ```python
 print(some_tensor)
 print(f"Datatype of tensor: {some_tensor.dtype}")

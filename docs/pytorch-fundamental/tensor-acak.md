@@ -46,7 +46,16 @@ import torch
 
 random_tensor = torch.rand(3, 4)
 random_tensor
-random_tensor.ndim
+```
+
+Isinya angka acak yang berbeda di setiap eksekusi, sehingga tidak dicantumkan. Bagian yang pasti:
+
+```python
+random_tensor.shape, random_tensor.ndim
+```
+
+```
+(torch.Size([3, 4]), 2)
 ```
 
 `random_tensor` berukuran 3 x 4 (tiga baris, empat kolom), berisi angka acak (nilainya akan

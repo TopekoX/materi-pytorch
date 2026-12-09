@@ -24,7 +24,11 @@ Setiap akhir bab biasanya ada dua bagian:
     ```python
     import torch
 
-    torch.rand(7, 7)
+    torch.rand(7, 7).shape
+    ```
+
+    ```
+    torch.Size([7, 7])
     ```
 
 3. **Lakukan perkalian matriks** antara tensor dari nomor 2 dan tensor acak lainnya.

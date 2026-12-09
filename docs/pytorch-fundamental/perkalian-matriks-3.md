@@ -20,6 +20,12 @@ tensor_A = torch.tensor([[1, 2],
 tensor_B = torch.tensor([[7, 10],
                          [8, 11],
                          [9, 12]])
+
+tensor_A.shape, tensor_B.shape
+```
+
+```
+(torch.Size([3, 2]), torch.Size([3, 2]))
 ```
 
 `torch.mm` adalah alias untuk `torch.matmul`: hasilnya sama, hanya lebih singkat (perkalian matriks begitu

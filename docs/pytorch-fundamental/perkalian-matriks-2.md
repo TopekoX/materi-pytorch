@@ -39,9 +39,12 @@ RuntimeError: mat1 and mat2 shapes cannot be multiplied (3x2 and 3x2)
 Dua kombinasi ini berhasil karena dimensi dalamnya cocok:
 
 ```python
-torch.matmul(torch.rand(3, 2), torch.rand(2, 3))   # (3, 2) @ (2, 3)
-torch.matmul(torch.rand(2, 3), torch.rand(3, 2))   # (2, 3) @ (3, 2)
+torch.matmul(torch.rand(3, 2), torch.rand(2, 3)).shape   # (3, 2) @ (2, 3)
+torch.matmul(torch.rand(2, 3), torch.rand(3, 2)).shape   # (2, 3) @ (3, 2)
 ```
+
+Isinya acak, tetapi bentuk hasilnya pasti: `torch.Size([3, 3])` untuk yang pertama dan
+`torch.Size([2, 2])` untuk yang kedua.
 
 ## Aturan 2: hasilnya berbentuk dimensi luar
 
