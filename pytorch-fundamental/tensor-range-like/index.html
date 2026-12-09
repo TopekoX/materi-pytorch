@@ -1603,18 +1603,18 @@ mendatang). Jika menemukan kode lama yang memakainya, gantilah dengan <code>torc
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tensor([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tensor([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
 </span></code></pre></div>
 <p>Angka akhir tidak ikut dihitung (berhenti di <code>end - 1</code>). Untuk 1 sampai 10:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">one_to_ten</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">one_to_ten</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tensor([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10])
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tensor([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10])
 </span></code></pre></div>
 <p>Parameternya: <code>start</code>, <code>end</code>, dan <code>step</code> (langkah, bawaannya 1). Contoh dengan langkah 77:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">77</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>tensor([  0,  77, 154, 231, 308, 385, 462, 539, 616, 693, 770, 847, 924])
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>tensor([  0,  77, 154, 231, 308, 385, 462, 539, 616, 693, 770, 847, 924])
 </span></code></pre></div>
 <p>Dokumentasinya ada di situs PyTorch (<code>torch.arange</code>). Di Colab, <code>Shift + Tab</code> kadang bisa menampilkan
 docstring, tetapi tidak selalu berhasil.</p>
@@ -1624,7 +1624,7 @@ tanpa menuliskan bentuknya secara eksplisit. Gunakan fungsi yang berakhiran <cod
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ten_zeros</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="nb">input</span><span class="o">=</span><span class="n">one_to_ten</span><span class="p">)</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">ten_zeros</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 </span></code></pre></div>
 <p>Hasilnya adalah tensor berisi nol dengan bentuk yang sama seperti <code>one_to_ten</code>. Pola yang sama berlaku untuk
 metode lain yang punya versi <code>_like</code>: beri tensor lain sebagai input, dan PyTorch membuat tensor serupa

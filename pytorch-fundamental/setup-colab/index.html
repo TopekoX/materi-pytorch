@@ -1633,6 +1633,8 @@ secara lokal juga bisa (lihat bagian akhir).</p>
 </ol>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Hello, I'm excited to learn PyTorch"</span><span class="p">)</span>
 </span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Hello, I'm excited to learn PyTorch
+</span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Versi gratis dan berbayar</p>
 <p>Colab punya versi gratis dan berbayar (Pro). Versi berbayar biasanya mendapat GPU yang lebih bagus,
@@ -1643,7 +1645,7 @@ tetapi <strong>versi gratis cukup</strong> untuk menyelesaikan materi ini. Harga
 Pilihan lainnya adalah CPU dan TPU. Materi ini berfokus pada GPU.</p>
 <p>Kode yang berjalan di GPU jauh lebih cepat, terutama untuk deep learning (akan dilihat nanti).
 Untuk memastikan GPU tersedia, jalankan:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="err">!</span><span class="n">nvidia</span><span class="o">-</span><span class="n">smi</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="err">!</span><span class="n">nvidia</span><span class="o">-</span><span class="n">smi</span>
 </span></code></pre></div>
 <p>Perintah ini menampilkan GPU yang bisa dipakai. Pengguna versi gratis mendapat GPU gratis,
 hanya saja biasanya tidak secepat GPU di versi berbayar.</p>
@@ -1655,13 +1657,13 @@ diubah menjadi cell teks dengan pintasan keyboard di menu Colab.</p>
 materi ini. Jika ada pertanyaan tentang isi notebook, ajukan lewat diskusi GitHub materi.</p>
 <h2 id="memverifikasi-pytorch">Memverifikasi PyTorch<a class="headerlink" href="#memverifikasi-pytorch" title="Permanent link">&para;</a></h2>
 <p>Colab sudah memasang PyTorch dan banyak paket data science umum lainnya. Cek dengan:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Paket lain yang umum dipakai juga sudah tersedia:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 </span></code></pre></div>
 <p>Pada contoh ini, versi PyTorch yang muncul adalah <code>1.10.0+cu111</code>. Bagian <code>cu111</code> berarti
 versi CUDA 11.1. Kebutuhan minimal materi saat itu adalah PyTorch 1.10 dengan CUDA 11.3.

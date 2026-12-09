@@ -1683,7 +1683,7 @@ baris terbawah, lalu elemen terakhir). Untuk <code>3, 6, 9</code> (kolom terakhi
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">array</span><span class="p">,</span> <span class="n">tensor</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(array([1., 2., 3., 4., 5., 6., 7.]),
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(array([1., 2., 3., 4., 5., 6., 7.]),
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a> tensor([1., 2., 3., 4., 5., 6., 7.], dtype=torch.float64))
 </span></code></pre></div>
 <p>Perhatikan <code>dtype=torch.float64</code>. Tipe data bawaan NumPy adalah <code>float64</code>, sedangkan bawaan PyTorch
@@ -1691,7 +1691,7 @@ baris terbawah, lalu elemen terakhir). Untuk <code>3, 6, 9</code> (kolom terakhi
 <code>from_numpy</code>, jadi ubah dengan <code>.type</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">array</span><span class="p">)</span><span class="o">.</span><span class="n">type</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">dtype</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>torch.float32
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>torch.float32
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Perhatikan tipe data</p>
@@ -1702,7 +1702,7 @@ Ini bisa memunculkan masalah tipe data pada perhitungan tertentu.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">array</span> <span class="o">=</span> <span class="n">array</span> <span class="o">+</span> <span class="mi">1</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">array</span><span class="p">,</span> <span class="n">tensor</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>(array([2., 3., 4., 5., 6., 7., 8.]),
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>(array([2., 3., 4., 5., 6., 7., 8.]),
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a> tensor([1., 2., 3., 4., 5., 6., 7.], dtype=torch.float64))
 </span></code></pre></div>
 <p><code>array + 1</code> membuat array baru, dan tensor tetap seperti semula. Menurut pembahasan, <code>from_numpy</code> menghasilkan
@@ -1712,12 +1712,12 @@ tensor baru di memori, jadi mengubah array asli tidak mengubah tensor.</p>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">numpy_tensor</span> <span class="o">=</span> <span class="n">tensor</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">tensor</span><span class="p">,</span> <span class="n">numpy_tensor</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>(tensor([1., 1., 1., 1., 1., 1., 1.]),
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>(tensor([1., 1., 1., 1., 1., 1., 1.]),
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a> array([1., 1., 1., 1., 1., 1., 1.], dtype=float32))
 </span></code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">numpy_tensor</span><span class="o">.</span><span class="n">dtype</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>dtype('float32')
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>dtype('float32')
 </span></code></pre></div>
 <p>Array NumPy hasilnya mengikuti tipe tensor (<code>float32</code>, bawaan PyTorch). Jadi tipe bawaan kedua library
 berbeda, dan itu bisa menyebabkan error saat menghitung.</p>
@@ -1725,7 +1725,7 @@ berbeda, dan itu bisa menyebabkan error saat menghitung.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">tensor</span> <span class="o">=</span> <span class="n">tensor</span> <span class="o">+</span> <span class="mi">1</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">tensor</span><span class="p">,</span> <span class="n">numpy_tensor</span>
 </span></code></pre></div>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>(tensor([2., 2., 2., 2., 2., 2., 2.]),
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>(tensor([2., 2., 2., 2., 2., 2., 2.]),
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a> array([1., 1., 1., 1., 1., 1., 1.], dtype=float32))
 </span></code></pre></div>
 <p>Setelah ditambah 1, tensor berisi dua semua, tetapi <code>numpy_tensor</code> tetap tidak berubah. Keduanya tidak berbagi
