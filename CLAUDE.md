@@ -1,0 +1,42 @@
+# Belajar PyTorch (blog MkDocs Material, bahasa Indonesia)
+
+Situs: https://TopekoX.github.io/materi-pytorch/ (repo `TopekoX/materi-pytorch`).
+
+## Perintah
+
+- Build dan validasi: `mkdocs build --strict -d <folder-sementara>` (jalankan setiap selesai mengubah)
+- Pratinjau lokal: `mkdocs serve`
+- Deploy: `mkdocs gh-deploy --force` (mendorong ke branch `gh-pages`)
+- Perubahan lewat branch dan pull request ke `main`. Jangan merge atau commit tanpa diminta.
+
+## Struktur
+
+- `mkdocs.yml`: navigasi dan konfigurasi. Menambah halaman = tambah file di `docs/` **dan** satu baris di `nav`.
+- Bab "PyTorch Fundamental" di `docs/pytorch-fundamental/`: satu file per sub-bab, `index.md` berisi daftar isi.
+- Ilustrasi SVG di `docs/assets/images/`. CSS di `docs/stylesheets/extra.css` (judul bab di sidebar tebal, kartu `.slide` putih).
+- Sidebar memakai panah buka-tutup (fitur `navigation.sections` sengaja tidak dipakai).
+
+## Aturan penulisan
+
+- Seluruh isi dalam **bahasa Indonesia**, ditulis dengan kata sendiri, setia pada materi sumber. Jangan mengarang isi.
+- **Jangan menyebut** sumber materi (platform kursus, "lecture", "kursus", atau "di video") di halaman, nav, maupun judul.
+  Periksa dengan `grep -rniE "udemy|lecture|kursus" docs mkdocs.yml`.
+- Judul sub-bab **pendek**. Label nav sama dengan H1 halaman.
+- Struktur halaman: Learning objectives, isi, latihan (jika ada), ringkasan.
+- Blok output kode memakai fence ```` ```text title="Output" ````.
+- Output kode hanya ditulis jika **deterministik** (bentuk, dtype, hasil hitungan pasti). Jangan mengarang angka acak,
+  versi torch, atau hasil `nvidia-smi`; cukup beri keterangan bahwa nilainya acak atau bergantung lingkungan.
+- Jangan meng-install atau mengunduh apa pun (torch tidak terpasang), sehingga kode tidak bisa dijalankan lokal.
+
+## Ilustrasi
+
+- Hanya dibuat jika materi sumber memang memiliki ilustrasi. **Latar belakang putih**, bukan hitam.
+- Pastikan tidak ada teks yang tumpang tindih. Cek dengan merender:
+  `inkscape file.svg -o hasil.png -w 1300` lalu lihat PNG-nya.
+- Escape `&` sebagai `&amp;` di SVG.
+
+## Status
+
+- Bab PyTorch Fundamental selesai (32 sub-bab, dari pengantar ML sampai tensor di GPU dan latihan).
+- Bab berikutnya belum dimulai.
+- Output kode yang masih kosong: nilai acak (`torch.rand`), versi torch, dan `nvidia-smi`.

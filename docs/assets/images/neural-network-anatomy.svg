@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-label="Anatomi neural network: input layer, hidden layer, output layer">
+<rect width="900" height="460" rx="12" fill="#ffffff" stroke="#d5dbe5"/>
+<text x="450" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#1f2937">Anatomi Neural Network</text>
+<defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+<rect x="325" y="75" width="250" height="285" rx="4" fill="none" stroke="#d4a900" stroke-width="2"/>
+<text x="450" y="65" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#7a6200">Arsitektur keseluruhan</text>
+<rect x="345" y="140" width="50" height="150" fill="none" stroke="#3b82c4" stroke-width="2"/>
+<rect x="425" y="100" width="50" height="230" fill="none" stroke="#2fb086" stroke-width="2"/>
+<rect x="505" y="185" width="50" height="60" fill="none" stroke="#d6455b" stroke-width="2"/>
+<g stroke="#8a94a6" stroke-width="2"><line x1="370" y1="170" x2="450" y2="130"/><line x1="370" y1="170" x2="450" y2="215"/><line x1="370" y1="170" x2="450" y2="300"/><line x1="370" y1="260" x2="450" y2="130"/><line x1="370" y1="260" x2="450" y2="215"/><line x1="370" y1="260" x2="450" y2="300"/><line x1="450" y1="130" x2="530" y2="215"/><line x1="450" y1="215" x2="530" y2="215"/><line x1="450" y1="300" x2="530" y2="215"/></g>
+<g stroke="#fff" stroke-width="2">
+<circle cx="370" cy="170" r="15" fill="#7fcdc9"/><circle cx="370" cy="260" r="15" fill="#3b8fb0"/>
+<circle cx="450" cy="130" r="15" fill="#ee7b72"/><circle cx="450" cy="215" r="15" fill="#d6455b"/><circle cx="450" cy="300" r="15" fill="#7fcdc9"/>
+<circle cx="530" cy="215" r="15" fill="#f6c453"/></g>
+<g font-family="system-ui,sans-serif" fill="#1f2937">
+<text x="290" y="205" text-anchor="end" font-size="18" font-weight="700">Input layer</text>
+<text x="290" y="226" text-anchor="end" font-size="14">(data masuk ke sini)</text>
+<text x="290" y="246" text-anchor="end" font-size="13"># unit/neuron = 2</text>
+<text x="600" y="190" font-size="18" font-weight="700">Output layer</text>
+<text x="600" y="211" font-size="14">(menghasilkan representasi yang</text>
+<text x="600" y="229" font-size="14">dipelajari atau probabilitas prediksi)</text>
+<text x="600" y="249" font-size="13"># unit/neuron = 1</text>
+<text x="450" y="398" text-anchor="middle" font-size="18" font-weight="700">Hidden layer(s)</text>
+<text x="450" y="418" text-anchor="middle" font-size="14">(belajar pola di dalam data)</text>
+<text x="450" y="437" text-anchor="middle" font-size="13"># unit/neuron = 3</text>
+</g>
+<g stroke="#6b7280" stroke-width="2" marker-end="url(#b)"><line x1="298" y1="215" x2="340" y2="215"/><line x1="595" y1="215" x2="560" y2="215"/><line x1="450" y1="380" x2="450" y2="336"/></g>
+<g font-family="system-ui,sans-serif" font-size="14" font-style="italic" fill="#1f2937">
+<text x="620" y="300">Setiap layer biasanya kombinasi fungsi</text>
+<text x="620" y="320"><tspan fill="#0b7a5c" font-weight="700">linear (garis lurus)</tspan> dan/atau</text>
+<text x="620" y="340"><tspan fill="#1565c0" font-weight="700">non-linear (bukan garis lurus)</tspan></text></g>
+</svg>

@@ -14,7 +14,6 @@ theme:
   language: en
   font: false # system fonts; no Google Fonts request
   features:
-    - navigation.sections
     - navigation.indexes
     - navigation.path # breadcrumbs
     - navigation.footer # previous / next links
@@ -49,10 +48,42 @@ theme:
 
 # --- Navigation (EDIT PER SUBJECT) -----------------------------------------
 nav:
-  - Home: index.md
-  - Getting Started: getting-started/index.md
-  - Curriculum:
-      - curriculum/index.md
+  - Pengenalan PyTorch: index.md
+  - Prasyarat: getting-started/index.md
+  - PyTorch Fundamental:
+      - pytorch-fundamental/index.md
+      - Kenapa Pakai ML: pytorch-fundamental/kenapa-ml.md
+      - Kegunaan Deep Learning: pytorch-fundamental/kegunaan-deep-learning.md
+      - ML vs Deep Learning: pytorch-fundamental/ml-vs-deep-learning.md
+      - Anatomi Neural Network: pytorch-fundamental/anatomi-neural-network.md
+      - Paradigma Belajar: pytorch-fundamental/paradigma-belajar.md
+      - Contoh Penggunaan DL: pytorch-fundamental/contoh-penggunaan-dl.md
+      - Apa itu PyTorch: pytorch-fundamental/apa-itu-pytorch.md
+      - Apa itu Tensor: pytorch-fundamental/apa-itu-tensor.md
+      - Cakupan PyTorch: pytorch-fundamental/cakupan-pytorch.md
+      - Cara Belajar: pytorch-fundamental/cara-belajar.md
+      - Sumber Belajar: pytorch-fundamental/sumber-belajar.md
+      - Setup Google Colab: pytorch-fundamental/setup-colab.md
+      - Pengenalan Tensor: pytorch-fundamental/pengenalan-tensor.md
+      - Tensor Acak: pytorch-fundamental/tensor-acak.md
+      - Tensor Zeros dan Ones: pytorch-fundamental/tensor-zeros-ones.md
+      - Tensor Range dan Like: pytorch-fundamental/tensor-range-like.md
+      - Tipe Data Tensor: pytorch-fundamental/tipe-data-tensor.md
+      - Atribut Tensor: pytorch-fundamental/atribut-tensor.md
+      - Operasi Tensor: pytorch-fundamental/operasi-tensor.md
+      - Perkalian Matriks (1): pytorch-fundamental/perkalian-matriks-1.md
+      - Perkalian Matriks (2): pytorch-fundamental/perkalian-matriks-2.md
+      - Perkalian Matriks (3): pytorch-fundamental/perkalian-matriks-3.md
+      - Agregasi Tensor: pytorch-fundamental/agregasi-tensor.md
+      - Min dan Max Posisi: pytorch-fundamental/min-max-posisi.md
+      - Reshape, View, dan Stack: pytorch-fundamental/reshape-view-stack.md
+      - Squeeze dan Permute: pytorch-fundamental/squeeze-unsqueeze-permute.md
+      - Indexing Tensor: pytorch-fundamental/indexing-tensor.md
+      - Tensor dan NumPy: pytorch-fundamental/tensor-numpy.md
+      - Reproducibility: pytorch-fundamental/reproducibility.md
+      - Akses GPU: pytorch-fundamental/akses-gpu.md
+      - Tensor di GPU: pytorch-fundamental/tensor-di-gpu.md
+      - Latihan: pytorch-fundamental/latihan.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
