@@ -40,7 +40,8 @@ Situs: https://TopekoX.github.io/materi-pytorch/ (repo `TopekoX/materi-pytorch`)
 - Bab PyTorch Fundamental selesai (32 sub-bab, dari pengantar ML sampai tensor di GPU dan latihan).
 - Bab "PyTorch Workflow" ada di `docs/pytorch-workflow/` (24 sub-bab: dari alur kerja, model, training, sampai simpan/muat model dan latihan).
   Belum ada pull request atau deploy untuk bab ini.
-- Bab "PyTorch Classification" ada di `docs/pytorch-classification/` (32 sub-bab: klasifikasi biner, memperbaiki model,
-  non-linearitas, multiclass, metrik, dan latihan). Belum ada commit, pull request, atau deploy untuk bab ini.
+- Bab "PyTorch Neural Network Classification" ada di `docs/pytorch-classification/` (32 sub-bab: klasifikasi biner,
+  memperbaiki model, non-linearitas, multiclass, metrik, dan latihan). Sudah di-commit di branch
+  `materi-pytorch-classification`, belum ada pull request atau deploy.
 - Bab setelahnya (computer vision) belum dimulai.
 - Output kode yang masih kosong: nilai acak (`torch.rand`), versi torch, dan `nvidia-smi`.

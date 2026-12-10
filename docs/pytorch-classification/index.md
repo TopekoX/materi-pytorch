@@ -1,4 +1,4 @@
-# PyTorch Classification
+# PyTorch Neural Network Classification
 
 Bab ini membahas klasifikasi dengan PyTorch: dari klasifikasi biner, memperbaiki model yang gagal belajar, memahami
 non-linearitas, sampai klasifikasi multiclass. Alur kerja dari bab sebelumnya dipakai lagi, dengan beberapa perbedaan penting.

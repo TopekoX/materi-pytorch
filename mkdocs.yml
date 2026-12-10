@@ -110,7 +110,7 @@ nav:
       - "Menyatukan (4): Prediksi": pytorch-workflow/menyatukan-prediksi.md
       - "Menyatukan (5): Simpan dan Muat": pytorch-workflow/menyatukan-simpan-muat.md
       - Latihan: pytorch-workflow/latihan.md
-  - PyTorch Classification:
+  - PyTorch Neural Network Classification:
       - pytorch-classification/index.md
       - Apa itu Klasifikasi: pytorch-classification/klasifikasi.md
       - Input dan Output: pytorch-classification/input-output.md
