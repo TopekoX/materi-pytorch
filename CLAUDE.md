@@ -43,5 +43,7 @@ Situs: https://TopekoX.github.io/materi-pytorch/ (repo `TopekoX/materi-pytorch`)
 - Bab "PyTorch Neural Network Classification" ada di `docs/pytorch-classification/` (32 sub-bab: klasifikasi biner,
   memperbaiki model, non-linearitas, multiclass, metrik, dan latihan). Sudah di-commit di branch
   `materi-pytorch-classification`, belum ada pull request atau deploy.
-- Bab setelahnya (computer vision) belum dimulai.
+- Bab "PyTorch Computer Vision" ada di `docs/pytorch-computer-vision/` (36 sub-bab: FashionMNIST, DataLoader, baseline,
+  model non-linear di GPU, CNN TinyVGG, confusion matrix, simpan/muat model, dan rangkuman). Belum di-commit, belum ada pull request atau deploy.
+- Bab setelahnya (custom datasets) belum dimulai.
 - Output kode yang masih kosong: nilai acak (`torch.rand`), versi torch, dan `nvidia-smi`.

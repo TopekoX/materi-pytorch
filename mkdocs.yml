@@ -144,6 +144,44 @@ nav:
       - Evaluasi Multiclass: pytorch-classification/evaluasi-multiclass.md
       - Metrik Klasifikasi: pytorch-classification/metrik-klasifikasi.md
       - Latihan: pytorch-classification/latihan.md
+  - PyTorch Computer Vision:
+      - pytorch-computer-vision/index.md
+      - Apa itu Computer Vision: pytorch-computer-vision/computer-vision.md
+      - Input dan Output: pytorch-computer-vision/input-output.md
+      - Apa itu CNN: pytorch-computer-vision/cnn.md
+      - Pustaka Computer Vision: pytorch-computer-vision/pustaka-cv.md
+      - Dataset FashionMNIST: pytorch-computer-vision/dataset-fashion-mnist.md
+      - Visualisasi Gambar: pytorch-computer-vision/visualisasi-gambar.md
+      - Mini-Batch: pytorch-computer-vision/mini-batch.md
+      - DataLoader: pytorch-computer-vision/dataloader.md
+      - Model Baseline dan Flatten: pytorch-computer-vision/layer-flatten.md
+      - Model V0: pytorch-computer-vision/model-v0.md
+      - Loss, Optimizer, dan Metrik: pytorch-computer-vision/loss-optimizer-metrik.md
+      - Mengukur Waktu: pytorch-computer-vision/waktu-eksperimen.md
+      - Training Loop per Batch: pytorch-computer-vision/training-loop-batch.md
+      - Hasil Baseline: pytorch-computer-vision/hasil-baseline.md
+      - Fungsi Evaluasi: pytorch-computer-vision/fungsi-evaluasi.md
+      - Device Agnostic: pytorch-computer-vision/device-agnostic.md
+      - Model V1: pytorch-computer-vision/model-v1.md
+      - Loss dan Optimizer V1: pytorch-computer-vision/loss-optimizer-v1.md
+      - Fungsi Train Step: pytorch-computer-vision/train-step.md
+      - Fungsi Test Step: pytorch-computer-vision/test-step.md
+      - Melatih Model V1: pytorch-computer-vision/melatih-model-v1.md
+      - Evaluasi dengan Device: pytorch-computer-vision/eval-device.md
+      - Model CNN: pytorch-computer-vision/cnn-explainer.md
+      - Model V2 (TinyVGG): pytorch-computer-vision/model-v2.md
+      - Memahami nn.Conv2d: pytorch-computer-vision/conv2d.md
+      - Memahami nn.MaxPool2d: pytorch-computer-vision/maxpool2d.md
+      - Forward Pass dengan Data Dummy: pytorch-computer-vision/forward-dummy.md
+      - Loss dan Optimizer V2: pytorch-computer-vision/loss-optimizer-v2.md
+      - Melatih CNN: pytorch-computer-vision/melatih-cnn.md
+      - Membandingkan Model: pytorch-computer-vision/bandingkan-model.md
+      - Prediksi Acak: pytorch-computer-vision/prediksi-acak.md
+      - Plot Prediksi: pytorch-computer-vision/plot-prediksi.md
+      - Prediksi pada Seluruh Data Uji: pytorch-computer-vision/prediksi-seluruh-data-uji.md
+      - Confusion Matrix: pytorch-computer-vision/confusion-matrix.md
+      - Simpan dan Muat Model: pytorch-computer-vision/simpan-muat-model.md
+      - Rangkuman dan Latihan: pytorch-computer-vision/latihan.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
