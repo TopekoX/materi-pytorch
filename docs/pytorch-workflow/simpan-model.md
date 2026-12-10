@@ -51,6 +51,12 @@ MODEL_SAVE_PATH = MODEL_PATH / MODEL_NAME
 MODEL_SAVE_PATH
 ```
 
+```text title="Output"
+PosixPath('models/01_pytorch_workflow_model_0.pth')
+```
+
+Pada Windows, tampilannya `WindowsPath(...)`.
+
 - `pathlib` adalah modul Python untuk mengelola path file. Operator `/` menggabungkan folder dan nama file.
 - `mkdir(parents=True, exist_ok=True)` membuat folder tanpa error jika sudah ada.
 - Objek PyTorch umumnya berekstensi `.pt` atau `.pth`. Keduanya sama, yang penting jalur simpan dan jalur

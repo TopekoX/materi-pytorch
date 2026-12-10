@@ -29,6 +29,29 @@ y = weight * X + bias
 X[:10], y[:10]
 ```
 
+```text title="Output"
+(tensor([[0.0000],
+         [0.0200],
+         [0.0400],
+         [0.0600],
+         [0.0800],
+         [0.1000],
+         [0.1200],
+         [0.1400],
+         [0.1600],
+         [0.1800]]),
+ tensor([[0.3000],
+         [0.3140],
+         [0.3280],
+         [0.3420],
+         [0.3560],
+         [0.3700],
+         [0.3840],
+         [0.3980],
+         [0.4120],
+         [0.4260]]))
+```
+
 `weight` dan `bias` boleh diganti nilai lain, misalnya 0.1 dan 0.2. Prinsipnya sama: kita membangun model yang
 mengestimasi nilai-nilai itu.
 
