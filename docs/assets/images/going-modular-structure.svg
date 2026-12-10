@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Struktur direktori yang dituju</text>
+
+  <rect x="30" y="52" width="430" height="450" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#0f172a" xml:space="preserve" style="white-space:pre">
+    <text x="48" y="80">going_modular/</text>
+    <text x="48" y="104">├── going_modular/</text>
+    <text x="48" y="128">│   ├── data_setup.py</text>
+    <text x="48" y="152">│   ├── engine.py</text>
+    <text x="48" y="176">│   ├── model_builder.py</text>
+    <text x="48" y="200">│   ├── train.py</text>
+    <text x="48" y="224">│   └── utils.py</text>
+    <text x="48" y="248">├── models/</text>
+    <text x="48" y="272">│   ├── 05_..._cell_mode_tinyvgg_model.pth</text>
+    <text x="48" y="296">│   └── 05_..._script_mode_tinyvgg_model.pth</text>
+    <text x="48" y="320">└── data/</text>
+    <text x="48" y="344">    └── pizza_steak_sushi/</text>
+    <text x="48" y="368">        ├── train/</text>
+    <text x="48" y="392">        │   ├── pizza/  (image01.jpeg, ...)</text>
+    <text x="48" y="416">        │   ├── steak/</text>
+    <text x="48" y="440">        │   └── sushi/</text>
+    <text x="48" y="464">        └── test/  (pizza/, steak/, sushi/)</text>
+  </g>
+
+  <g font-size="14" fill="#1d4ed8" font-weight="600">
+    <text x="560" y="127">Menyiapkan data</text>
+    <text x="560" y="151">Fungsi untuk melatih dan menguji</text>
+    <text x="560" y="175">Membangun model PyTorch</text>
+    <text x="560" y="199">Melatih model PyTorch</text>
+    <text x="560" y="223">Fungsi utilitas</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" marker-end="url(#ar)">
+    <line x1="548" y1="123" x2="300" y2="125"/>
+    <line x1="548" y1="147" x2="240" y2="149"/>
+    <line x1="548" y1="171" x2="285" y2="173"/>
+    <line x1="548" y1="195" x2="240" y2="197"/>
+    <line x1="548" y1="219" x2="240" y2="221"/>
+  </g>
+  <text x="560" y="285" font-size="14" fill="#16a34a" font-weight="600">Model-model terlatih</text>
+  <line x1="548" y1="281" x2="460" y2="283" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="560" y="405" font-size="14" fill="#c2410c" font-weight="600">Data dalam format klasifikasi</text>
+  <text x="560" y="425" font-size="14" fill="#c2410c" font-weight="600">gambar standar</text>
+  <line x1="548" y1="400" x2="470" y2="400" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+</svg>

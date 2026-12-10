@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="Mean absolute error: jarak antara titik prediksi dan titik target, dirata-ratakan">
+<rect width="900" height="400" rx="12" fill="#fff" stroke="#d5dbe5"/>
+<text x="450" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#1f2937">Mean Absolute Error (L1 Loss)</text>
+<line x1="60" y1="340" x2="560" y2="340" stroke="#9ca3af" stroke-width="2"/>
+<line x1="60" y1="340" x2="60" y2="100" stroke="#9ca3af" stroke-width="2"/>
+<g stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4">
+<line x1="130" y1="250" x2="130" y2="300"/>
+<line x1="225" y1="222" x2="225" y2="290"/>
+<line x1="320" y1="194" x2="320" y2="262"/>
+<line x1="415" y1="166" x2="415" y2="232"/>
+<line x1="510" y1="138" x2="510" y2="184"/>
+</g>
+<g fill="#2fb086">
+<circle cx="130" cy="250" r="8"/><circle cx="225" cy="222" r="8"/><circle cx="320" cy="194" r="8"/><circle cx="415" cy="166" r="8"/><circle cx="510" cy="138" r="8"/>
+</g>
+<g fill="#e05a4f">
+<circle cx="130" cy="300" r="8"/><circle cx="225" cy="290" r="8"/><circle cx="320" cy="262" r="8"/><circle cx="415" cy="232" r="8"/><circle cx="510" cy="184" r="8"/>
+</g>
+<circle cx="90" cy="372" r="8" fill="#2fb086"/>
+<text x="106" y="378" font-family="system-ui,sans-serif" font-size="15" fill="#1f2937">Target (data uji)</text>
+<circle cx="260" cy="372" r="8" fill="#e05a4f"/>
+<text x="276" y="378" font-family="system-ui,sans-serif" font-size="15" fill="#1f2937">Prediksi model</text>
+<text x="570" y="110" font-family="system-ui,sans-serif" font-size="15" fill="#6b7280">garis putus = selisih</text>
+<rect x="610" y="140" width="260" height="190" rx="14" fill="#e7f1ff" stroke="#3b82c4" stroke-width="2"/>
+<text x="740" y="172" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#1f2937">Cara menghitung</text>
+<text x="628" y="204" font-family="system-ui,sans-serif" font-size="14" fill="#374151">1. Ukur jarak tiap pasang titik</text>
+<text x="628" y="230" font-family="system-ui,sans-serif" font-size="14" fill="#374151">2. Ambil nilai absolutnya</text>
+<text x="628" y="256" font-family="system-ui,sans-serif" font-size="14" fill="#374151">3. Rata-ratakan semuanya</text>
+<text x="740" y="296" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-style="italic" fill="#374151">Titik menimpa: loss = 0</text>
+<text x="740" y="316" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-style="italic" fill="#374151">Lebih kecil lebih baik</text>
+</svg>

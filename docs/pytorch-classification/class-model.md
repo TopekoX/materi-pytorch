@@ -1,0 +1,96 @@
+# Class Model
+
+## Learning objectives
+
+- Membangun model klasifikasi dengan dua layer `nn.Linear`.
+- Memahami bahwa `in_features` harus cocok dengan `out_features` layer sebelumnya.
+- Memindahkan model ke device target.
+
+Sekarang kita buat model untuk memisahkan lingkaran merah dan biru. Pendekatannya sama seperti model `nn.Linear`
+di bab sebelumnya, tetapi dengan dua layer.
+
+## Kodenya
+
+```python
+class CircleModelV0(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # 2. Dua layer nn.Linear yang bisa menangani bentuk data kita
+        self.layer_1 = nn.Linear(in_features=2, out_features=5)  # 2 fitur masuk, 5 fitur keluar
+        self.layer_2 = nn.Linear(in_features=5, out_features=1)  # 5 fitur masuk, 1 fitur keluar
+
+    # 3. Method forward yang mendefinisikan forward pass
+    def forward(self, x):
+        return self.layer_2(self.layer_1(x))  # x -> layer_1 -> layer_2 -> output
+
+# 4. Buat instance model dan pindahkan ke device target
+model_0 = CircleModelV0().to(device)
+model_0
+```
+
+```text title="Output"
+CircleModelV0(
+  (layer_1): Linear(in_features=2, out_features=5, bias=True)
+  (layer_2): Linear(in_features=5, out_features=1, bias=True)
+)
+```
+
+Model dinamai `CircleModelV0` karena dipakai untuk memisahkan lingkaran. Instance-nya `model_0` karena ini model pertama
+di bab ini.
+
+Langkah-langkahnya:
+
+1. **Subclass `nn.Module`.** Hampir semua model PyTorch adalah subclass `nn.Module` karena ia melakukan banyak hal
+   berguna di balik layar.
+2. **Buat dua layer `nn.Linear`** yang mampu menangani bentuk data kita.
+3. **Definisikan `forward`** yang menguraikan komputasi maju model.
+4. **Buat instance dan pindahkan ke device target.**
+
+## Memilih `in_features` dan `out_features`
+
+Layer harus mampu menangani bentuk data.
+
+- `X_train` berbentuk `[800, 2]`, yaitu 800 sampel dengan dua angka per sampel. Jadi layer pertama harus menerima dua
+  fitur: `in_features=2`. Jumlah fitur ini bergantung pada data. Di data lain bisa 100, atau jutaan.
+- `out_features=5` pada layer pertama: kita **menaikkan** dua angka menjadi lima angka. Angka lima ini bebas
+  (bisa 128 atau 256). Biasanya dipilih kelipatan 8 karena alasan efisiensi komputasi. Di sini dipakai lima agar sederhana.
+- Aturan pokok: *makin banyak hidden unit, makin banyak kesempatan model mempelajari pola*. Dengan dua angka saja,
+  model hanya punya dua angka untuk dipelajari, sedangkan dengan lima angka model punya lebih banyak. Tetapi ada
+  batas atas, karena manfaatnya makin menurun. Jangan langsung memilih 10.000.
+- `in_features` layer kedua **harus sama dengan** `out_features` layer pertama (di sini 5). Jika tidak, akan terjadi
+  *shape mismatch error*.
+- `out_features=1` pada layer kedua (output layer): menghasilkan satu angka, bentuknya sama dengan `y`.
+
+Setiap `nn.Linear` menerapkan transformasi linear pada input, dengan rumus yang sama dengan yang kita temui di bab
+sebelumnya.
+
+## Forward
+
+```python
+return self.layer_2(self.layer_1(x))
+```
+
+Data `x` masuk ke `layer_1`, keluaran `layer_1` masuk ke `layer_2`, dan keluaran `layer_2` adalah output. Untuk data
+latih, `X_train` melewati layer pertama, lalu layer kedua, lalu keluar sebagai prediksi.
+
+## Memeriksa device
+
+```python
+next(model_0.parameters()).device
+```
+
+Hasilnya `cuda:0` jika GPU aktif, dan `cpu` jika tidak. Parameter model berada di device target.
+
+Menulis model sebagai class juga membuatnya mudah dipindahkan ke file Python (misalnya `model.py`) lalu dipakai
+ulang tanpa menulisnya kembali.
+
+!!! warning "Perhatikan `self`"
+    Salah ketik seperti lupa `self.` saat memanggil layer di `forward` akan menimbulkan error. Periksa pesan error
+    dan nama atributnya.
+
+## Ringkasan
+
+- Model klasifikasi dibuat dari dua `nn.Linear`: `in_features=2, out_features=5`, lalu `in_features=5, out_features=1`.
+- `in_features` layer berikutnya harus cocok dengan `out_features` layer sebelumnya.
+- `forward` meneruskan data dari satu layer ke layer berikutnya.
+- Model dipindahkan ke device target dengan `.to(device)`.

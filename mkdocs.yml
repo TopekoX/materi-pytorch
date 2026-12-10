@@ -84,6 +84,176 @@ nav:
       - Akses GPU: pytorch-fundamental/akses-gpu.md
       - Tensor di GPU: pytorch-fundamental/tensor-di-gpu.md
       - Latihan: pytorch-fundamental/latihan.md
+  - PyTorch Workflow:
+      - pytorch-workflow/index.md
+      - Alur Kerja PyTorch: pytorch-workflow/alur-kerja.md
+      - Menyiapkan Data: pytorch-workflow/menyiapkan-data.md
+      - Data Latih dan Uji: pytorch-workflow/split-data.md
+      - Visualisasi Data: pytorch-workflow/visualisasi-data.md
+      - Model Pertama: pytorch-workflow/model-pertama.md
+      - Modul Penting PyTorch: pytorch-workflow/modul-penting.md
+      - Isi Model: pytorch-workflow/isi-model.md
+      - Inference Mode: pytorch-workflow/inference-mode.md
+      - Intuisi Training: pytorch-workflow/intuisi-training.md
+      - Loss dan Optimizer: pytorch-workflow/loss-optimizer.md
+      - Langkah Training Loop: pytorch-workflow/langkah-training-loop.md
+      - Training Loop: pytorch-workflow/training-loop.md
+      - Menjalankan Training: pytorch-workflow/menjalankan-training.md
+      - Testing Loop: pytorch-workflow/testing-loop.md
+      - Kurva Loss: pytorch-workflow/kurva-loss.md
+      - Simpan Model: pytorch-workflow/simpan-model.md
+      - Muat Model: pytorch-workflow/muat-model.md
+      - Device Agnostic: pytorch-workflow/device-agnostic.md
+      - "Menyatukan (1): Data": pytorch-workflow/menyatukan-data.md
+      - "Menyatukan (2): Model": pytorch-workflow/menyatukan-model.md
+      - "Menyatukan (3): Training": pytorch-workflow/menyatukan-training.md
+      - "Menyatukan (4): Prediksi": pytorch-workflow/menyatukan-prediksi.md
+      - "Menyatukan (5): Simpan dan Muat": pytorch-workflow/menyatukan-simpan-muat.md
+      - Latihan: pytorch-workflow/latihan.md
+  - PyTorch Neural Network Classification:
+      - pytorch-classification/index.md
+      - Apa itu Klasifikasi: pytorch-classification/klasifikasi.md
+      - Input dan Output: pytorch-classification/input-output.md
+      - Arsitektur Klasifikasi: pytorch-classification/arsitektur.md
+      - Membuat Data: pytorch-classification/membuat-data.md
+      - Data ke Tensor: pytorch-classification/data-tensor.md
+      - Persiapan Model: pytorch-classification/persiapan-model.md
+      - Class Model: pytorch-classification/class-model.md
+      - Visual Model: pytorch-classification/visual-model.md
+      - nn.Sequential: pytorch-classification/sequential.md
+      - Prediksi Awal: pytorch-classification/prediksi-awal.md
+      - Loss, Optimizer, dan Akurasi: pytorch-classification/loss-optimizer-akurasi.md
+      - Logit ke Label: pytorch-classification/logit-ke-label.md
+      - Training Loop Klasifikasi: pytorch-classification/training-loop-klasifikasi.md
+      - Decision Boundary: pytorch-classification/decision-boundary.md
+      - Memperbaiki Model: pytorch-classification/memperbaiki-model.md
+      - Model Lebih Besar: pytorch-classification/model-v1.md
+      - Melatih Model V1: pytorch-classification/melatih-model-v1.md
+      - Data Garis Lurus: pytorch-classification/data-garis-lurus.md
+      - Model di Garis Lurus: pytorch-classification/model-garis-lurus.md
+      - Non-Linearitas: pytorch-classification/non-linearitas.md
+      - Model Non-Linear: pytorch-classification/model-non-linear.md
+      - Melatih Model Non-Linear: pytorch-classification/melatih-model-non-linear.md
+      - Evaluasi Model Non-Linear: pytorch-classification/evaluasi-non-linear.md
+      - Fungsi Aktivasi: pytorch-classification/fungsi-aktivasi.md
+      - Data Multiclass: pytorch-classification/data-multiclass.md
+      - Model Multiclass: pytorch-classification/model-multiclass.md
+      - Loss dan Optimizer Multiclass: pytorch-classification/loss-optimizer-multiclass.md
+      - Logit ke Softmax: pytorch-classification/logit-softmax.md
+      - Training Loop Multiclass: pytorch-classification/training-loop-multiclass.md
+      - Evaluasi Multiclass: pytorch-classification/evaluasi-multiclass.md
+      - Metrik Klasifikasi: pytorch-classification/metrik-klasifikasi.md
+      - Latihan: pytorch-classification/latihan.md
+  - PyTorch Computer Vision:
+      - pytorch-computer-vision/index.md
+      - Apa itu Computer Vision: pytorch-computer-vision/computer-vision.md
+      - Input dan Output: pytorch-computer-vision/input-output.md
+      - Apa itu CNN: pytorch-computer-vision/cnn.md
+      - Pustaka Computer Vision: pytorch-computer-vision/pustaka-cv.md
+      - Dataset FashionMNIST: pytorch-computer-vision/dataset-fashion-mnist.md
+      - Visualisasi Gambar: pytorch-computer-vision/visualisasi-gambar.md
+      - Mini-Batch: pytorch-computer-vision/mini-batch.md
+      - DataLoader: pytorch-computer-vision/dataloader.md
+      - Model Baseline dan Flatten: pytorch-computer-vision/layer-flatten.md
+      - Model V0: pytorch-computer-vision/model-v0.md
+      - Loss, Optimizer, dan Metrik: pytorch-computer-vision/loss-optimizer-metrik.md
+      - Mengukur Waktu: pytorch-computer-vision/waktu-eksperimen.md
+      - Training Loop per Batch: pytorch-computer-vision/training-loop-batch.md
+      - Hasil Baseline: pytorch-computer-vision/hasil-baseline.md
+      - Fungsi Evaluasi: pytorch-computer-vision/fungsi-evaluasi.md
+      - Device Agnostic: pytorch-computer-vision/device-agnostic.md
+      - Model V1: pytorch-computer-vision/model-v1.md
+      - Loss dan Optimizer V1: pytorch-computer-vision/loss-optimizer-v1.md
+      - Fungsi Train Step: pytorch-computer-vision/train-step.md
+      - Fungsi Test Step: pytorch-computer-vision/test-step.md
+      - Melatih Model V1: pytorch-computer-vision/melatih-model-v1.md
+      - Evaluasi dengan Device: pytorch-computer-vision/eval-device.md
+      - Model CNN: pytorch-computer-vision/cnn-explainer.md
+      - Model V2 (TinyVGG): pytorch-computer-vision/model-v2.md
+      - Memahami nn.Conv2d: pytorch-computer-vision/conv2d.md
+      - Memahami nn.MaxPool2d: pytorch-computer-vision/maxpool2d.md
+      - Forward Pass dengan Data Dummy: pytorch-computer-vision/forward-dummy.md
+      - Loss dan Optimizer V2: pytorch-computer-vision/loss-optimizer-v2.md
+      - Melatih CNN: pytorch-computer-vision/melatih-cnn.md
+      - Membandingkan Model: pytorch-computer-vision/bandingkan-model.md
+      - Prediksi Acak: pytorch-computer-vision/prediksi-acak.md
+      - Plot Prediksi: pytorch-computer-vision/plot-prediksi.md
+      - Prediksi pada Seluruh Data Uji: pytorch-computer-vision/prediksi-seluruh-data-uji.md
+      - Confusion Matrix: pytorch-computer-vision/confusion-matrix.md
+      - Simpan dan Muat Model: pytorch-computer-vision/simpan-muat-model.md
+      - Rangkuman dan Latihan: pytorch-computer-vision/latihan.md
+  - PyTorch Custom Datasets:
+      - pytorch-custom-datasets/index.md
+      - Apa itu Dataset Kustom: pytorch-custom-datasets/dataset-kustom.md
+      - Persiapan dan Device: pytorch-custom-datasets/persiapan.md
+      - Mengunduh Data: pytorch-custom-datasets/unduh-data.md
+      - Menjelajahi Data: pytorch-custom-datasets/menjelajahi-data.md
+      - Gambar Acak dengan PIL: pytorch-custom-datasets/gambar-acak-pil.md
+      - Gambar dengan Matplotlib: pytorch-custom-datasets/gambar-matplotlib.md
+      - Transformasi Data: pytorch-custom-datasets/transformasi-data.md
+      - Visualisasi Transformasi: pytorch-custom-datasets/visualisasi-transformasi.md
+      - ImageFolder: pytorch-custom-datasets/image-folder.md
+      - Gambar dari Dataset Latih: pytorch-custom-datasets/visualisasi-dataset.md
+      - DataLoader untuk Gambar: pytorch-custom-datasets/dataloader-gambar.md
+      - Dataset Buatan Sendiri: pytorch-custom-datasets/dataset-buatan-sendiri.md
+      - Fungsi find_classes: pytorch-custom-datasets/find-classes.md
+      - Kelas Dataset Kustom: pytorch-custom-datasets/kelas-dataset.md
+      - Menguji Dataset Buatan: pytorch-custom-datasets/uji-dataset-buatan.md
+      - Fungsi Tampilkan Gambar Acak: pytorch-custom-datasets/tampilkan-gambar-acak.md
+      - DataLoader dari Dataset Buatan: pytorch-custom-datasets/dataloader-buatan.md
+      - Data Augmentation: pytorch-custom-datasets/data-augmentation.md
+      - Data untuk Model 0: pytorch-custom-datasets/data-model-0.md
+      - TinyVGG dari Awal: pytorch-custom-datasets/tinyvgg-dari-awal.md
+      - Forward Pass pada Satu Batch: pytorch-custom-datasets/forward-satu-batch.md
+      - Ringkasan Model dengan torchinfo: pytorch-custom-datasets/torchinfo.md
+      - Fungsi Train Step dan Test Step: pytorch-custom-datasets/train-test-step.md
+      - Fungsi Train: pytorch-custom-datasets/fungsi-train.md
+      - Melatih Model 0: pytorch-custom-datasets/melatih-model-0.md
+      - Kurva Loss Model 0: pytorch-custom-datasets/kurva-loss-model-0.md
+      - Overfitting dan Underfitting: pytorch-custom-datasets/overfitting-underfitting.md
+      - Data dengan Augmentasi: pytorch-custom-datasets/data-augmented.md
+      - Melatih Model 1: pytorch-custom-datasets/melatih-model-1.md
+      - Kurva Loss Model 1: pytorch-custom-datasets/kurva-loss-model-1.md
+      - Membandingkan Kurva Model: pytorch-custom-datasets/bandingkan-kurva.md
+      - Mengunduh Gambar Kustom: pytorch-custom-datasets/unduh-gambar-kustom.md
+      - Memuat Gambar Kustom: pytorch-custom-datasets/muat-gambar-kustom.md
+      - Prediksi pada Gambar Kustom: pytorch-custom-datasets/prediksi-gambar-kustom.md
+      - Dari Logit ke Label: pytorch-custom-datasets/logit-ke-label.md
+      - Fungsi Prediksi dan Plot: pytorch-custom-datasets/fungsi-prediksi.md
+      - Rangkuman dan Latihan: pytorch-custom-datasets/rangkuman-latihan.md
+  - PyTorch Going Modular:
+      - pytorch-going-modular/index.md
+      - Apa itu Going Modular: pytorch-going-modular/apa-itu-going-modular.md
+      - Notebook Cell Mode dan Script Mode: pytorch-going-modular/notebook-cell-script.md
+      - Menjalankan Cell Mode: pytorch-going-modular/cell-mode-data.md
+      - Magic writefile dan data_setup.py: pytorch-going-modular/writefile-data-setup.md
+      - Mengisi data_setup.py: pytorch-going-modular/isi-data-setup.md
+      - Membuat model_builder.py: pytorch-going-modular/model-builder.md
+      - Membuat engine.py: pytorch-going-modular/engine-py.md
+      - Membuat utils.py: pytorch-going-modular/utils-py.md
+      - Membuat train.py: pytorch-going-modular/train-py.md
+      - Rangkuman dan Latihan: pytorch-going-modular/rangkuman-latihan.md
+  - PyTorch Transfer Learning:
+      - pytorch-transfer-learning/index.md
+      - Apa itu Transfer Learning: pytorch-transfer-learning/apa-itu-transfer-learning.md
+      - Sumber Model Pre-trained: pytorch-transfer-learning/sumber-model-pretrained.md
+      - Persiapan Notebook: pytorch-transfer-learning/persiapan-notebook.md
+      - Mengimpor Kode Sebelumnya: pytorch-transfer-learning/impor-kode-sebelumnya.md
+      - Mengunduh Data: pytorch-transfer-learning/unduh-data.md
+      - Transformasi Manual: pytorch-transfer-learning/transform-manual.md
+      - Transformasi Otomatis: pytorch-transfer-learning/transform-otomatis.md
+      - Memilih Model Pre-trained: pytorch-transfer-learning/memilih-model.md
+      - Menyiapkan Model Pre-trained: pytorch-transfer-learning/model-pretrained.md
+      - Jenis Transfer Learning: pytorch-transfer-learning/jenis-transfer-learning.md
+      - Ringkasan Model Pre-trained: pytorch-transfer-learning/ringkasan-torchinfo.md
+      - Membekukan Layer dan Mengganti Classifier: pytorch-transfer-learning/bekukan-ganti-classifier.md
+      - Melatih Model Transfer Learning: pytorch-transfer-learning/melatih-model.md
+      - Kurva Loss Transfer Learning: pytorch-transfer-learning/kurva-loss.md
+      - Rencana Prediksi pada Gambar: pytorch-transfer-learning/rencana-prediksi.md
+      - Fungsi Prediksi dan Plot: pytorch-transfer-learning/fungsi-prediksi.md
+      - Prediksi pada Data Uji: pytorch-transfer-learning/prediksi-data-uji.md
+      - Prediksi pada Gambar Kustom: pytorch-transfer-learning/prediksi-gambar-kustom.md
+      - Rangkuman dan Latihan: pytorch-transfer-learning/rangkuman-latihan.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

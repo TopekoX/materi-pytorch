@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="960" height="380" fill="#ffffff"/>
+  <text x="480" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">EfficientNet sebagai feature extractor</text>
+
+  <!-- input data -->
+  <text x="85" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Data input</text>
+  <text x="85" y="90" text-anchor="middle" font-size="12" fill="#64748b">(pizza, steak, sushi)</text>
+  <rect x="45" y="104" width="80" height="52" rx="6" fill="#fde68a" stroke="#f59e0b"/><text x="85" y="135" text-anchor="middle" font-size="13" fill="#334155">pizza</text>
+  <rect x="45" y="166" width="80" height="52" rx="6" fill="#fecaca" stroke="#ef4444"/><text x="85" y="197" text-anchor="middle" font-size="13" fill="#334155">steak</text>
+  <rect x="45" y="228" width="80" height="52" rx="6" fill="#bfdbfe" stroke="#3b82f6"/><text x="85" y="259" text-anchor="middle" font-size="13" fill="#334155">sushi</text>
+  <line x1="135" y1="192" x2="180" y2="192" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- backbone -->
+  <text x="455" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">Tetap (frozen, pre-trained pada ImageNet)</text>
+  <rect x="190" y="90" width="530" height="200" rx="16" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#2563eb">
+    <rect x="212" y="130" width="34" height="120" rx="4"/><rect x="256" y="130" width="34" height="120" rx="4"/><rect x="300" y="130" width="34" height="120" rx="4"/>
+    <rect x="344" y="130" width="34" height="120" rx="4"/><rect x="388" y="130" width="34" height="120" rx="4"/><rect x="432" y="130" width="34" height="120" rx="4"/>
+    <rect x="476" y="130" width="34" height="120" rx="4"/><rect x="520" y="130" width="34" height="120" rx="4"/><rect x="564" y="130" width="34" height="120" rx="4"/>
+  </g>
+  <rect x="612" y="130" width="34" height="120" rx="4" fill="#14b8a6"/>
+  <text x="400" y="272" text-anchor="middle" font-size="12" fill="#334155">features (banyak blok konvolusi)</text>
+  <text x="629" y="272" text-anchor="middle" font-size="12" fill="#334155">avgpool</text>
+  <text x="455" y="116" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">EfficientNet_B0 backbone</text>
+  <text x="455" y="332" text-anchor="middle" font-size="12" fill="#64748b" font-family="Consolas, monospace">torchvision.models.efficientnet_b0</text>
+
+  <line x1="725" y1="190" x2="770" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="640" y="212" text-anchor="middle" font-size="11" fill="#64748b"></text>
+
+  <!-- classifier -->
+  <text x="810" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">Berubah</text>
+  <text x="810" y="92" text-anchor="middle" font-size="12" fill="#16a34a">(sama dengan jumlah kelas)</text>
+  <rect x="780" y="130" width="60" height="120" rx="6" fill="#ec4899"/>
+  <text x="810" y="198" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">3</text>
+  <text x="810" y="272" text-anchor="middle" font-size="12" fill="#334155">classifier (Linear)</text>
+  <text x="810" y="290" text-anchor="middle" font-size="11" fill="#64748b" font-family="Consolas, monospace">torch.nn.Linear</text>
+  <line x1="850" y1="190" x2="885" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="920" y="168" text-anchor="middle" font-size="12" fill="#334155">pizza</text>
+  <text x="920" y="192" text-anchor="middle" font-size="12" fill="#334155">steak</text>
+  <text x="920" y="216" text-anchor="middle" font-size="12" fill="#334155">sushi</text>
+</svg>
