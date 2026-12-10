@@ -182,6 +182,78 @@ nav:
       - Confusion Matrix: pytorch-computer-vision/confusion-matrix.md
       - Simpan dan Muat Model: pytorch-computer-vision/simpan-muat-model.md
       - Rangkuman dan Latihan: pytorch-computer-vision/latihan.md
+  - PyTorch Custom Datasets:
+      - pytorch-custom-datasets/index.md
+      - Apa itu Dataset Kustom: pytorch-custom-datasets/dataset-kustom.md
+      - Persiapan dan Device: pytorch-custom-datasets/persiapan.md
+      - Mengunduh Data: pytorch-custom-datasets/unduh-data.md
+      - Menjelajahi Data: pytorch-custom-datasets/menjelajahi-data.md
+      - Gambar Acak dengan PIL: pytorch-custom-datasets/gambar-acak-pil.md
+      - Gambar dengan Matplotlib: pytorch-custom-datasets/gambar-matplotlib.md
+      - Transformasi Data: pytorch-custom-datasets/transformasi-data.md
+      - Visualisasi Transformasi: pytorch-custom-datasets/visualisasi-transformasi.md
+      - ImageFolder: pytorch-custom-datasets/image-folder.md
+      - Gambar dari Dataset Latih: pytorch-custom-datasets/visualisasi-dataset.md
+      - DataLoader untuk Gambar: pytorch-custom-datasets/dataloader-gambar.md
+      - Dataset Buatan Sendiri: pytorch-custom-datasets/dataset-buatan-sendiri.md
+      - Fungsi find_classes: pytorch-custom-datasets/find-classes.md
+      - Kelas Dataset Kustom: pytorch-custom-datasets/kelas-dataset.md
+      - Menguji Dataset Buatan: pytorch-custom-datasets/uji-dataset-buatan.md
+      - Fungsi Tampilkan Gambar Acak: pytorch-custom-datasets/tampilkan-gambar-acak.md
+      - DataLoader dari Dataset Buatan: pytorch-custom-datasets/dataloader-buatan.md
+      - Data Augmentation: pytorch-custom-datasets/data-augmentation.md
+      - Data untuk Model 0: pytorch-custom-datasets/data-model-0.md
+      - TinyVGG dari Awal: pytorch-custom-datasets/tinyvgg-dari-awal.md
+      - Forward Pass pada Satu Batch: pytorch-custom-datasets/forward-satu-batch.md
+      - Ringkasan Model dengan torchinfo: pytorch-custom-datasets/torchinfo.md
+      - Fungsi Train Step dan Test Step: pytorch-custom-datasets/train-test-step.md
+      - Fungsi Train: pytorch-custom-datasets/fungsi-train.md
+      - Melatih Model 0: pytorch-custom-datasets/melatih-model-0.md
+      - Kurva Loss Model 0: pytorch-custom-datasets/kurva-loss-model-0.md
+      - Overfitting dan Underfitting: pytorch-custom-datasets/overfitting-underfitting.md
+      - Data dengan Augmentasi: pytorch-custom-datasets/data-augmented.md
+      - Melatih Model 1: pytorch-custom-datasets/melatih-model-1.md
+      - Kurva Loss Model 1: pytorch-custom-datasets/kurva-loss-model-1.md
+      - Membandingkan Kurva Model: pytorch-custom-datasets/bandingkan-kurva.md
+      - Mengunduh Gambar Kustom: pytorch-custom-datasets/unduh-gambar-kustom.md
+      - Memuat Gambar Kustom: pytorch-custom-datasets/muat-gambar-kustom.md
+      - Prediksi pada Gambar Kustom: pytorch-custom-datasets/prediksi-gambar-kustom.md
+      - Dari Logit ke Label: pytorch-custom-datasets/logit-ke-label.md
+      - Fungsi Prediksi dan Plot: pytorch-custom-datasets/fungsi-prediksi.md
+      - Rangkuman dan Latihan: pytorch-custom-datasets/rangkuman-latihan.md
+  - PyTorch Going Modular:
+      - pytorch-going-modular/index.md
+      - Apa itu Going Modular: pytorch-going-modular/apa-itu-going-modular.md
+      - Notebook Cell Mode dan Script Mode: pytorch-going-modular/notebook-cell-script.md
+      - Menjalankan Cell Mode: pytorch-going-modular/cell-mode-data.md
+      - Magic writefile dan data_setup.py: pytorch-going-modular/writefile-data-setup.md
+      - Mengisi data_setup.py: pytorch-going-modular/isi-data-setup.md
+      - Membuat model_builder.py: pytorch-going-modular/model-builder.md
+      - Membuat engine.py: pytorch-going-modular/engine-py.md
+      - Membuat utils.py: pytorch-going-modular/utils-py.md
+      - Membuat train.py: pytorch-going-modular/train-py.md
+      - Rangkuman dan Latihan: pytorch-going-modular/rangkuman-latihan.md
+  - PyTorch Transfer Learning:
+      - pytorch-transfer-learning/index.md
+      - Apa itu Transfer Learning: pytorch-transfer-learning/apa-itu-transfer-learning.md
+      - Sumber Model Pre-trained: pytorch-transfer-learning/sumber-model-pretrained.md
+      - Persiapan Notebook: pytorch-transfer-learning/persiapan-notebook.md
+      - Mengimpor Kode Sebelumnya: pytorch-transfer-learning/impor-kode-sebelumnya.md
+      - Mengunduh Data: pytorch-transfer-learning/unduh-data.md
+      - Transformasi Manual: pytorch-transfer-learning/transform-manual.md
+      - Transformasi Otomatis: pytorch-transfer-learning/transform-otomatis.md
+      - Memilih Model Pre-trained: pytorch-transfer-learning/memilih-model.md
+      - Menyiapkan Model Pre-trained: pytorch-transfer-learning/model-pretrained.md
+      - Jenis Transfer Learning: pytorch-transfer-learning/jenis-transfer-learning.md
+      - Ringkasan Model Pre-trained: pytorch-transfer-learning/ringkasan-torchinfo.md
+      - Membekukan Layer dan Mengganti Classifier: pytorch-transfer-learning/bekukan-ganti-classifier.md
+      - Melatih Model Transfer Learning: pytorch-transfer-learning/melatih-model.md
+      - Kurva Loss Transfer Learning: pytorch-transfer-learning/kurva-loss.md
+      - Rencana Prediksi pada Gambar: pytorch-transfer-learning/rencana-prediksi.md
+      - Fungsi Prediksi dan Plot: pytorch-transfer-learning/fungsi-prediksi.md
+      - Prediksi pada Data Uji: pytorch-transfer-learning/prediksi-data-uji.md
+      - Prediksi pada Gambar Kustom: pytorch-transfer-learning/prediksi-gambar-kustom.md
+      - Rangkuman dan Latihan: pytorch-transfer-learning/rangkuman-latihan.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Jenis Transfer Learning</text>
+
+  <!-- ===== Column 1: original ===== -->
+  <rect x="60" y="76" width="160" height="30" rx="4" fill="#ec4899"/>
+  <text x="140" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Output layer (1000)</text>
+  <rect x="40" y="118" width="200" height="252" rx="12" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="75" y="132" width="130" height="40" rx="4" fill="#14b8a6"/><text x="140" y="157" text-anchor="middle" font-size="13" fill="#ffffff">Layer 235</text>
+  <rect x="75" y="180" width="130" height="40" rx="4" fill="#14b8a6"/><text x="140" y="205" text-anchor="middle" font-size="13" fill="#ffffff">Layer 234</text>
+  <text x="140" y="240" text-anchor="middle" font-size="18" fill="#64748b">⋮</text>
+  <rect x="75" y="252" width="130" height="40" rx="4" fill="#2563eb"/><text x="140" y="277" text-anchor="middle" font-size="13" fill="#ffffff">Layer 2</text>
+  <rect x="75" y="306" width="130" height="40" rx="4" fill="#2563eb"/><text x="140" y="331" text-anchor="middle" font-size="13" fill="#ffffff">Input layer</text>
+  <ellipse cx="140" cy="410" rx="46" ry="12" fill="#fb923c"/><rect x="94" y="410" width="92" height="40" fill="#fb923c"/><ellipse cx="140" cy="450" rx="46" ry="12" fill="#fb923c"/><ellipse cx="140" cy="410" rx="46" ry="12" fill="#fdba74"/>
+  <text x="140" y="486" text-anchor="middle" font-size="12" fill="#334155">Dataset besar (mis. ImageNet)</text>
+  <text x="140" y="526" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Model asli</text>
+
+  <!-- ===== Column 2: feature extraction ===== -->
+  <rect x="400" y="76" width="160" height="30" rx="4" fill="#ec4899"/>
+  <text x="480" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Output layer (3)</text>
+  <rect x="380" y="118" width="200" height="252" rx="12" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="415" y="132" width="130" height="40" rx="4" fill="#14b8a6"/><text x="480" y="157" text-anchor="middle" font-size="13" fill="#ffffff">Layer 235</text>
+  <rect x="415" y="180" width="130" height="40" rx="4" fill="#14b8a6"/><text x="480" y="205" text-anchor="middle" font-size="13" fill="#ffffff">Layer 234</text>
+  <text x="480" y="240" text-anchor="middle" font-size="18" fill="#64748b">⋮</text>
+  <rect x="415" y="252" width="130" height="40" rx="4" fill="#2563eb"/><text x="480" y="277" text-anchor="middle" font-size="13" fill="#ffffff">Layer 2</text>
+  <rect x="415" y="306" width="130" height="40" rx="4" fill="#2563eb"/><text x="480" y="331" text-anchor="middle" font-size="13" fill="#ffffff">Input layer</text>
+  <ellipse cx="480" cy="410" rx="30" ry="9" fill="#fb923c"/><rect x="450" y="410" width="60" height="40" fill="#fb923c"/><ellipse cx="480" cy="450" rx="30" ry="9" fill="#fb923c"/><ellipse cx="480" cy="410" rx="30" ry="9" fill="#fdba74"/>
+  <text x="480" y="486" text-anchor="middle" font-size="12" fill="#334155">Dataset kustom (3 kelas makanan)</text>
+  <text x="480" y="526" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Feature extraction</text>
+
+  <!-- ===== Column 3: fine-tuning ===== -->
+  <rect x="740" y="76" width="160" height="30" rx="4" fill="#ec4899"/>
+  <text x="820" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Output layer (3)</text>
+  <rect x="720" y="118" width="200" height="110" rx="12" fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="755" y="132" width="130" height="40" rx="4" fill="#14b8a6"/><text x="820" y="157" text-anchor="middle" font-size="13" fill="#ffffff">Layer 235</text>
+  <rect x="755" y="180" width="130" height="40" rx="4" fill="#14b8a6"/><text x="820" y="205" text-anchor="middle" font-size="13" fill="#ffffff">Layer 234</text>
+  <text x="820" y="244" text-anchor="middle" font-size="18" fill="#64748b">⋮</text>
+  <rect x="720" y="256" width="200" height="114" rx="12" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="755" y="262" width="130" height="40" rx="4" fill="#2563eb"/><text x="820" y="287" text-anchor="middle" font-size="13" fill="#ffffff">Layer 2</text>
+  <rect x="755" y="316" width="130" height="40" rx="4" fill="#2563eb"/><text x="820" y="341" text-anchor="middle" font-size="13" fill="#ffffff">Input layer</text>
+  <ellipse cx="820" cy="410" rx="30" ry="9" fill="#fb923c"/><rect x="790" y="410" width="60" height="40" fill="#fb923c"/><ellipse cx="820" cy="450" rx="30" ry="9" fill="#fb923c"/><ellipse cx="820" cy="410" rx="30" ry="9" fill="#fdba74"/>
+  <text x="820" y="486" text-anchor="middle" font-size="12" fill="#334155">Dataset kustom (lebih banyak)</text>
+  <text x="820" y="526" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Fine-tuning</text>
+  <text x="935" y="150" text-anchor="end" font-size="11" fill="#be185d"></text>
+
+  <!-- ===== Labels between columns 1 and 2 ===== -->
+  <text x="310" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#16a34a">Berubah</text>
+  <line x1="268" y1="102" x2="352" y2="102" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="310" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">Tetap (frozen)</text>
+  <line x1="268" y1="248" x2="352" y2="248" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="310" y="424" text-anchor="middle" font-size="12" font-weight="600" fill="#16a34a">Berubah</text>
+  <line x1="268" y1="432" x2="352" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- ===== Labels between columns 2 and 3 ===== -->
+  <text x="650" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">Tetap</text>
+  <line x1="608" y1="102" x2="692" y2="102" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="650" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="#16a34a">Berubah (unfrozen)</text>
+  <line x1="608" y1="176" x2="692" y2="176" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="650" y="300" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">Tetap (frozen)</text>
+  <line x1="608" y1="308" x2="692" y2="308" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="650" y="424" text-anchor="middle" font-size="12" font-weight="600" fill="#d97706">Bisa berubah</text>
+  <line x1="608" y1="432" x2="692" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <text x="480" y="52" text-anchor="middle" font-size="12" fill="#64748b">Layer atas dilatih ulang pada data baru saat fine-tuning; fine-tuning biasanya butuh lebih banyak data</text>
+</svg>

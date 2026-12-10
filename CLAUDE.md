@@ -44,6 +44,13 @@ Situs: https://TopekoX.github.io/materi-pytorch/ (repo `TopekoX/materi-pytorch`)
   memperbaiki model, non-linearitas, multiclass, metrik, dan latihan). Sudah di-commit di branch
   `materi-pytorch-classification`, belum ada pull request atau deploy.
 - Bab "PyTorch Computer Vision" ada di `docs/pytorch-computer-vision/` (36 sub-bab: FashionMNIST, DataLoader, baseline,
-  model non-linear di GPU, CNN TinyVGG, confusion matrix, simpan/muat model, dan rangkuman). Belum di-commit, belum ada pull request atau deploy.
-- Bab setelahnya (custom datasets) belum dimulai.
+  model non-linear di GPU, CNN TinyVGG, confusion matrix, simpan/muat model, dan rangkuman). Sudah di-commit (`e0f74c0`) di branch
+  `materi-pytorch-computer-vision`, belum ada pull request atau deploy.
+- Bab "PyTorch Custom Datasets" ada di `docs/pytorch-custom-datasets/` (37 sub-bab: data pizza/steak/sushi, ImageFolder dan Dataset buatan,
+  TinyVGG, train/test step, kurva loss, augmentasi, prediksi gambar kustom, dan rangkuman). Belum di-commit, belum ada pull request atau deploy.
+- Bab "PyTorch Going Modular" ada di `docs/pytorch-going-modular/` (10 sub-bab: cell mode vs script mode, `%%writefile`, skrip
+  `data_setup`, `model_builder`, `engine`, `utils`, `train`, dan latihan). Belum di-commit, belum ada pull request atau deploy.
+- Bab "PyTorch Transfer Learning" ada di `docs/pytorch-transfer-learning/` (19 sub-bab: model pre-trained EfficientNet_B0, transformasi manual/otomatis,
+  feature extraction, melatih, kurva loss, dan prediksi gambar). Belum di-commit, belum ada pull request atau deploy.
+- Bab setelahnya (experiment tracking) belum dimulai.
 - Output kode yang masih kosong: nilai acak (`torch.rand`), versi torch, dan `nvidia-smi`.
