@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="Pembagian data menjadi training set, validation set, dan test set">
+<rect width="900" height="360" rx="12" fill="#fff" stroke="#d5dbe5"/>
+<text x="450" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#1f2937">Tiga Himpunan Data</text>
+<text x="450" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#6b7280">Contoh: 100 data dibagi 70 / 15 / 15</text>
+<rect x="50" y="100" width="560" height="70" rx="8" fill="#e7f1ff" stroke="#3b82c4" stroke-width="2"/>
+<text x="330" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#1f2937">Training</text>
+<text x="330" y="156" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#374151">70%</text>
+<rect x="610" y="100" width="120" height="70" rx="8" fill="#fff4e0" stroke="#e0932f" stroke-width="2"/>
+<text x="670" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#1f2937">Validation</text>
+<text x="670" y="156" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#374151">15%</text>
+<rect x="730" y="100" width="120" height="70" rx="8" fill="#e6faf3" stroke="#2fb086" stroke-width="2"/>
+<text x="790" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#1f2937">Test</text>
+<text x="790" y="156" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#374151">15%</text>
+<rect x="50" y="205" width="22" height="22" rx="4" fill="#e7f1ff" stroke="#3b82c4" stroke-width="2"/>
+<text x="86" y="223" font-family="system-ui,sans-serif" font-size="17" fill="#1f2937"><tspan font-weight="700">Training</tspan>: materi kuliah. Tempat model belajar pola.</text>
+<rect x="50" y="245" width="22" height="22" rx="4" fill="#fff4e0" stroke="#e0932f" stroke-width="2"/>
+<text x="86" y="263" font-family="system-ui,sans-serif" font-size="17" fill="#1f2937"><tspan font-weight="700">Validation</tspan>: ujian latihan. Untuk menyetel dan memilih model (sering, tidak selalu).</text>
+<rect x="50" y="285" width="22" height="22" rx="4" fill="#e6faf3" stroke="#2fb086" stroke-width="2"/>
+<text x="86" y="303" font-family="system-ui,sans-serif" font-size="17" fill="#1f2937"><tspan font-weight="700">Test</tspan>: ujian akhir. Menguji generalisasi pada data yang belum pernah dilihat.</text>
+<text x="450" y="340" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-style="italic" fill="#6b7280">Model tidak boleh melihat validation dan test set saat belajar.</text>
+</svg>

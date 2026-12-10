@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="Lima langkah dalam training loop PyTorch yang diulang di setiap epoch">
+<rect width="900" height="400" rx="12" fill="#fff" stroke="#d5dbe5"/>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6b7280"/></marker></defs>
+<text x="450" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#1f2937">Langkah Training Loop</text>
+<text x="450" y="80" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="16" fill="#374151">for epoch in range(epochs):  model.train()</text>
+<rect x="30" y="110" width="150" height="140" rx="14" fill="#e7f1ff" stroke="#3b82c4" stroke-width="2"/>
+<circle cx="55" cy="136" r="14" fill="#3b82c4"/><text x="55" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">1</text>
+<text x="75" y="142" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1f2937">Forward pass</text>
+<text x="105" y="184" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#374151">model(X_train)</text>
+<text x="105" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#374151">buat prediksi</text>
+<rect x="200" y="110" width="150" height="140" rx="14" fill="#e6faf3" stroke="#2fb086" stroke-width="2"/>
+<circle cx="225" cy="136" r="14" fill="#2fb086"/><text x="225" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">2</text>
+<text x="245" y="142" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1f2937">Hitung loss</text>
+<text x="275" y="184" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#374151">loss_fn(y_pred,</text>
+<text x="275" y="202" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#374151">y_train)</text>
+<text x="275" y="228" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#374151">ukur kesalahan</text>
+<rect x="370" y="110" width="150" height="140" rx="14" fill="#fff4e0" stroke="#e0932f" stroke-width="2"/>
+<circle cx="395" cy="136" r="14" fill="#e0932f"/><text x="395" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">3</text>
+<text x="415" y="142" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1f2937">Zero grad</text>
+<text x="445" y="184" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#374151">optimizer.</text>
+<text x="445" y="202" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#374151">zero_grad()</text>
+<text x="445" y="228" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#374151">nolkan gradien</text>
+<rect x="540" y="110" width="150" height="140" rx="14" fill="#fdecea" stroke="#e05a4f" stroke-width="2"/>
+<circle cx="565" cy="136" r="14" fill="#e05a4f"/><text x="565" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">4</text>
+<text x="585" y="142" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1f2937">Backward</text>
+<text x="615" y="184" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#374151">loss.backward()</text>
+<text x="615" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#374151">hitung gradien</text>
+<rect x="710" y="110" width="160" height="140" rx="14" fill="#efe9fb" stroke="#7c5cc4" stroke-width="2"/>
+<circle cx="735" cy="136" r="14" fill="#7c5cc4"/><text x="735" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff">5</text>
+<text x="755" y="142" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#1f2937">Step</text>
+<text x="790" y="184" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#374151">optimizer.step()</text>
+<text x="790" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#374151">geser parameter</text>
+<line x1="181" y1="180" x2="197" y2="180" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<line x1="351" y1="180" x2="367" y2="180" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<line x1="521" y1="180" x2="537" y2="180" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<line x1="691" y1="180" x2="707" y2="180" stroke="#6b7280" stroke-width="2" marker-end="url(#a)"/>
+<path d="M790,252 V310 H105 V254" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="450" y="338" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#374151">ulangi untuk setiap epoch</text>
+<text x="450" y="372" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-style="italic" fill="#6b7280">Training loop belajar dari data latih. Testing loop mengevaluasi dengan data uji.</text>
+</svg>
