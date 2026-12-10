@@ -1,0 +1,73 @@
+# Isi Model
+
+## Learning objectives
+
+- Membuat instance dari model dan memeriksa parameternya dengan `parameters()`.
+- Melihat parameter berlabel lewat `state_dict()`.
+- Memakai `torch.manual_seed` agar nilai acak bisa diulang.
+
+Setelah model dibuat, mari lihat isinya. Kamu mungkin bisa menebak: ada `weights` dan `bias` yang kita
+definisikan di constructor.
+
+## Membuat instance
+
+Karena parameter model dibuat dengan `torch.randn`, nilainya berbeda setiap kali model dibuat. Agar hasilnya
+bisa diulang, atur *random seed* lebih dulu:
+
+```python
+torch.manual_seed(42)
+
+# Buat instance dari model (subclass dari nn.Module)
+model_0 = LinearRegressionModel()
+```
+
+Model diberi nama `model_0` karena ia model pertama. Nanti akan ada banyak model, jadi diberi nomor.
+
+## Parameter
+
+```python
+list(model_0.parameters())
+```
+
+`parameters()` mengembalikan *generator*, jadi dibungkus `list()` agar bisa dilihat. Hasilnya dua tensor
+bertanda `Parameter containing` dengan `requires_grad=True`. Nilainya acak, jadi tidak ditulis di sini. Dengan seed
+yang sama kamu akan mendapat nilai yang sama berulang kali.
+
+### Mengapa seed penting
+
+`torch.rand(1)` tanpa seed memberi nilai berbeda setiap kali dijalankan. Dengan `torch.manual_seed(42)` sebelum
+memanggilnya, nilainya sama setiap kali. Jika seed dihapus, nilai awal model berubah lagi di setiap pembuatan.
+Dengan seed, kamu seharusnya mendapat nilai yang mirip dengan yang ada di materi ini. Jika berbeda sedikit,
+bisa jadi cara PyTorch menghitung seed sudah diperbarui.
+
+## Parameter berlabel
+
+Daftar tensor sulit dibaca karena tidak ada nama. Gunakan `state_dict()` untuk mendapat dictionary
+parameter beserta namanya:
+
+```python
+model_0.state_dict()
+```
+
+Hasilnya berisi dua entri, `weights` dan `bias`, dengan nilai acak. Nama-namanya berasal dari atribut yang kita
+buat di `__init__`.
+
+## Mengapa ini penting
+
+Tujuan kita adalah menulis kode yang membuat model melihat titik biru (data latih), lalu menyesuaikan
+`weights` dan `bias` sedekat mungkin dengan `weight` dan `bias` yang dipakai membuat data (0.7 dan 0.3).
+Makin dekat dua nilai itu, makin baik model memprediksi data.
+
+Prinsip ini adalah fondasi deep learning: **mulai dari nilai acak, lalu gunakan gradient descent dan
+backpropagation bersama data untuk menggeser nilai-nilai itu mendekati nilai ideal.** Di model sungguhan kita
+biasanya tidak tahu nilai idealnya, tetapi di contoh sederhana ini kita tahu.
+
+Model kita hanya punya dua parameter. Model masa depan bisa punya ribuan sampai jutaan, dan tentu kita tidak
+akan menyesuaikannya satu per satu.
+
+## Ringkasan
+
+- `model_0 = LinearRegressionModel()` membuat instance model dengan parameter acak.
+- `list(model_0.parameters())` menampilkan parameter, `model_0.state_dict()` menampilkannya lengkap dengan nama.
+- `torch.manual_seed(42)` membuat nilai acak bisa diulang.
+- Model dimulai dari nilai acak lalu digeser mendekati nilai ideal.

@@ -84,6 +84,32 @@ nav:
       - Akses GPU: pytorch-fundamental/akses-gpu.md
       - Tensor di GPU: pytorch-fundamental/tensor-di-gpu.md
       - Latihan: pytorch-fundamental/latihan.md
+  - PyTorch Workflow:
+      - pytorch-workflow/index.md
+      - Alur Kerja PyTorch: pytorch-workflow/alur-kerja.md
+      - Menyiapkan Data: pytorch-workflow/menyiapkan-data.md
+      - Data Latih dan Uji: pytorch-workflow/split-data.md
+      - Visualisasi Data: pytorch-workflow/visualisasi-data.md
+      - Model Pertama: pytorch-workflow/model-pertama.md
+      - Modul Penting PyTorch: pytorch-workflow/modul-penting.md
+      - Isi Model: pytorch-workflow/isi-model.md
+      - Inference Mode: pytorch-workflow/inference-mode.md
+      - Intuisi Training: pytorch-workflow/intuisi-training.md
+      - Loss dan Optimizer: pytorch-workflow/loss-optimizer.md
+      - Langkah Training Loop: pytorch-workflow/langkah-training-loop.md
+      - Training Loop: pytorch-workflow/training-loop.md
+      - Menjalankan Training: pytorch-workflow/menjalankan-training.md
+      - Testing Loop: pytorch-workflow/testing-loop.md
+      - Kurva Loss: pytorch-workflow/kurva-loss.md
+      - Simpan Model: pytorch-workflow/simpan-model.md
+      - Muat Model: pytorch-workflow/muat-model.md
+      - Device Agnostic: pytorch-workflow/device-agnostic.md
+      - "Menyatukan (1): Data": pytorch-workflow/menyatukan-data.md
+      - "Menyatukan (2): Model": pytorch-workflow/menyatukan-model.md
+      - "Menyatukan (3): Training": pytorch-workflow/menyatukan-training.md
+      - "Menyatukan (4): Prediksi": pytorch-workflow/menyatukan-prediksi.md
+      - "Menyatukan (5): Simpan dan Muat": pytorch-workflow/menyatukan-simpan-muat.md
+      - Latihan: pytorch-workflow/latihan.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
