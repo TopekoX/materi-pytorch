@@ -110,6 +110,40 @@ nav:
       - "Menyatukan (4): Prediksi": pytorch-workflow/menyatukan-prediksi.md
       - "Menyatukan (5): Simpan dan Muat": pytorch-workflow/menyatukan-simpan-muat.md
       - Latihan: pytorch-workflow/latihan.md
+  - PyTorch Classification:
+      - pytorch-classification/index.md
+      - Apa itu Klasifikasi: pytorch-classification/klasifikasi.md
+      - Input dan Output: pytorch-classification/input-output.md
+      - Arsitektur Klasifikasi: pytorch-classification/arsitektur.md
+      - Membuat Data: pytorch-classification/membuat-data.md
+      - Data ke Tensor: pytorch-classification/data-tensor.md
+      - Persiapan Model: pytorch-classification/persiapan-model.md
+      - Class Model: pytorch-classification/class-model.md
+      - Visual Model: pytorch-classification/visual-model.md
+      - nn.Sequential: pytorch-classification/sequential.md
+      - Prediksi Awal: pytorch-classification/prediksi-awal.md
+      - Loss, Optimizer, dan Akurasi: pytorch-classification/loss-optimizer-akurasi.md
+      - Logit ke Label: pytorch-classification/logit-ke-label.md
+      - Training Loop Klasifikasi: pytorch-classification/training-loop-klasifikasi.md
+      - Decision Boundary: pytorch-classification/decision-boundary.md
+      - Memperbaiki Model: pytorch-classification/memperbaiki-model.md
+      - Model Lebih Besar: pytorch-classification/model-v1.md
+      - Melatih Model V1: pytorch-classification/melatih-model-v1.md
+      - Data Garis Lurus: pytorch-classification/data-garis-lurus.md
+      - Model di Garis Lurus: pytorch-classification/model-garis-lurus.md
+      - Non-Linearitas: pytorch-classification/non-linearitas.md
+      - Model Non-Linear: pytorch-classification/model-non-linear.md
+      - Melatih Model Non-Linear: pytorch-classification/melatih-model-non-linear.md
+      - Evaluasi Model Non-Linear: pytorch-classification/evaluasi-non-linear.md
+      - Fungsi Aktivasi: pytorch-classification/fungsi-aktivasi.md
+      - Data Multiclass: pytorch-classification/data-multiclass.md
+      - Model Multiclass: pytorch-classification/model-multiclass.md
+      - Loss dan Optimizer Multiclass: pytorch-classification/loss-optimizer-multiclass.md
+      - Logit ke Softmax: pytorch-classification/logit-softmax.md
+      - Training Loop Multiclass: pytorch-classification/training-loop-multiclass.md
+      - Evaluasi Multiclass: pytorch-classification/evaluasi-multiclass.md
+      - Metrik Klasifikasi: pytorch-classification/metrik-klasifikasi.md
+      - Latihan: pytorch-classification/latihan.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
