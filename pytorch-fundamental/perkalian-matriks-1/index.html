@@ -1046,6 +1046,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Perkalian matriks (dot product)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#menghitung-sampai-lengkap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menghitung sampai lengkap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#membuktikan-dengan-pytorch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Membuktikan dengan PyTorch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11382,6 +11410,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Perkalian matriks (dot product)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#menghitung-sampai-lengkap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Menghitung sampai lengkap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#membuktikan-dengan-pytorch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Membuktikan dengan PyTorch
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11519,49 +11575,86 @@
 <h2 id="perkalian-element-wise">Perkalian element-wise<a class="headerlink" href="#perkalian-element-wise" title="Permanent link">&para;</a></h2>
 <p>Setiap elemen dikalikan dengan elemen yang bersesuaian (atau dengan angka tertentu). Misalnya <code>2 x 4 = 8</code>,
 <code>2 x 0 = 0</code>, <code>2 x 1 = 2</code>, dan <code>2 x -9 = -18</code>.</p>
+<p><img alt="Perkalian element-wise dengan satu angka dan antara dua tensor" src="../../assets/images/elementwise.svg" /></p>
 <h2 id="perkalian-matriks-dot-product">Perkalian matriks (dot product)<a class="headerlink" href="#perkalian-matriks-dot-product" title="Permanent link">&para;</a></h2>
 <p>Perkalian matriks mengalikan sebuah matriks dengan matriks lain. Operasi ini juga disebut <strong>dot product</strong>
 (simbolnya sebuah titik). Dua istilah itu dipakai bergantian.</p>
 <p><img alt="Contoh perkalian matriks" src="../../assets/images/matmul-example.svg" /></p>
-<p>Cara mendapat angka <code>58</code>: ambil baris pertama matriks kiri dan kolom pertama matriks kanan,
-kalikan elemen yang bersesuaian lalu jumlahkan:
-<code>1 x 7 + 2 x 9 + 3 x 11 = 7 + 18 + 33 = 58</code>. Lakukan hal yang sama untuk setiap pasangan baris dan kolom
-sampai seluruh matriks hasil terisi. Tantangan yang bagus: mereproduksi contoh ini dengan kode PyTorch.</p>
-<h2 id="element-wise-di-pytorch">Element-wise di PyTorch<a class="headerlink" href="#element-wise-di-pytorch" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="n">tensor</span><span class="p">)</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Equals:"</span><span class="p">,</span> <span class="n">tensor</span> <span class="o">*</span> <span class="n">tensor</span><span class="p">)</span>
+<h3 id="menghitung-sampai-lengkap">Menghitung sampai lengkap<a class="headerlink" href="#menghitung-sampai-lengkap" title="Permanent link">&para;</a></h3>
+<p>Matriks pada gambar adalah:</p>
+<div class="arithmatex">\[
+A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}
+\qquad
+B = \begin{bmatrix} 7 &amp; 8 \\ 9 &amp; 10 \\ 11 &amp; 12 \end{bmatrix}
+\]</div>
+<p><code>A</code> berukuran <code>2 x 3</code> dan <code>B</code> berukuran <code>3 x 2</code>, jadi hasilnya berukuran <code>2 x 2</code>: ada <strong>empat</strong> angka yang harus dihitung.
+Aturannya selalu sama: angka di <strong>baris ke-i, kolom ke-j</strong> pada hasil didapat dari <strong>baris ke-i matriks A</strong> dan <strong>kolom ke-j matriks B</strong>.
+Kalikan elemen yang bersesuaian, lalu jumlahkan.</p>
+<p><strong>Langkah 1: baris 1 x kolom 1</strong>, yaitu <code>[1, 2, 3]</code> dan <code>[7, 9, 11]</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1x7 + 2x9 + 3x11 = 7 + 18 + 33 = 58
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tensor([1, 2, 3]) * tensor([1, 2, 3])
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Equals: tensor([1, 4, 9])
+<p><strong>Langkah 2: baris 1 x kolom 2</strong>, yaitu <code>[1, 2, 3]</code> dan <code>[8, 10, 12]</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>1x8 + 2x10 + 3x12 = 8 + 20 + 36 = 64
+</span></code></pre></div>
+<p><strong>Langkah 3: baris 2 x kolom 1</strong>, yaitu <code>[4, 5, 6]</code> dan <code>[7, 9, 11]</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>4x7 + 5x9 + 6x11 = 28 + 45 + 66 = 139
+</span></code></pre></div>
+<p><strong>Langkah 4: baris 2 x kolom 2</strong>, yaitu <code>[4, 5, 6]</code> dan <code>[8, 10, 12]</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>4x8 + 5x10 + 6x12 = 32 + 50 + 72 = 154
+</span></code></pre></div>
+<p>Susun keempat angka itu di posisinya masing-masing, dan matriks hasilnya lengkap:</p>
+<div class="arithmatex">\[
+A \cdot B = \begin{bmatrix} 58 &amp; 64 \\ 139 &amp; 154 \end{bmatrix}
+\]</div>
+<h3 id="membuktikan-dengan-pytorch">Membuktikan dengan PyTorch<a class="headerlink" href="#membuktikan-dengan-pytorch" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">A</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>                  <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">B</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>                  <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>                  <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">]])</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>tensor([[ 58,  64],
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>        [139, 154]])
+</span></code></pre></div>
+<h2 id="element-wise-di-pytorch">Element-wise di PyTorch<a class="headerlink" href="#element-wise-di-pytorch" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">,</span> <span class="n">tensor</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Equals:"</span><span class="p">,</span> <span class="n">tensor</span> <span class="o">*</span> <span class="n">tensor</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>tensor([1, 2, 3]) * tensor([1, 2, 3])
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>Equals: tensor([1, 4, 9])
 </span></code></pre></div>
 <h2 id="perkalian-matriks-di-pytorch">Perkalian matriks di PyTorch<a class="headerlink" href="#perkalian-matriks-di-pytorch" title="Permanent link">&para;</a></h2>
 <p>PyTorch menyediakan <code>torch.matmul</code> (singkatan dari <em>matrix multiplication</em>), juga bisa dipanggil lewat
 <code>torch.mm</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">tensor</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">tensor</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>tensor(14)
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>tensor(14)
 </span></code></pre></div>
 <p>Kenapa 14, bukan <code>[1, 4, 9]</code>? Perbedaannya: setelah mengalikan elemen yang bersesuaian, hasilnya <strong>dijumlahkan</strong>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>1*1 + 2*2 + 3*3 = 1 + 4 + 9 = 14
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>1*1 + 2*2 + 3*3 = 1 + 4 + 9 = 14
 </span></code></pre></div>
 <p>Prinsip yang sama berlaku untuk tensor atau matriks yang lebih besar. Di sini kita memakai vector hanya
 untuk contoh sederhana.</p>
 <h2 id="dengan-tangan-for-loop-vs-torchmatmul">Dengan tangan (for loop) vs <code>torch.matmul</code><a class="headerlink" href="#dengan-tangan-for-loop-vs-torchmatmul" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">%%</span><span class="n">time</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">value</span> <span class="o">=</span> <span class="mi">0</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tensor</span><span class="p">)):</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">value</span> <span class="o">+=</span> <span class="n">tensor</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">tensor</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">value</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="o">%%</span><span class="n">time</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">value</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tensor</span><span class="p">)):</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">value</span> <span class="o">+=</span> <span class="n">tensor</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">tensor</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="n">value</span>
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>tensor(14)
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>tensor(14)
 </span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="o">%%</span><span class="n">time</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">tensor</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="o">%%</span><span class="n">time</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">tensor</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>tensor(14)
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>tensor(14)
 </span></code></pre></div>
 <p>Hasilnya sama, tapi waktunya berbeda. Pada percobaan ini, <em>for loop</em> memakan sekitar 1,9 milidetik
 dan <code>torch.matmul</code> sekitar 252 mikrodetik, yaitu sekitar sepuluh kali lebih cepat, padahal tensornya hanya
@@ -11574,7 +11667,7 @@ metodenya, kemungkinan besar itu versi yang dioptimalkan (<em>vectorized</em>, y
 for loop). Bayangkan jika tensornya punya sejuta elemen.</p>
 </div>
 <h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
-<p>Reproduksi contoh perkalian matriks pada gambar di atas dengan PyTorch, lalu baca penjelasan tambahan tentang
+<p>Ganti beberapa angka pada <code>A</code> dan <code>B</code>, hitung hasilnya dengan tangan, cocokkan dengan <code>torch.matmul</code>, lalu baca penjelasan tambahan tentang
 perkalian matriks (misalnya di Math Is Fun).</p>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>

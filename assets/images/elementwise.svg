@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 625" width="760" height="625" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="760" height="625" fill="#ffffff"/>
+<text x="380" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Perkalian element-wise</text>
+<text x="380" y="66" text-anchor="middle" font-size="15" font-weight="400" fill="#475569">Dengan satu angka: 2 dikalikan ke setiap elemen</text>
+<rect x="230" y="82" width="56" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="258" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<text x="258" y="146" text-anchor="middle" font-size="18" font-weight="400" fill="#475569">×</text>
+<rect x="230" y="156" width="56" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="258" y="184" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4</text>
+<path d="M258 204V226" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="230" y="230" width="56" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="258" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">8</text>
+<rect x="330" y="82" width="56" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="358" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<text x="358" y="146" text-anchor="middle" font-size="18" font-weight="400" fill="#475569">×</text>
+<rect x="330" y="156" width="56" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="358" y="184" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">0</text>
+<path d="M358 204V226" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="330" y="230" width="56" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="358" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">0</text>
+<rect x="430" y="82" width="56" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="458" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<text x="458" y="146" text-anchor="middle" font-size="18" font-weight="400" fill="#475569">×</text>
+<rect x="430" y="156" width="56" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="458" y="184" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<path d="M458 204V226" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="430" y="230" width="56" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="458" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<rect x="530" y="82" width="56" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="558" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<text x="558" y="146" text-anchor="middle" font-size="18" font-weight="400" fill="#475569">×</text>
+<rect x="530" y="156" width="56" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="558" y="184" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−9</text>
+<path d="M558 204V226" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="530" y="230" width="56" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="558" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">−18</text>
+<text x="200" y="110" text-anchor="end" font-size="13" font-weight="400" fill="#0f172a">angka</text>
+<text x="200" y="184" text-anchor="end" font-size="13" font-weight="400" fill="#0f172a">tensor</text>
+<text x="200" y="258" text-anchor="end" font-size="13" font-weight="400" fill="#0f172a">hasil</text>
+<path d="M60 302H700" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="380" y="334" text-anchor="middle" font-size="15" font-weight="400" fill="#475569">Dua tensor: elemen di posisi yang sama dikalikan</text>
+<rect x="280" y="350" width="56" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="308" y="378" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<text x="308" y="414" text-anchor="middle" font-size="18" font-weight="400" fill="#475569">×</text>
+<rect x="280" y="424" width="56" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="308" y="452" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<path d="M308 472V494" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="498" width="56" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="308" y="526" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>
+<text x="308" y="566" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">1 × 1 = 1</text>
+<rect x="380" y="350" width="56" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="408" y="378" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<text x="408" y="414" text-anchor="middle" font-size="18" font-weight="400" fill="#475569">×</text>
+<rect x="380" y="424" width="56" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="408" y="452" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>
+<path d="M408 472V494" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="380" y="498" width="56" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="408" y="526" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4</text>
+<text x="408" y="566" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">2 × 2 = 4</text>
+<rect x="480" y="350" width="56" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="508" y="378" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">3</text>
+<text x="508" y="414" text-anchor="middle" font-size="18" font-weight="400" fill="#475569">×</text>
+<rect x="480" y="424" width="56" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="508" y="452" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">3</text>
+<path d="M508 472V494" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="480" y="498" width="56" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="508" y="526" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">9</text>
+<text x="508" y="566" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">3 × 3 = 9</text>
+<text x="250" y="378" text-anchor="end" font-size="13" font-weight="400" fill="#0f172a">tensor</text>
+<text x="250" y="452" text-anchor="end" font-size="13" font-weight="400" fill="#0f172a">tensor</text>
+<text x="250" y="526" text-anchor="end" font-size="13" font-weight="400" fill="#0f172a">hasil</text>
+<text x="380" y="602" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">Bentuk hasil sama dengan bentuk tensor asal, tidak ada yang dijumlahkan</text>
+</svg>
