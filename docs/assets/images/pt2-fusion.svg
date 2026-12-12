@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="760" height="300" fill="#ffffff"/>
+<text x="380" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Bandwidth cost: biaya memindahkan data</text>
+<rect x="30" y="90" width="170" height="150" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+<text x="115" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#2563eb">Memory</text>
+<text x="115" y="182" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">menyimpan data</text>
+<rect x="560" y="90" width="170" height="150" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5" />
+<text x="645" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">Compute (GPU)</text>
+<text x="645" y="182" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">menghitung</text>
+<rect x="230" y="80" width="300" height="170" rx="16" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="285" y="112" width="26" height="26" rx="3" fill="#0891b2" stroke="none" stroke-width="1.5" />
+<path d="M318 182l14 24h-28z" fill="#16a34a"/>
+<rect x="355" y="112" width="26" height="26" rx="3" fill="#0891b2" stroke="none" stroke-width="1.5" />
+<path d="M388 182l14 24h-28z" fill="#16a34a"/>
+<rect x="425" y="112" width="26" height="26" rx="3" fill="#0891b2" stroke="none" stroke-width="1.5" />
+<path d="M458 182l14 24h-28z" fill="#16a34a"/>
+<path d="M245 100L515 100" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M515 222L245 222" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="380" y="158" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">data dikirim ke GPU</text>
+<text x="380" y="240" text-anchor="middle" font-size="13" font-weight="400" fill="#0f172a">hasil disimpan kembali</text>
+<text x="380" y="280" text-anchor="middle" font-size="14" font-weight="400" fill="#b45309">Fusion merangkai operasi agar perjalanan bolak-balik berkurang</text>
+</svg>

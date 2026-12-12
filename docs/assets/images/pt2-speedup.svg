@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="760" height="345" fill="#ffffff"/>
+<text x="380" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Speedup torch.compile di GPU NVIDIA A100</text>
+<text x="380" y="58" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">rata-rata training, dibanding tanpa compile</text>
+<rect x="120" y="201.2" width="80" height="98.8" rx="4" fill="#ea580c" stroke="none" stroke-width="1.5" />
+<text x="160" y="191.2" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">+38%</text>
+<text x="160" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">TIMM</text>
+<rect x="340" y="102.4" width="80" height="197.6" rx="4" fill="#c026d3" stroke="none" stroke-width="1.5" />
+<text x="380" y="92.4" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">+76%</text>
+<text x="380" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">TorchBench</text>
+<rect x="560" y="164.79999999999998" width="80" height="135.20000000000002" rx="4" fill="#7c3aed" stroke="none" stroke-width="1.5" />
+<text x="600" y="154.79999999999998" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">+52%</text>
+<text x="600" y="326" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Hugging Face</text>
+<path d="M70 300H690" stroke="#0f172a" stroke-width="2"/>
+</svg>

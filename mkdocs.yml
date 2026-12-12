@@ -381,6 +381,35 @@ nav:
       - Deploy Food Vision Big: pytorch-model-deployment/deploy-big.md
       - Latihan: pytorch-model-deployment/latihan.md
       - Rangkuman: pytorch-model-deployment/rangkuman.md
+  - PyTorch 2.0 dan torch.compile:
+      - pytorch-2/index.md
+      - Apa itu PyTorch 2.0: pytorch-2/pengantar.md
+      - Operator Fusion: pytorch-2/fusion.md
+      - Graph Capture: pytorch-2/graph-capture.md
+      - Fitur Lain: pytorch-2/fitur-lain.md
+      - Rencana Bab: pytorch-2/rencana.md
+      - Persiapan Colab: pytorch-2/persiapan.md
+      - Kode torch.compile: pytorch-2/kode-compile.md
+      - Informasi GPU: pytorch-2/info-gpu.md
+      - Default Device: pytorch-2/default-device.md
+      - Rencana Eksperimen: pytorch-2/rencana-eksperimen.md
+      - Model dan Transform: pytorch-2/model-transform.md
+      - Speedup Relatif: pytorch-2/speedup-relatif.md
+      - Batch dan Ukuran Gambar: pytorch-2/batch-size.md
+      - TensorFloat-32: pytorch-2/tf32.md
+      - Dataset CIFAR10: pytorch-2/cifar10.md
+      - DataLoader: pytorch-2/dataloader.md
+      - Loop dengan Waktu: pytorch-2/loop-waktu.md
+      - Tanpa Compile: pytorch-2/eksperimen-1.md
+      - Dengan Compile: pytorch-2/eksperimen-2.md
+      - Membandingkan Single Run: pytorch-2/perbandingan-single.md
+      - Menyimpan Hasil: pytorch-2/simpan-single.md
+      - Fungsi Multi Run: pytorch-2/fungsi-multi.md
+      - Multi Run Tanpa Compile: pytorch-2/eksperimen-3.md
+      - Multi Run Compile: pytorch-2/eksperimen-4.md
+      - Membandingkan Multi Run: pytorch-2/perbandingan-multi.md
+      - Pengembangan Lanjut: pytorch-2/pengembangan.md
+      - Rangkuman dan Latihan: pytorch-2/rangkuman-latihan.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
