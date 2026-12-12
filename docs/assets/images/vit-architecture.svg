@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 495" width="950" height="495" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="950" height="495" fill="#ffffff"/>
+<text x="475.0" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Arsitektur Vision Transformer</text>
+<rect x="30.0" y="120.0" width="40.0" height="40.0" rx="2" fill="#fde68a" stroke="#ffffff" stroke-width="1"/><rect x="70.0" y="120.0" width="40.0" height="40.0" rx="2" fill="#fca5a5" stroke="#ffffff" stroke-width="1"/><rect x="110.0" y="120.0" width="40.0" height="40.0" rx="2" fill="#fdba74" stroke="#ffffff" stroke-width="1"/><rect x="30.0" y="160.0" width="40.0" height="40.0" rx="2" fill="#fcd34d" stroke="#ffffff" stroke-width="1"/><rect x="70.0" y="160.0" width="40.0" height="40.0" rx="2" fill="#f87171" stroke="#ffffff" stroke-width="1"/><rect x="110.0" y="160.0" width="40.0" height="40.0" rx="2" fill="#fbbf24" stroke="#ffffff" stroke-width="1"/><rect x="30.0" y="200.0" width="40.0" height="40.0" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1"/><rect x="70.0" y="200.0" width="40.0" height="40.0" rx="2" fill="#fb923c" stroke="#ffffff" stroke-width="1"/><rect x="110.0" y="200.0" width="40.0" height="40.0" rx="2" fill="#fef08a" stroke="#ffffff" stroke-width="1"/>
+<text x="90" y="265" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Gambar</text>
+<path d="M152 180H178" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="182.0" y="114.0" width="40.0" height="40.0" rx="2" fill="#fde68a" stroke="#ffffff" stroke-width="1"/><rect x="228.0" y="114.0" width="40.0" height="40.0" rx="2" fill="#fca5a5" stroke="#ffffff" stroke-width="1"/><rect x="274.0" y="114.0" width="40.0" height="40.0" rx="2" fill="#fdba74" stroke="#ffffff" stroke-width="1"/><rect x="182.0" y="160.0" width="40.0" height="40.0" rx="2" fill="#fcd34d" stroke="#ffffff" stroke-width="1"/><rect x="228.0" y="160.0" width="40.0" height="40.0" rx="2" fill="#f87171" stroke="#ffffff" stroke-width="1"/><rect x="274.0" y="160.0" width="40.0" height="40.0" rx="2" fill="#fbbf24" stroke="#ffffff" stroke-width="1"/><rect x="182.0" y="206.0" width="40.0" height="40.0" rx="2" fill="#fed7aa" stroke="#ffffff" stroke-width="1"/><rect x="228.0" y="206.0" width="40.0" height="40.0" rx="2" fill="#fb923c" stroke="#ffffff" stroke-width="1"/><rect x="274.0" y="206.0" width="40.0" height="40.0" rx="2" fill="#fef08a" stroke="#ffffff" stroke-width="1"/>
+<text x="248" y="265" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Patch</text>
+<path d="M318 180H344" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="348" y="90" width="150" height="180" rx="8" fill="#be185d" stroke="none" stroke-width="1.5"/><text x="423.0" y="158.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Patch +</text><text x="423.0" y="176.0" text-anchor="middle" font-size="14" font-weight="400" fill="#ffffff">position</text><text x="423.0" y="194.0" text-anchor="middle" font-size="14" font-weight="400" fill="#ffffff">embedding</text><text x="423.0" y="212.0" text-anchor="middle" font-size="14" font-weight="400" fill="#ffffff">(+ class token)</text>
+<path d="M500 180H528" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="532" y="68" width="250" height="370" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+<text x="657" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Transformer encoder  (x L)</text>
+<rect x="560" y="128" width="194" height="32" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/><text x="657.0" y="149.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">LayerNorm</text>
+<rect x="560" y="172" width="194" height="32" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/><text x="657.0" y="193.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Multi-Head Attention</text>
+<rect x="560" y="280" width="194" height="32" rx="8" fill="#b45309" stroke="none" stroke-width="1.5"/><text x="657.0" y="301.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">LayerNorm</text>
+<rect x="560" y="324" width="194" height="32" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/><text x="657.0" y="345.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">MLP</text>
+<path d="M657 100V125" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M657 160V169" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M657 204V217" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M657 245V277" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M657 312V321" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<path d="M657 356V369" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="657" cy="232" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="657" y="238" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">+</text>
+<circle cx="657" cy="384" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="657" y="390" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">+</text>
+<path d="M657 114H545V232H642" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a)"/>
+<path d="M657 262H545V384H642" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#a)"/>
+<path d="M784 180H812" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="816" y="150" width="110" height="60" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/><text x="871.0" y="176.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">MLP head</text><text x="871.0" y="194.0" text-anchor="middle" font-size="14" font-weight="400" fill="#ffffff">LN + Linear</text>
+<path d="M871 212V246" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="816" y="250" width="110" height="60" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/><text x="871.0" y="276.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Kelas</text><text x="871.0" y="294.0" text-anchor="middle" font-size="14" font-weight="400" fill="#ffffff">pizza</text>
+<text x="360" y="470" text-anchor="middle" font-size="14" font-weight="400" fill="#b91c1c">Garis merah = residual connection (input ditambahkan ke output block)</text>
+</svg>

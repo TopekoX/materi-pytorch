@@ -254,6 +254,133 @@ nav:
       - Prediksi pada Data Uji: pytorch-transfer-learning/prediksi-data-uji.md
       - Prediksi pada Gambar Kustom: pytorch-transfer-learning/prediksi-gambar-kustom.md
       - Rangkuman dan Latihan: pytorch-transfer-learning/rangkuman-latihan.md
+  - PyTorch Experiment Tracking:
+      - pytorch-experiment-tracking/index.md
+      - Apa itu Experiment Tracking: pytorch-experiment-tracking/apa-itu-experiment-tracking.md
+      - Persiapan Notebook: pytorch-experiment-tracking/persiapan-notebook.md
+      - Fungsi Mengunduh Data: pytorch-experiment-tracking/fungsi-unduh-data.md
+      - DataLoader Manual: pytorch-experiment-tracking/dataloader-manual.md
+      - DataLoader Otomatis: pytorch-experiment-tracking/dataloader-otomatis.md
+      - Model Pre-trained: pytorch-experiment-tracking/model-pretrained.md
+      - TensorBoard dan Writer: pytorch-experiment-tracking/tensorboard-writer.md
+      - Melatih Satu Model: pytorch-experiment-tracking/melatih-satu-model.md
+      - Hasil di TensorBoard: pytorch-experiment-tracking/hasil-tensorboard.md
+      - Fungsi create_writer: pytorch-experiment-tracking/fungsi-create-writer.md
+      - Train dengan Writer: pytorch-experiment-tracking/train-dengan-writer.md
+      - Ide Eksperimen: pytorch-experiment-tracking/ide-eksperimen.md
+      - Rencana Eksperimen: pytorch-experiment-tracking/rencana-eksperimen.md
+      - Dataset Eksperimen: pytorch-experiment-tracking/dataset-eksperimen.md
+      - DataLoader Eksperimen: pytorch-experiment-tracking/dataloader-eksperimen.md
+      - Fungsi Feature Extractor: pytorch-experiment-tracking/fungsi-feature-extractor.md
+      - Kode Eksperimen: pytorch-experiment-tracking/kode-eksperimen.md
+      - Menjalankan Eksperimen: pytorch-experiment-tracking/menjalankan-eksperimen.md
+      - Eksperimen di TensorBoard: pytorch-experiment-tracking/eksperimen-tensorboard.md
+      - Memuat Model Terbaik: pytorch-experiment-tracking/memuat-model-terbaik.md
+      - Prediksi Gambar Kustom: pytorch-experiment-tracking/prediksi-gambar-kustom.md
+      - Rangkuman dan Latihan: pytorch-experiment-tracking/rangkuman-latihan.md
+  - PyTorch Paper Replicating:
+      - pytorch-paper-replicating/index.md
+      - Apa itu Paper Riset ML: pytorch-paper-replicating/apa-itu-paper.md
+      - Kenapa Mereplikasi Paper: pytorch-paper-replicating/kenapa-replikasi.md
+      - Mencari Paper dan Kode: pytorch-paper-replicating/sumber-paper.md
+      - Cakupan Bab: pytorch-paper-replicating/cakupan-bab.md
+      - Persiapan Notebook: pytorch-paper-replicating/persiapan-notebook.md
+      - Mengunduh Data: pytorch-paper-replicating/unduh-data.md
+      - Membuat DataLoader: pytorch-paper-replicating/dataloader.md
+      - Visualisasi Satu Gambar: pytorch-paper-replicating/visualisasi-gambar.md
+      - Gambaran Replikasi ViT: pytorch-paper-replicating/gambaran-vit.md
+      - Membedah Figure 1: pytorch-paper-replicating/figure-1.md
+      - Empat Persamaan: pytorch-paper-replicating/empat-persamaan.md
+      - Membedah Persamaan 1: pytorch-paper-replicating/persamaan-1.md
+      - Membedah Persamaan 2 dan 3: pytorch-paper-replicating/persamaan-2-3.md
+      - Membedah Persamaan 4: pytorch-paper-replicating/persamaan-4.md
+      - Membedah Table 1: pytorch-paper-replicating/table-1.md
+      - Menghitung Bentuk Input dan Output: pytorch-paper-replicating/bentuk-input-output.md
+      - Membagi Gambar Menjadi Patch: pytorch-paper-replicating/membagi-patch.md
+      - Patch Embedding dengan Conv2d: pytorch-paper-replicating/patch-embedding-conv.md
+      - Melihat Feature Map: pytorch-paper-replicating/feature-map.md
+      - Meratakan Feature Map: pytorch-paper-replicating/flatten-patch.md
+      - Melihat Vektor Embedding: pytorch-paper-replicating/vektor-embedding.md
+      - Layer PatchEmbedding: pytorch-paper-replicating/layer-patch-embedding.md
+      - Class Token: pytorch-paper-replicating/class-token.md
+      - Position Embedding: pytorch-paper-replicating/position-embedding.md
+      - Menyatukan Persamaan 1: pytorch-paper-replicating/menyatukan-persamaan-1.md
+      - Multi-Head Self-Attention: pytorch-paper-replicating/multi-head-attention.md
+      - Layer Normalization: pytorch-paper-replicating/layer-norm.md
+      - Blok MSA: pytorch-paper-replicating/blok-msa.md
+      - Menguji Blok MSA: pytorch-paper-replicating/uji-blok-msa.md
+      - Gambaran Blok MLP: pytorch-paper-replicating/gambaran-mlp.md
+      - Blok MLP: pytorch-paper-replicating/blok-mlp.md
+      - Gambaran Transformer Encoder: pytorch-paper-replicating/gambaran-encoder.md
+      - Blok Transformer Encoder: pytorch-paper-replicating/blok-encoder.md
+      - Encoder Bawaan PyTorch: pytorch-paper-replicating/encoder-bawaan.md
+      - Menyusun Kelas ViT: pytorch-paper-replicating/membangun-vit.md
+      - Forward Method ViT: pytorch-paper-replicating/forward-vit.md
+      - Ringkasan Model ViT: pytorch-paper-replicating/ringkasan-vit.md
+      - Loss dan Optimizer: pytorch-paper-replicating/loss-optimizer.md
+      - Melatih ViT Buatan Sendiri: pytorch-paper-replicating/melatih-vit.md
+      - Yang Kurang dari Training Kita: pytorch-paper-replicating/yang-kurang.md
+      - Kurva Loss ViT: pytorch-paper-replicating/kurva-loss.md
+      - ViT Pre-trained: pytorch-paper-replicating/vit-pretrained.md
+      - Data untuk ViT Pre-trained: pytorch-paper-replicating/data-pretrained.md
+      - Melatih ViT Pre-trained: pytorch-paper-replicating/melatih-pretrained.md
+      - Menyimpan dan Cek Ukuran: pytorch-paper-replicating/ukuran-model.md
+      - Model Besar vs Kecil: pytorch-paper-replicating/trade-off.md
+      - Prediksi Gambar Kustom: pytorch-paper-replicating/prediksi-gambar.md
+      - Rangkuman dan Latihan: pytorch-paper-replicating/rangkuman-latihan.md
+  - PyTorch Model Deployment:
+      - pytorch-model-deployment/index.md
+      - Apa itu Deployment: pytorch-model-deployment/pengantar.md
+      - Tiga Pertanyaan: pytorch-model-deployment/tiga-pertanyaan.md
+      - Lokasi Model: pytorch-model-deployment/lokasi-model.md
+      - Online atau Offline: pytorch-model-deployment/cara-kerja.md
+      - Alat Deployment: pytorch-model-deployment/alat.md
+      - Rencana Bab: pytorch-model-deployment/rencana.md
+      - Persiapan: pytorch-model-deployment/persiapan.md
+      - Data Pizza Steak Sushi: pytorch-model-deployment/data.md
+      - Target Eksperimen: pytorch-model-deployment/target.md
+      - Model EffNetB2: pytorch-model-deployment/effnetb2.md
+      - Fungsi EffNetB2: pytorch-model-deployment/fungsi-effnetb2.md
+      - DataLoader EffNetB2: pytorch-model-deployment/dataloader-effnetb2.md
+      - Melatih EffNetB2: pytorch-model-deployment/melatih-effnetb2.md
+      - Menyimpan Model: pytorch-model-deployment/menyimpan-model.md
+      - Statistik EffNetB2: pytorch-model-deployment/statistik-effnetb2.md
+      - Model ViT: pytorch-model-deployment/vit.md
+      - Melatih ViT: pytorch-model-deployment/melatih-vit.md
+      - Statistik ViT: pytorch-model-deployment/statistik-vit.md
+      - Rencana Ukur Waktu: pytorch-model-deployment/rencana-waktu.md
+      - Fungsi pred_and_store: pytorch-model-deployment/pred-and-store.md
+      - Waktu Prediksi EffNetB2: pytorch-model-deployment/waktu-effnetb2.md
+      - Waktu Prediksi ViT: pytorch-model-deployment/waktu-vit.md
+      - Membandingkan Model: pytorch-model-deployment/perbandingan.md
+      - Grafik Trade-off: pytorch-model-deployment/grafik.md
+      - Mengenal Gradio: pytorch-model-deployment/gradio.md
+      - Rancangan Fungsi Predict: pytorch-model-deployment/alur-predict.md
+      - Fungsi Predict: pytorch-model-deployment/predict.md
+      - Daftar Contoh: pytorch-model-deployment/contoh.md
+      - Demo Gradio: pytorch-model-deployment/demo-gradio.md
+      - Hugging Face Spaces: pytorch-model-deployment/huggingface.md
+      - Struktur Aplikasi: pytorch-model-deployment/struktur-aplikasi.md
+      - Folder Demo: pytorch-model-deployment/folder-demo.md
+      - Memindahkan Model: pytorch-model-deployment/memindahkan-model.md
+      - Skrip model.py: pytorch-model-deployment/model-py.md
+      - Skrip app.py: pytorch-model-deployment/app-py.md
+      - File requirements.txt: pytorch-model-deployment/requirements.md
+      - Mengunduh File Aplikasi: pytorch-model-deployment/zip.md
+      - Mengunggah ke Spaces: pytorch-model-deployment/upload.md
+      - Menguji Aplikasi: pytorch-model-deployment/uji-aplikasi.md
+      - Food Vision Big: pytorch-model-deployment/food-vision-big.md
+      - Model 101 Kelas: pytorch-model-deployment/model-big.md
+      - Dataset Food101: pytorch-model-deployment/food101.md
+      - Membagi Dataset: pytorch-model-deployment/split.md
+      - DataLoader Food101: pytorch-model-deployment/dataloader-big.md
+      - Melatih Food Vision Big: pytorch-model-deployment/melatih-big.md
+      - Folder Food Vision Big: pytorch-model-deployment/struktur-big.md
+      - File class_names.txt: pytorch-model-deployment/class-names.md
+      - Skrip Food Vision Big: pytorch-model-deployment/skrip-big.md
+      - Deploy Food Vision Big: pytorch-model-deployment/deploy-big.md
+      - Latihan: pytorch-model-deployment/latihan.md
+      - Rangkuman: pytorch-model-deployment/rangkuman.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

@@ -39,18 +39,25 @@ Situs: https://TopekoX.github.io/materi-pytorch/ (repo `TopekoX/materi-pytorch`)
 
 - Bab PyTorch Fundamental selesai (32 sub-bab, dari pengantar ML sampai tensor di GPU dan latihan).
 - Bab "PyTorch Workflow" ada di `docs/pytorch-workflow/` (24 sub-bab: dari alur kerja, model, training, sampai simpan/muat model dan latihan).
-  Belum ada pull request atau deploy untuk bab ini.
+  Sudah di-merge ke `main`, belum deploy.
 - Bab "PyTorch Neural Network Classification" ada di `docs/pytorch-classification/` (32 sub-bab: klasifikasi biner,
-  memperbaiki model, non-linearitas, multiclass, metrik, dan latihan). Sudah di-commit di branch
-  `materi-pytorch-classification`, belum ada pull request atau deploy.
+  memperbaiki model, non-linearitas, multiclass, metrik, dan latihan). Sudah di-merge ke `main`, belum deploy.
 - Bab "PyTorch Computer Vision" ada di `docs/pytorch-computer-vision/` (36 sub-bab: FashionMNIST, DataLoader, baseline,
-  model non-linear di GPU, CNN TinyVGG, confusion matrix, simpan/muat model, dan rangkuman). Sudah di-commit (`e0f74c0`) di branch
-  `materi-pytorch-computer-vision`, belum ada pull request atau deploy.
+  model non-linear di GPU, CNN TinyVGG, confusion matrix, simpan/muat model, dan rangkuman). Sudah di-merge ke `main`, belum deploy.
 - Bab "PyTorch Custom Datasets" ada di `docs/pytorch-custom-datasets/` (37 sub-bab: data pizza/steak/sushi, ImageFolder dan Dataset buatan,
-  TinyVGG, train/test step, kurva loss, augmentasi, prediksi gambar kustom, dan rangkuman). Belum di-commit, belum ada pull request atau deploy.
+  TinyVGG, train/test step, kurva loss, augmentasi, prediksi gambar kustom, dan rangkuman). Sudah di-merge ke `main`, belum deploy.
 - Bab "PyTorch Going Modular" ada di `docs/pytorch-going-modular/` (10 sub-bab: cell mode vs script mode, `%%writefile`, skrip
-  `data_setup`, `model_builder`, `engine`, `utils`, `train`, dan latihan). Belum di-commit, belum ada pull request atau deploy.
+  `data_setup`, `model_builder`, `engine`, `utils`, `train`, dan latihan). Sudah di-merge ke `main`, belum deploy.
 - Bab "PyTorch Transfer Learning" ada di `docs/pytorch-transfer-learning/` (19 sub-bab: model pre-trained EfficientNet_B0, transformasi manual/otomatis,
-  feature extraction, melatih, kurva loss, dan prediksi gambar). Belum di-commit, belum ada pull request atau deploy.
-- Bab setelahnya (experiment tracking) belum dimulai.
+  feature extraction, melatih, kurva loss, dan prediksi gambar). Sudah di-merge ke `main`, belum deploy.
+- Bab "PyTorch Experiment Tracking" ada di `docs/pytorch-experiment-tracking/` (22 sub-bab: TensorBoard dan `SummaryWriter`, `create_writer`,
+  delapan eksperimen EfficientNet_B0/B2, model terbaik, dan prediksi). Sudah di-commit di branch
+  `materi-pytorch-experiment-tracking`, belum ada pull request atau deploy.
+- Bab "PyTorch Paper Replicating" ada di `docs/pytorch-paper-replicating/` (48 sub-bab: membedah paper ViT, empat persamaan, kelas `ViT`,
+  training, dan ViT pre-trained). Sudah di-commit di branch
+  `materi-pytorch-experiment-tracking`, belum ada pull request atau deploy.
+- Bab "PyTorch Model Deployment" ada di `docs/pytorch-model-deployment/` (51 sub-bab: konsep deployment, EffNetB2 vs ViT, Gradio, Hugging Face Spaces,
+  FoodVision Mini dan FoodVision Big). Sudah di-commit di branch
+  `materi-pytorch-experiment-tracking`, belum ada pull request atau deploy.
+- Bab setelahnya (PyTorch 2.0 dan `torch.compile`) belum dimulai.
 - Output kode yang masih kosong: nilai acak (`torch.rand`), versi torch, dan `nvidia-smi`.
