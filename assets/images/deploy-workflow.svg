@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 305" width="870" height="305" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="870" height="305" fill="#ffffff"/>
+<text x="435.0" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Alur kerja PyTorch dengan deployment</text>
+<rect x="20" y="80" width="120" height="64" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/><text x="80.0" y="108.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1. Siapkan</text><text x="80.0" y="126.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">data</text>
+<path d="M142 112H160" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="162" y="80" width="120" height="64" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/><text x="222.0" y="108.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2. Buat / pilih</text><text x="222.0" y="126.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">model</text>
+<path d="M284 112H302" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="304" y="80" width="120" height="64" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/><text x="364.0" y="108.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. Latih</text><text x="364.0" y="126.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">model</text>
+<path d="M426 112H444" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="446" y="80" width="120" height="64" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/><text x="506.0" y="108.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4. Evaluasi</text><text x="506.0" y="126.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff"> </text>
+<path d="M568 112H586" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="588" y="80" width="120" height="64" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/><text x="648.0" y="108.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5. Perbaiki</text><text x="648.0" y="126.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">(eksperimen)</text>
+<path d="M710 112H728" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="730" y="80" width="120" height="64" rx="8" fill="#475569" stroke="none" stroke-width="1.5"/><text x="790.0" y="108.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">6. Simpan</text><text x="790.0" y="126.0" text-anchor="middle" font-size="13" font-weight="400" fill="#ffffff">model</text>
+<path d="M790 146V216H648" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="400" y="184" width="244" height="64" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/><text x="522.0" y="212.0" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Deploy dan monitor</text><text x="522.0" y="230.0" text-anchor="middle" font-size="15" font-weight="400" fill="#ffffff">dipakai di dunia nyata</text>
+<path d="M398 216H80V148" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="240" y="206" text-anchor="middle" font-size="13" font-weight="400" fill="#b91c1c">ada masalah: tambah data / perbarui model</text>
+<text x="430" y="282" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Alur ini berulang: hasil pemantauan menjadi bahan perbaikan berikutnya</text>
+</svg>

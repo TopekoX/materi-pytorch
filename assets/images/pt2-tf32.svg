@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 305" width="800" height="305" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="800" height="305" fill="#ffffff"/>
+<text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Susunan bit FP32, TF32, dan FP16</text>
+<text x="95" y="95" text-anchor="end" font-size="16" font-weight="700" fill="#0f172a">FP32</text>
+<rect x="110" y="70" width="27.200000000000003" height="40" rx="3" fill="#475569" stroke="none" stroke-width="1.5" />
+<rect x="139.2" y="70" width="136" height="40" rx="3" fill="#16a34a" stroke="none" stroke-width="1.5" />
+<text x="207.2" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">8 eksponen</text>
+<rect x="277.2" y="70" width="391" height="40" rx="3" fill="#2563eb" stroke="none" stroke-width="1.5" />
+<text x="472.7" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">23 mantissa</text>
+<text x="680.2" y="95" text-anchor="start" font-size="13" font-weight="400" fill="#475569"></text>
+<text x="95" y="160" text-anchor="end" font-size="16" font-weight="700" fill="#0f172a">TF32</text>
+<rect x="110" y="135" width="27.200000000000003" height="40" rx="3" fill="#475569" stroke="none" stroke-width="1.5" />
+<rect x="139.2" y="135" width="136" height="40" rx="3" fill="#16a34a" stroke="none" stroke-width="1.5" />
+<text x="207.2" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">8 eksponen</text>
+<rect x="277.2" y="135" width="170" height="40" rx="3" fill="#2563eb" stroke="none" stroke-width="1.5" />
+<text x="362.2" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">10 mantissa</text>
+<text x="459.2" y="160" text-anchor="start" font-size="13" font-weight="400" fill="#475569"></text>
+<text x="95" y="225" text-anchor="end" font-size="16" font-weight="700" fill="#0f172a">FP16</text>
+<rect x="110" y="200" width="27.200000000000003" height="40" rx="3" fill="#475569" stroke="none" stroke-width="1.5" />
+<rect x="139.2" y="200" width="85" height="40" rx="3" fill="#16a34a" stroke="none" stroke-width="1.5" />
+<text x="181.7" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5 eksponen</text>
+<rect x="226.2" y="200" width="170" height="40" rx="3" fill="#2563eb" stroke="none" stroke-width="1.5" />
+<text x="311.2" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">10 mantissa</text>
+<text x="408.2" y="225" text-anchor="start" font-size="13" font-weight="400" fill="#475569"></text>
+<rect x="150" y="265" width="16" height="16" rx="2" fill="#475569" stroke="none" stroke-width="1.5" />
+<text x="174" y="278" text-anchor="start" font-size="13" font-weight="400" fill="#0f172a">tanda (1 bit)</text>
+<rect x="310" y="265" width="16" height="16" rx="2" fill="#16a34a" stroke="none" stroke-width="1.5" />
+<text x="334" y="278" text-anchor="start" font-size="13" font-weight="400" fill="#0f172a">rentang angka</text>
+<rect x="480" y="265" width="16" height="16" rx="2" fill="#2563eb" stroke="none" stroke-width="1.5" />
+<text x="504" y="278" text-anchor="start" font-size="13" font-weight="400" fill="#0f172a">presisi</text>
+</svg>

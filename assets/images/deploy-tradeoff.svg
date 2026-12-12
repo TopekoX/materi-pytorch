@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 465" width="800" height="465" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="800" height="465" fill="#ffffff"/>
+<text x="400.0" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Trade-off kinerja dan kecepatan</text>
+<path d="M90 380H760" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#a)"/>
+<path d="M90 380V70" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#a)"/>
+<text x="425" y="415" text-anchor="middle" font-size="14" font-weight="400" fill="#0f172a">Waktu prediksi per gambar (makin ke kanan makin lambat)</text>
+<text transform="translate(40 225) rotate(-90)" text-anchor="middle" font-size="14" fill="#0f172a">Akurasi test (makin tinggi makin baik)</text>
+<rect x="105" y="80" width="200" height="56" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="205" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Posisi ideal</text>
+<text x="205" y="124" text-anchor="middle" font-size="13" font-weight="400" fill="#0f766e">akurat dan cepat</text>
+<circle cx="220" cy="250" r="14" fill="#2563eb"/>
+<text x="220" y="285" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">EffNetB2</text>
+<text x="220" y="305" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">sekitar 97%, ± 30 MB</text>
+<circle cx="640" cy="180" r="48" fill="#f59e0b"/>
+<text x="640" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">ViT</text>
+<text x="640" y="270" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">sekitar 98,5%, ± 327 MB</text>
+<text x="425" y="445" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Gambar skematis, bukan skala. Luas titik menggambarkan ukuran model.</text>
+</svg>

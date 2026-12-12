@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 335" width="840" height="335" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="840" height="335" fill="#ffffff"/>
+<text x="420.0" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Persamaan 1: class token dan posisi</text>
+<g transform="translate(50 15)">
+<text x="130" y="82" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">Patch + class token</text>
+<text x="130" y="160" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">Position embedding</text>
+<text x="130" y="250" text-anchor="end" font-size="14" font-weight="700" fill="#0f172a">Input encoder (z0)</text>
+<rect x="150" y="60" width="90" height="36" rx="8" fill="#6d28d9" stroke="none" stroke-width="1.5"/><text x="195.0" y="83.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">class</text>
+<text x="195" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text>
+<rect x="150" y="136" width="90" height="36" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/><text x="195.0" y="159.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">pos 0</text>
+<path d="M195 176V220" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="150" y="226" width="90" height="36" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/><text x="195.0" y="249.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">token 0</text>
+<rect x="255" y="60" width="90" height="36" rx="8" fill="#be185d" stroke="none" stroke-width="1.5"/><text x="300.0" y="83.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">p1</text>
+<text x="300" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text>
+<rect x="255" y="136" width="90" height="36" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/><text x="300.0" y="159.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">pos 1</text>
+<path d="M300 176V220" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="255" y="226" width="90" height="36" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/><text x="300.0" y="249.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">token 1</text>
+<rect x="360" y="60" width="90" height="36" rx="8" fill="#be185d" stroke="none" stroke-width="1.5"/><text x="405.0" y="83.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">p2</text>
+<text x="405" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text>
+<rect x="360" y="136" width="90" height="36" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/><text x="405.0" y="159.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">pos 2</text>
+<path d="M405 176V220" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="360" y="226" width="90" height="36" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/><text x="405.0" y="249.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">token 2</text>
+<rect x="465" y="60" width="90" height="36" rx="8" fill="#be185d" stroke="none" stroke-width="1.5"/><text x="510.0" y="83.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">p3</text>
+<text x="510" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text>
+<rect x="465" y="136" width="90" height="36" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/><text x="510.0" y="159.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">pos 3</text>
+<path d="M510 176V220" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="465" y="226" width="90" height="36" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/><text x="510.0" y="249.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">token 3</text>
+<rect x="570" y="60" width="90" height="36" rx="8" fill="#be185d" stroke="none" stroke-width="1.5"/><text x="615.0" y="83.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">...</text>
+<text x="615" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text>
+<rect x="570" y="136" width="90" height="36" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/><text x="615.0" y="159.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">pos ...</text>
+<path d="M615 176V220" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="570" y="226" width="90" height="36" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/><text x="615.0" y="249.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">...</text>
+<rect x="675" y="60" width="90" height="36" rx="8" fill="#be185d" stroke="none" stroke-width="1.5"/><text x="720.0" y="83.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">p196</text>
+<text x="720" y="120" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">+</text>
+<rect x="675" y="136" width="90" height="36" rx="8" fill="#0f766e" stroke="none" stroke-width="1.5"/><text x="720.0" y="159.0" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">pos 196</text>
+<path d="M720 176V220" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<rect x="675" y="226" width="90" height="36" rx="8" fill="#2563eb" stroke="none" stroke-width="1.5"/><text x="720.0" y="249.0" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">token 196</text>
+<text x="465" y="300" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">Panjang urutan N + 1 = 197, tiap elemen berukuran D = 768</text>
+</g>
+</svg>
