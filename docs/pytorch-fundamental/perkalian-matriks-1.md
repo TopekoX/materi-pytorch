@@ -16,6 +16,8 @@ Ada dua cara utama melakukan perkalian pada neural network dan deep learning:
 Setiap elemen dikalikan dengan elemen yang bersesuaian (atau dengan angka tertentu). Misalnya `2 x 4 = 8`,
 `2 x 0 = 0`, `2 x 1 = 2`, dan `2 x -9 = -18`.
 
+![Perkalian element-wise dengan satu angka dan antara dua tensor](../assets/images/elementwise.svg)
+
 ## Perkalian matriks (dot product)
 
 Perkalian matriks mengalikan sebuah matriks dengan matriks lain. Operasi ini juga disebut **dot product**
@@ -23,10 +25,68 @@ Perkalian matriks mengalikan sebuah matriks dengan matriks lain. Operasi ini jug
 
 ![Contoh perkalian matriks](../assets/images/matmul-example.svg)
 
-Cara mendapat angka `58`: ambil baris pertama matriks kiri dan kolom pertama matriks kanan,
-kalikan elemen yang bersesuaian lalu jumlahkan:
-`1 x 7 + 2 x 9 + 3 x 11 = 7 + 18 + 33 = 58`. Lakukan hal yang sama untuk setiap pasangan baris dan kolom
-sampai seluruh matriks hasil terisi. Tantangan yang bagus: mereproduksi contoh ini dengan kode PyTorch.
+### Menghitung sampai lengkap
+
+Matriks pada gambar adalah:
+
+$$
+A = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}
+\qquad
+B = \begin{bmatrix} 7 & 8 \\ 9 & 10 \\ 11 & 12 \end{bmatrix}
+$$
+
+`A` berukuran `2 x 3` dan `B` berukuran `3 x 2`, jadi hasilnya berukuran `2 x 2`: ada **empat** angka yang harus dihitung.
+Aturannya selalu sama: angka di **baris ke-i, kolom ke-j** pada hasil didapat dari **baris ke-i matriks A** dan **kolom ke-j matriks B**.
+Kalikan elemen yang bersesuaian, lalu jumlahkan.
+
+**Langkah 1: baris 1 x kolom 1**, yaitu `[1, 2, 3]` dan `[7, 9, 11]`:
+
+```text
+1x7 + 2x9 + 3x11 = 7 + 18 + 33 = 58
+```
+
+**Langkah 2: baris 1 x kolom 2**, yaitu `[1, 2, 3]` dan `[8, 10, 12]`:
+
+```text
+1x8 + 2x10 + 3x12 = 8 + 20 + 36 = 64
+```
+
+**Langkah 3: baris 2 x kolom 1**, yaitu `[4, 5, 6]` dan `[7, 9, 11]`:
+
+```text
+4x7 + 5x9 + 6x11 = 28 + 45 + 66 = 139
+```
+
+**Langkah 4: baris 2 x kolom 2**, yaitu `[4, 5, 6]` dan `[8, 10, 12]`:
+
+```text
+4x8 + 5x10 + 6x12 = 32 + 50 + 72 = 154
+```
+
+Susun keempat angka itu di posisinya masing-masing, dan matriks hasilnya lengkap:
+
+$$
+A \cdot B = \begin{bmatrix} 58 & 64 \\ 139 & 154 \end{bmatrix}
+$$
+
+### Membuktikan dengan PyTorch
+
+```python
+import torch
+
+A = torch.tensor([[1, 2, 3],
+                  [4, 5, 6]])
+B = torch.tensor([[7, 8],
+                  [9, 10],
+                  [11, 12]])
+
+torch.matmul(A, B)
+```
+
+```text title="Output"
+tensor([[ 58,  64],
+        [139, 154]])
+```
 
 ## Element-wise di PyTorch
 
@@ -100,7 +160,7 @@ tiga elemen. Waktu pada komputermu akan berbeda.
 
 ## Latihan
 
-Reproduksi contoh perkalian matriks pada gambar di atas dengan PyTorch, lalu baca penjelasan tambahan tentang
+Ganti beberapa angka pada `A` dan `B`, hitung hasilnya dengan tangan, cocokkan dengan `torch.matmul`, lalu baca penjelasan tambahan tentang
 perkalian matriks (misalnya di Math Is Fun).
 
 ## Ringkasan
