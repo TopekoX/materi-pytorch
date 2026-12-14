@@ -29,9 +29,16 @@ Model diberi nama `model_0` karena ia model pertama. Nanti akan ada banyak model
 list(model_0.parameters())
 ```
 
+```text title="Output"
+[Parameter containing:
+ tensor([0.3367], requires_grad=True),
+ Parameter containing:
+ tensor([0.1288], requires_grad=True)]
+```
+
 `parameters()` mengembalikan *generator*, jadi dibungkus `list()` agar bisa dilihat. Hasilnya dua tensor
-bertanda `Parameter containing` dengan `requires_grad=True`. Nilainya acak, jadi tidak ditulis di sini. Dengan seed
-yang sama kamu akan mendapat nilai yang sama berulang kali.
+bertanda `Parameter containing` dengan `requires_grad=True`. Nilainya acak, tetapi dengan seed yang sama kamu akan
+mendapat nilai yang sama berulang kali.
 
 ### Mengapa seed penting
 
@@ -49,7 +56,11 @@ parameter beserta namanya:
 model_0.state_dict()
 ```
 
-Hasilnya berisi dua entri, `weights` dan `bias`, dengan nilai acak. Nama-namanya berasal dari atribut yang kita
+```text title="Output"
+OrderedDict([('weights', tensor([0.3367])), ('bias', tensor([0.1288]))])
+```
+
+Hasilnya berisi dua entri, `weights` dan `bias`, dengan nilai awal acak. Nama-namanya berasal dari atribut yang kita
 buat di `__init__`.
 
 ## Mengapa ini penting

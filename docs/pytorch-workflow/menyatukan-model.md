@@ -31,15 +31,17 @@ model_1 = LinearRegressionModelV2()
 model_1, model_1.state_dict()
 ```
 
-Hasilnya, kurang lebih:
+Hasilnya:
 
 ```text title="Output"
-LinearRegressionModelV2(
-  (linear_layer): Linear(in_features=1, out_features=1, bias=True)
-)
+(LinearRegressionModelV2(
+   (linear_layer): Linear(in_features=1, out_features=1, bias=True)
+ ),
+ OrderedDict([('linear_layer.weight', tensor([[0.7645]])),
+              ('linear_layer.bias', tensor([0.8300]))]))
 ```
 
-Dan `state_dict()` berisi `linear_layer.weight` dan `linear_layer.bias` dengan nilai acak.
+`state_dict()` berisi `linear_layer.weight` dan `linear_layer.bias` dengan nilai awal acak (seed 42).
 
 ### Penjelasan
 

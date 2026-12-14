@@ -84,6 +84,44 @@ menyimpan seluruh model. Silakan baca tutorialnya sebagai bacaan tambahan.
 Dengan ini kita sudah menyelesaikan satu putaran penuh alur kerja PyTorch. Berikutnya, semuanya disatukan kembali
 dalam waktu lebih singkat sebagai latihan.
 
+## Kode lengkap
+
+Semua langkah di atas dalam satu sel. Jalankan setelah model disimpan:
+
+```python
+# 1. Buat instance baru dari class model
+loaded_model_0 = LinearRegressionModel()
+
+# 2. Muat state_dict yang tersimpan
+loaded_model_0.load_state_dict(torch.load(f=MODEL_SAVE_PATH))
+
+# 3. Prediksi dengan model yang dimuat
+loaded_model_0.eval()
+with torch.inference_mode():
+    loaded_model_preds = loaded_model_0(X_test)
+
+# 4. Prediksi dengan model asli
+model_0.eval()
+with torch.inference_mode():
+    y_preds = model_0(X_test)
+
+# 5. Bandingkan keduanya
+y_preds == loaded_model_preds
+```
+
+```text title="Output"
+tensor([[True],
+        [True],
+        [True],
+        [True],
+        [True],
+        [True],
+        [True],
+        [True],
+        [True],
+        [True]])
+```
+
 ## Ringkasan
 
 - Memuat `state_dict`: buat instance baru, lalu `load_state_dict(torch.load(f=path))`.

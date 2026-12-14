@@ -13,10 +13,22 @@ Secara bawaan model berada di CPU. Cek dan pindahkan ke device target:
 ```python
 # Device model saat ini
 next(model_1.parameters()).device
+```
 
+```text title="Output"
+device(type='cpu')
+```
+
+```python
 # Pindahkan ke device target
 model_1.to(device)
 next(model_1.parameters()).device
+```
+
+Jika GPU tersedia:
+
+```text title="Output"
+device(type='cuda', index=0)
 ```
 
 Setelah `.to(device)`, parameter model ada di device target. Jika `device` adalah `cuda`, parameter pindah ke
@@ -83,6 +95,31 @@ for epoch in range(epochs):
         print(f"Epoch: {epoch} | Loss: {loss} | Test loss: {test_loss}")
 ```
 
+```text title="Output"
+Epoch: 0 | Loss: 0.5552 | Test loss: 0.5740
+Epoch: 10 | Loss: 0.4400 | Test loss: 0.4393
+Epoch: 20 | Loss: 0.3248 | Test loss: 0.3046
+Epoch: 30 | Loss: 0.2095 | Test loss: 0.1698
+Epoch: 40 | Loss: 0.0943 | Test loss: 0.0351
+Epoch: 50 | Loss: 0.0239 | Test loss: 0.0478
+Epoch: 60 | Loss: 0.0200 | Test loss: 0.0458
+Epoch: 70 | Loss: 0.0165 | Test loss: 0.0375
+Epoch: 80 | Loss: 0.0131 | Test loss: 0.0299
+Epoch: 90 | Loss: 0.0097 | Test loss: 0.0217
+Epoch: 100 | Loss: 0.0062 | Test loss: 0.0141
+Epoch: 110 | Loss: 0.0028 | Test loss: 0.0058
+Epoch: 120 | Loss: 0.0013 | Test loss: 0.0138
+Epoch: 130 | Loss: 0.0013 | Test loss: 0.0138
+Epoch: 140 | Loss: 0.0013 | Test loss: 0.0138
+Epoch: 150 | Loss: 0.0013 | Test loss: 0.0138
+Epoch: 160 | Loss: 0.0013 | Test loss: 0.0138
+Epoch: 170 | Loss: 0.0013 | Test loss: 0.0138
+Epoch: 180 | Loss: 0.0013 | Test loss: 0.0138
+Epoch: 190 | Loss: 0.0013 | Test loss: 0.0138
+```
+
+Angkanya dibulatkan. Di GPU bisa ada selisih kecil.
+
 Ini langkah yang sama dengan sebelumnya, ditambah satu hal baru: **data dipindahkan ke device target**.
 
 ### Error "device berbeda"
@@ -103,6 +140,13 @@ Dengan kode device agnostic, program berjalan di GPU jika ada. Jika tidak, otoma
 
 ```python
 model_1.state_dict()
+```
+
+Jika model ada di GPU:
+
+```text title="Output"
+OrderedDict([('linear_layer.weight', tensor([[0.6968]], device='cuda:0')),
+             ('linear_layer.bias', tensor([0.3025], device='cuda:0'))])
 ```
 
 Nama parameternya `linear_layer.weight` dan `linear_layer.bias`. Setelah training, nilainya sangat dekat dengan

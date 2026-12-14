@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<rect width="900" height="300" fill="#ffffff"/>
+<rect x="20" y="40" width="110" height="60" rx="10" fill="#f5f5f5" stroke="#757575" stroke-width="2"/>
+<text x="75.0" y="76" font-family="monospace" font-size="16" fill="#222" text-anchor="middle">X_train</text>
+<rect x="170" y="40" width="130" height="60" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+<text x="235.0" y="76" font-family="monospace" font-size="16" fill="#222" text-anchor="middle">model_0</text>
+<rect x="340" y="40" width="110" height="60" rx="10" fill="#f5f5f5" stroke="#757575" stroke-width="2"/>
+<text x="395.0" y="76" font-family="monospace" font-size="16" fill="#222" text-anchor="middle">y_pred</text>
+<rect x="490" y="40" width="240" height="60" rx="10" fill="#ffebee" stroke="#e53935" stroke-width="2"/>
+<text x="610.0" y="76" font-family="monospace" font-size="16" fill="#222" text-anchor="middle">loss_fn(y_pred, y_train)</text>
+<rect x="770" y="40" width="110" height="60" rx="10" fill="#f5f5f5" stroke="#757575" stroke-width="2"/>
+<text x="825.0" y="76" font-family="monospace" font-size="16" fill="#222" text-anchor="middle">loss</text>
+<path d="M130 70H170" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<path d="M300 70H340" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<path d="M450 70H490" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<path d="M730 70H770" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="620" y="190" width="200" height="60" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+<text x="720.0" y="226" font-family="monospace" font-size="16" fill="#222" text-anchor="middle">loss.backward()</text>
+<rect x="440" y="190" width="120" height="60" rx="10" fill="#f5f5f5" stroke="#757575" stroke-width="2"/>
+<text x="500.0" y="226" font-family="monospace" font-size="16" fill="#222" text-anchor="middle">gradien</text>
+<rect x="140" y="190" width="190" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+<text x="235.0" y="226" font-family="monospace" font-size="16" fill="#222" text-anchor="middle">optimizer.step()</text>
+<text x="235.0" y="272" font-family="sans-serif" font-size="14" fill="#555" text-anchor="middle">(ubah parameter)</text>
+<path d="M825 100V220H820" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<path d="M620 220H560" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<path d="M440 220H330" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<path d="M235 190V100" fill="none" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+</svg>

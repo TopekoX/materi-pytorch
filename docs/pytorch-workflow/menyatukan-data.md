@@ -82,6 +82,8 @@ banyaknya data. Pada dataset besar, misalnya 100.000 sampel latih dan 20.000 sam
 plot_predictions(X_train, y_train, X_test, y_test)
 ```
 
+![Plot data latih dan data uji](../assets/images/plot-data.svg)
+
 Plot menampilkan titik biru dan hijau pada garis lurus, sama seperti sebelumnya. Jika `plot_predictions` belum
 didefinisikan karena kamu mulai dari sel ini, salin dulu fungsinya dari sub-bab Visualisasi Data.
 

@@ -6,6 +6,31 @@
 - Menilai kemajuan model dari arah perubahan loss.
 - Memeriksa prediksi setelah training.
 
+??? example "Sebelum mulai: kenapa training loop dijalankan?"
+
+    Sub-bab [Training Loop](training-loop.md) baru **menulis caranya**. Di sini kita **mencobanya**, untuk melihat apakah
+    model benar-benar belajar.
+
+    Lanjutan cerita Budi: pelatih sudah menjelaskan cara berlatih (tembak, ukur, cari arah, geser). Sekarang Budi mulai
+    memanah berkali-kali, dan kita mencatat apakah melesetnya makin kecil.
+
+    **Kenapa dijalankan berulang?** Satu putaran hanya menggeser `weights` dan `bias` sedikit sekali. Kalau baru sekali,
+    tebakannya masih jauh dari benar.
+
+    **Kenapa ada `print`?** Tanpa itu, training berjalan diam-diam dan kita tidak tahu hasilnya.
+
+    | Yang dicetak | Di cerita Budi | Yang diharapkan |
+    | --- | --- | --- |
+    | `loss` | Berapa cm melesetnya | Makin kecil |
+    | `state_dict()` | Posisi bidikan Budi | `weights` mendekati 0.7, `bias` mendekati 0.3 |
+
+    Angka 0.7 dan 0.3 adalah "tengah sasaran" pada contoh ini, karena data latihnya dibuat dari kedua angka itu. Model
+    tidak diberi tahu, ia harus menemukannya sendiri.
+
+    **Kenapa mulai dari model baru?** Supaya Budi kembali jadi pemula, sehingga kemajuannya terlihat dari awal.
+
+    Intinya, cukup perhatikan satu hal: **apakah loss turun?** Kalau turun, modelnya sedang belajar.
+
 Sekarang kita lihat training loop bekerja. Mulai dari model baru supaya parameternya acak lagi.
 
 ## Mulai dari model baru
@@ -13,12 +38,25 @@ Sekarang kita lihat training loop bekerja. Mulai dari model baru supaya paramete
 ```python
 torch.manual_seed(42)
 model_0 = LinearRegressionModel()
+
+# Buat ulang loss function dan optimizer untuk model yang baru
+loss_fn = nn.L1Loss()
+optimizer = torch.optim.SGD(params=model_0.parameters(), lr=0.01)
+
 model_0.state_dict()
 ```
 
-Parameternya acak (`weights` dan `bias`). Kita juga membuat ulang `loss_fn` dan `optimizer` untuk `model_0` yang baru
-ini, dengan `nn.L1Loss()` dan `torch.optim.SGD(params=model_0.parameters(), lr=0.01)`. Learning rate 0.01 termasuk
-langkah yang relatif besar. Makin besar learning rate, makin banyak parameter berubah di setiap langkah.
+```text title="Output"
+OrderedDict([('weights', tensor([0.3367])), ('bias', tensor([0.1288]))])
+```
+
+Parameternya acak (`weights` dan `bias`). Jalankan sel ini **sekali saja**. Learning rate 0.01 termasuk langkah yang
+relatif besar. Makin besar learning rate, makin banyak parameter berubah di setiap langkah.
+
+!!! warning "Optimizer harus dibuat ulang"
+    Optimizer hanya menggeser parameter yang diberikan saat ia dibuat. Jika `model_0` dibuat baru tetapi `optimizer`
+    masih yang lama, `optimizer.step()` menggeser model lama. Tidak ada pesan error, tetapi `weights` dan `bias` model
+    baru tetap 0.3367 dan 0.1288 walaupun training dijalankan berulang kali.
 
 ## Satu epoch, berulang kali
 
@@ -39,12 +77,34 @@ for epoch in range(epochs):
     print(model_0.state_dict())
 ```
 
-Jalankan sel ini berulang kali, dan perhatikan:
+Hasil saat pertama kali dijalankan (loss dibulatkan):
+
+```text title="Output"
+Loss: 0.3129
+OrderedDict([('weights', tensor([0.3406])), ('bias', tensor([0.1388]))])
+```
+
+Loss dihitung **sebelum** `optimizer.step()`, sedangkan `state_dict()` dicetak **sesudahnya**. Jadi 0.3129 adalah
+kesalahan parameter lama (0.3367 dan 0.1288), dan yang tercetak adalah parameter baru.
+
+Jalankan **sel training ini saja** berulang kali, dan perhatikan:
 
 - **Loss turun** setiap kali.
 - `weights` dan `bias` bergeser ke arah nilai ideal (0.7 dan 0.3), sedikit demi sedikit.
 
-Setelah sekitar sepuluh kali, loss sudah di sekitar 0.1 dan `bias` mendekati nilai sebenarnya. Itulah gradient descent
+Jika sel dijalankan berulang dengan seed 42, hasilnya seperti ini:
+
+| Dijalankan ke- | Loss | `weights` | `bias` |
+| --- | --- | --- | --- |
+| 1 | 0.3129 | 0.3406 | 0.1388 |
+| 2 | 0.3014 | 0.3445 | 0.1488 |
+| 3 | 0.2898 | 0.3484 | 0.1588 |
+| 4 | 0.2783 | 0.3523 | 0.1688 |
+| 5 | 0.2668 | 0.3562 | 0.1788 |
+| 10 | 0.2092 | 0.3757 | 0.2288 |
+| 20 | 0.0968 | 0.4146 | 0.3258 |
+
+Setelah sekitar dua puluh kali, loss sudah di sekitar 0.1 dan `bias` mendekati nilai sebenarnya. Itulah gradient descent
 yang bekerja: PyTorch menghitung gradien, dan optimizer melangkah menuju minimum.
 
 !!! note "Angkanya bisa berbeda"
@@ -66,8 +126,52 @@ with torch.inference_mode():
 plot_predictions(predictions=y_preds_new)
 ```
 
-Titik merah bergerak mendekati titik hijau. Dengan hanya sekitar sepuluh langkah training, prediksinya sudah jauh
+![Prediksi setelah sekitar dua puluh langkah](../assets/images/plot-prediksi-20.svg)
+
+Titik merah bergerak mendekati titik hijau. Dengan hanya sekitar dua puluh langkah training, prediksinya sudah jauh
 lebih baik. Selisih antara prediksi model dan hasil ideal berkurang berkat backpropagation dan gradient descent.
+
+??? example "Kenapa prediksinya harus dibuat ulang?"
+
+    Variabel prediksi menyimpan **hasil hitungan**, bukan rumusnya.
+
+    ```python
+    y_preds_new = model_0(X_test)
+    ```
+
+    Baris ini artinya "hitung **sekarang** dengan model yang ada, lalu simpan angkanya". Setelah itu angka tersebut tidak
+    terhubung lagi dengan model. Contoh kecilnya:
+
+    ```python
+    a = 2
+    hasil = a * 10   # hasil = 20
+    a = 5
+    hasil            # tetap 20, bukan 50
+    ```
+
+    Supaya `hasil` menjadi 50, baris `hasil = a * 10` harus dijalankan lagi. Begitu juga dengan prediksi model:
+
+    - `y_preds` dibuat **sebelum** training, jadi isinya tetap tebakan acak walaupun model sudah dilatih.
+    - `y_preds_new` dibuat **sesudah** training, jadi isinya tebakan model yang sekarang.
+
+    Jika model dilatih lagi, `y_preds_new` juga tidak ikut berubah. Jadi, **setelah model dilatih ulang, buat lagi
+    prediksinya sebelum menggambar**.
+
+    **Dalam kondisi apa harus dibuat ulang?** Kalau ada yang berubah setelah prediksi itu dibuat, baik modelnya maupun
+    datanya.
+
+    | Kondisi | Buat ulang? |
+    | --- | --- |
+    | Model dilatih lagi (tambah epoch) | **Ya**, `weights` dan `bias` berubah |
+    | Model dibuat baru (`model_0 = LinearRegressionModel()`) | **Ya**, parameternya kembali acak |
+    | Model lain dimuat dari file | **Ya**, kalau ingin melihat hasil model itu |
+    | Data uji (`X_test`) diganti | **Ya**, datanya sudah lain |
+    | Hanya menggambar ulang plot | Tidak |
+    | Hanya melihat `state_dict()` | Tidak |
+    | Hanya menyimpan model (`torch.save`) | Tidak |
+
+    Cara mengingatnya, tanyakan: **"Sejak prediksi ini dibuat, apakah model atau datanya berubah?"** Kalau ragu,
+    jalankan ulang saja. Membuat prediksi tidak mengubah model, jadi aman.
 
 ## Tantangan
 

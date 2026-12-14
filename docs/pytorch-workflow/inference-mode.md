@@ -21,8 +21,38 @@ with torch.inference_mode():
 y_preds
 ```
 
-Hasilnya sepuluh nilai prediksi (nilainya acak, mengikuti parameter awal model). Bandingkan dengan `y_test`
-untuk melihat bahwa prediksinya jauh berbeda.
+```text title="Output"
+tensor([[0.3982],
+        [0.4049],
+        [0.4116],
+        [0.4184],
+        [0.4251],
+        [0.4318],
+        [0.4386],
+        [0.4453],
+        [0.4520],
+        [0.4588]])
+```
+
+Hasilnya sepuluh nilai prediksi, mengikuti parameter awal model yang acak (seed 42). Bandingkan dengan `y_test`
+untuk melihat bahwa prediksinya jauh berbeda:
+
+```python
+y_test
+```
+
+```text title="Output"
+tensor([[0.8600],
+        [0.8740],
+        [0.8880],
+        [0.9020],
+        [0.9160],
+        [0.9300],
+        [0.9440],
+        [0.9580],
+        [0.9720],
+        [0.9860]])
+```
 
 !!! note "Mengapa `x` kecil di `forward`?"
     Di `forward` kita menulis `x` kecil, tetapi yang dimasukkan adalah `X_test` kapital. Di kode PyTorch
@@ -33,6 +63,8 @@ untuk melihat bahwa prediksinya jauh berbeda.
 ```python
 plot_predictions(predictions=y_preds)
 ```
+
+![Prediksi sebelum training](../assets/images/plot-prediksi-awal.svg)
 
 Titik merah (prediksi) terletak jauh dari titik hijau (nilai sebenarnya). Wajar, karena parameter awalnya acak.
 Model ideal akan menumpuk titik merah tepat di atas titik hijau. Training yang akan menggeser titik merah

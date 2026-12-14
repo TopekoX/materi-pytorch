@@ -61,7 +61,20 @@ for epoch in range(epochs):
         print(f"Epoch: {epoch} | Loss: {loss} | Test loss: {test_loss}")
 ```
 
-Output-nya berupa satu baris setiap 10 epoch. Nilai loss bergantung pada lingkungan, tetapi arahnya jelas:
+```text title="Output"
+Epoch: 0 | Loss: 0.3129 | Test loss: 0.4811
+Epoch: 10 | Loss: 0.1977 | Test loss: 0.3464
+Epoch: 20 | Loss: 0.0891 | Test loss: 0.2173
+Epoch: 30 | Loss: 0.0531 | Test loss: 0.1446
+Epoch: 40 | Loss: 0.0454 | Test loss: 0.1136
+Epoch: 50 | Loss: 0.0417 | Test loss: 0.0992
+Epoch: 60 | Loss: 0.0382 | Test loss: 0.0889
+Epoch: 70 | Loss: 0.0348 | Test loss: 0.0806
+Epoch: 80 | Loss: 0.0313 | Test loss: 0.0723
+Epoch: 90 | Loss: 0.0279 | Test loss: 0.0647
+```
+
+Angkanya dibulatkan, dan di lingkunganmu bisa sedikit berbeda. Arahnya jelas:
 **loss data latih dan data uji sama-sama turun**, dan `weights` serta `bias` bergerak ke arah 0.7 dan 0.3.
 
 Catatan:
@@ -78,6 +91,10 @@ Cek parameter setelah training:
 model_0.state_dict()
 ```
 
+```text title="Output"
+OrderedDict([('weights', tensor([0.5784])), ('bias', tensor([0.3513]))])
+```
+
 Nilainya sudah dekat dengan 0.7 (`weights`) dan 0.3 (`bias`). Lalu buat prediksi dan plot:
 
 ```python
@@ -86,6 +103,8 @@ with torch.inference_mode():
 
 plot_predictions(predictions=y_preds_new)
 ```
+
+![Prediksi setelah 100 epoch](../assets/images/plot-prediksi-100.svg)
 
 Titik merah sekarang hampir menimpa titik hijau. Loss data uji biasanya belum serendah loss data latih, jadi masih ada
 ruang untuk diperbaiki. Misalnya dengan melatih lebih lama.

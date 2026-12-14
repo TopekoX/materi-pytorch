@@ -47,6 +47,12 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 print(f"Using device: {device}")
 ```
 
+Jika GPU tersedia:
+
+```text title="Output"
+Using device: cuda
+```
+
 CUDA adalah *programming framework* dari Nvidia untuk GPU-nya. Hasil cetaknya (`cuda` atau `cpu`) bergantung pada
 lingkunganmu.
 

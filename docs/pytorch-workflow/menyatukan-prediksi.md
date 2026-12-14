@@ -24,6 +24,19 @@ with torch.inference_mode():
 y_preds
 ```
 
+```text title="Output"
+tensor([[0.8600],
+        [0.8739],
+        [0.8878],
+        [0.9018],
+        [0.9157],
+        [0.9296],
+        [0.9436],
+        [0.9575],
+        [0.9714],
+        [0.9854]], device='cuda:0')
+```
+
 Tensor hasilnya menampilkan `device='cuda:0'` jika kamu memakai GPU. Penyebabnya, model dan data uji sudah dipindahkan
 ke device target, jadi prediksinya juga ada di sana. Nilai prediksinya bergantung pada hasil training.
 
@@ -48,6 +61,8 @@ menyalin tensor ke memori host terlebih dulu.
 ```python
 plot_predictions(predictions=y_preds.cpu())
 ```
+
+![Prediksi model_1 setelah training](../assets/images/plot-prediksi-v2.svg)
 
 Sekarang titik merah (prediksi) hampir persis menimpa titik hijau (data uji). Angka persisnya mungkin sedikit
 berbeda di tempatmu, tetapi arahnya seharusnya sama: titik merah menimpa titik hijau, atau meleset sedikit saja.

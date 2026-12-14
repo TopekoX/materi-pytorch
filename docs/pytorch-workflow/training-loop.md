@@ -44,12 +44,76 @@ tidak mengubah hasil, tetapi mengikuti dokumentasi adalah kebiasaan yang baik.
 Perhatikan bahwa kita melatih dengan `X_train`. Data uji tidak disentuh, karena model belajar dari data latih
 dan baru dievaluasi dengan data uji.
 
+## Prosesnya, baris demi baris
+
+Inti training loop adalah **menebak, mengukur kesalahan, lalu memperbaiki**. Satu putaran berjalan seperti ini:
+
+![Alur satu putaran training loop](../assets/images/training-loop-proses.svg)
+
+Gambar berikut merinci tiap langkahnya. Ini hanya sketsa untuk memahami alur, bukan hasil perhitungan asli.
+
+![Rincian lima langkah training loop](../assets/images/training-loop-detail.svg)
+
+Model kita menghitung `y = weights * x + bias`. Jadi yang "dipelajari" hanya dua angka, `weights` dan `bias`.
+Awalnya keduanya acak. `X_train` dan `y_train` tidak pernah berubah selama training.
+
+| Baris kode | Pertanyaan yang dijawab | Yang berubah |
+| --- | --- | --- |
+| `y_pred = model_0(X_train)` | Apa tebakan model sekarang? | `y_pred` dibuat |
+| `loss = loss_fn(y_pred, y_train)` | Seberapa salah tebakan itu? | `loss` dibuat |
+| `optimizer.zero_grad()` | Sudah bersihkah catatan lama? | Gradien lama dikosongkan |
+| `loss.backward()` | Ke arah mana parameter membuat loss naik? | Gradien baru diisi |
+| `optimizer.step()` | Digeser ke mana dan sejauh apa? | `weights` dan `bias` |
+
+Perhatikan kolom terakhir: **parameter model baru berubah di baris paling akhir**. Empat baris sebelumnya hanya
+menyiapkan informasi untuk perubahan itu.
+
+### 1. Forward pass
+
+`model_0(X_train)` menjalankan method `forward`. Setiap nilai di `X_train` dikalikan `weights` lalu ditambah
+`bias`. Hasilnya 40 tebakan, satu untuk setiap data latih. Karena parameternya masih acak, tebakannya meleset.
+
+### 2. Hitung loss
+
+`loss_fn` adalah `nn.L1Loss`. Ia menghitung selisih absolut antara setiap tebakan dan label aslinya, lalu
+merata-ratakannya. Hasilnya **satu angka**. Makin besar angkanya, makin salah modelnya.
+
+### 3. Nolkan gradien
+
+**Gradien** adalah catatan untuk setiap parameter: "kalau nilai ini dinaikkan sedikit, loss naik atau turun, dan
+seberapa tajam?". PyTorch menyimpannya di atribut `.grad` milik parameter. `zero_grad()` mengosongkan catatan dari
+putaran sebelumnya.
+
+### 4. Backpropagation
+
+`loss.backward()` menelusuri perhitungan dari `loss` mundur sampai ke `weights` dan `bias`, lalu mengisi `.grad`
+masing-masing. Di tahap ini nilai `weights` dan `bias` **belum berubah**. Kita baru tahu arahnya.
+
+### 5. Langkah optimizer
+
+`optimizer.step()` memakai gradien tadi untuk menggeser parameter. Pada SGD, aturannya:
+
+```text
+nilai baru = nilai lama - (learning rate × gradien)
+```
+
+Tanda minus berarti parameter digeser ke arah yang berlawanan dengan gradien:
+
+- Gradien **positif** (menaikkan parameter membuat loss naik): parameter **diturunkan**.
+- Gradien **negatif** (menaikkan parameter membuat loss turun): parameter **dinaikkan**.
+
+### Putaran berikutnya
+
+Pada epoch berikutnya, forward pass memakai `weights` dan `bias` yang sudah digeser, sehingga tebakannya sedikit
+lebih dekat ke `y_train`. Loss dihitung lagi, gradien dihitung lagi, parameter digeser lagi. Proses belajar adalah
+pengulangan putaran ini. Di contoh di atas `epochs = 1`, jadi parameter baru digeser satu kali.
+
 ## Mengapa gradien dinolkan?
 
-Pada `optimizer.step()`, optimizer menghitung perubahan parameter berdasarkan hasil backpropagation. Secara bawaan,
-gradien yang dihitung **menumpuk** (*accumulate*) dari satu iterasi ke iterasi berikutnya. Jika tidak dinolkan,
-perubahan dari epoch pertama akan terus bertambah di epoch kedua, ketiga, dan seterusnya. Karena setiap iterasi
-harus mulai dari awal, kita panggil `optimizer.zero_grad()` di setiap putaran.
+Secara bawaan, gradien yang dihitung `loss.backward()` **ditambahkan** (*accumulate*) ke gradien yang sudah
+tersimpan, bukan menggantikannya. Jika tidak dinolkan, gradien epoch pertama ikut terbawa ke epoch kedua, ketiga,
+dan seterusnya, sehingga `optimizer.step()` menggeser parameter berdasarkan catatan yang sudah basi. Karena itu
+`optimizer.zero_grad()` dipanggil di setiap putaran.
 
 Urutan yang lazim: forward pass dan loss lebih dulu (loss tidak bisa dihitung sebelum forward pass), lalu `zero_grad`,
 `loss.backward()`, dan terakhir `optimizer.step()` setelah backpropagation.
@@ -79,6 +143,42 @@ jauh dari koin, kamu bergerak dengan langkah besar. Makin dekat, langkahnya maki
 
 Titik terendah itu disebut **konvergensi** (*convergence*). Ada juga teknik *learning rate scheduling*, yaitu
 mulai dengan langkah besar lalu memperkecilnya seiring mendekati dasar. Itu bahan untuk dipelajari sendiri.
+
+??? example "Belum paham? Baca cerita: Budi belajar memanah"
+
+    Budi baru pertama kali memanah. Di sampingnya ada seorang pelatih.
+
+    **Tembakan.** Budi menarik busur dan melepas panah. Panahnya menancap jauh di **kiri** sasaran.
+
+    **Melihat kesalahan.** Pelatih mengukur: "Meleset 50 cm."
+
+    **Melupakan koreksi lama.** Pelatih berkata, "Lupakan saran saya yang tadi. Kita lihat tembakan yang barusan saja."
+
+    **Mencari arah.** "Panahmu terlalu ke kiri. Berarti bidikanmu perlu digeser ke kanan."
+
+    **Memperbaiki.** Budi menggeser bidikannya **sedikit** ke kanan. Tidak langsung banyak, supaya tidak kebablasan ke
+    sisi kanan.
+
+    Lalu Budi memanah lagi. Sekarang melesetnya 40 cm, lalu 30 cm, lalu 20 cm. Setelah puluhan kali, panahnya mendekati
+    tengah sasaran.
+
+    Budi tidak menjadi jago dalam satu tembakan. Ia membaik karena **mengulang** dan setiap kali memperbaiki sedikit.
+
+    **Hubungannya dengan training**
+
+    Budi adalah **model**, yaitu program yang sedang belajar.
+
+    | Di cerita | Di kode |
+    | --- | --- |
+    | Budi memanah | `y_pred = model_0(X_train)` |
+    | Pelatih mengukur melesetnya | `loss = loss_fn(y_pred, y_train)` |
+    | Lupakan saran lama | `optimizer.zero_grad()` |
+    | "Harus geser ke kanan" | `loss.backward()` |
+    | Budi menggeser bidikan | `optimizer.step()` |
+    | Memanah berkali-kali | `for epoch in range(epochs)` |
+
+    Kodenya tidak perlu dihafal dulu. Cukup ingat urutan ceritanya: **tembak, ukur, lupakan yang lama, cari arah,
+    geser, ulangi.**
 
 ## Ringkasan
 

@@ -55,6 +55,8 @@ Jalankan fungsinya. Karena semua argumen sudah punya nilai bawaan, tidak ada yan
 plot_predictions();
 ```
 
+![Plot data latih dan data uji](../assets/images/plot-data.svg)
+
 Hasilnya berupa titik-titik pada garis lurus: biru untuk data latih dan hijau untuk data uji. Tidak ada titik merah karena belum ada prediksi.
 
 ## Membaca plotnya
