@@ -1950,10 +1950,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bandingkan-sebelum-dan-sesudah-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandingkan sebelum dan sesudah training
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#menyimpan-model" class="md-nav__link">
     <span class="md-ellipsis">
       
         Menyimpan model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kode-lengkap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kode lengkap
       
     </span>
   </a>
@@ -11352,10 +11374,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bandingkan-sebelum-dan-sesudah-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bandingkan sebelum dan sesudah training
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#menyimpan-model" class="md-nav__link">
     <span class="md-ellipsis">
       
         Menyimpan model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kode-lengkap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kode lengkap
       
     </span>
   </a>
@@ -11476,25 +11520,95 @@ temanmu, atau memakainya seminggu kemudian.</p>
 <p><code>state_dict</code> adalah dictionary Python biasa yang memetakan setiap layer atau parameter ke tensornya.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
 </span></code></pre></div>
+<p>Setelah dilatih 200 epoch:</p>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>OrderedDict([('weights', tensor([0.6990])), ('bias', tensor([0.3093]))])
+</span></code></pre></div>
 <p>Di model kita hanya ada dua parameter. Pada model dengan jutaan parameter, melihat <code>state_dict</code> secara langsung tidak
 praktis, tetapi prinsipnya sama: ia menyimpan seluruh parameter hasil training dan keadaannya. Optimizer juga punya
 <code>state_dict</code>.</p>
 <p>Cara yang <strong>direkomendasikan</strong> untuk menyimpan model untuk inference (membuat prediksi) adalah menyimpan
 <code>state_dict</code>-nya. Ada cara lain, yaitu menyimpan seluruh model. Bacaan tambahan: baca tutorial <em>Saving and Loading
 Models</em> di dokumentasi PyTorch, dan cari tahu kelebihan dan kekurangan menyimpan seluruh model dibanding hanya <code>state_dict</code>.</p>
-<h2 id="menyimpan-model">Menyimpan model<a class="headerlink" href="#menyimpan-model" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># 1. Buat folder models</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">MODEL_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"models"</span><span class="p">)</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">MODEL_PATH</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># 2. Buat path penyimpanan</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">MODEL_NAME</span> <span class="o">=</span> <span class="s2">"01_pytorch_workflow_model_0.pth"</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">MODEL_SAVE_PATH</span> <span class="o">=</span> <span class="n">MODEL_PATH</span> <span class="o">/</span> <span class="n">MODEL_NAME</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">MODEL_SAVE_PATH</span>
+<h2 id="bandingkan-sebelum-dan-sesudah-training">Bandingkan sebelum dan sesudah training<a class="headerlink" href="#bandingkan-sebelum-dan-sesudah-training" title="Permanent link">&para;</a></h2>
+<p>Sebelum disimpan, pastikan model yang akan disimpan memang sudah bagus. Pertama, bandingkan <code>state_dict()</code> di atas
+(<code>weights</code> 0.6990, <code>bias</code> 0.3093) dengan nilai yang dipakai untuk membuat data:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">weight</span><span class="p">,</span> <span class="n">bias</span>
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>PosixPath('models/01_pytorch_workflow_model_0.pth')
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>(0.7, 0.3)
+</span></code></pre></div>
+<p>Nilainya sudah sangat dekat. Lalu bandingkan secara visual. <code>y_preds</code> adalah prediksi yang dibuat <strong>sebelum</strong>
+training, di sub-bab <a href="../inference-mode/">Inference Mode</a>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">plot_predictions</span><span class="p">(</span><span class="n">predictions</span><span class="o">=</span><span class="n">y_preds</span><span class="p">);</span>
+</span></code></pre></div>
+<p><img alt="Prediksi sebelum training, titik merah jauh dari titik hijau" src="../../assets/images/plot-sebelum-training.png" /></p>
+<p>Sekarang buat prediksi baru dengan model yang sudah dilatih, lalu gambar:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">y_preds_new</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">plot_predictions</span><span class="p">(</span><span class="n">predictions</span><span class="o">=</span><span class="n">y_preds_new</span><span class="p">);</span>
+</span></code></pre></div>
+<p><img alt="Prediksi sesudah 200 epoch, titik merah hampir menimpa titik hijau" src="../../assets/images/plot-sesudah-training.png" /></p>
+<p>Titik merah yang tadinya jauh di bawah sekarang hampir menimpa titik hijau.</p>
+<details class="example">
+<summary>Kenapa prediksinya harus dibuat ulang?</summary>
+<p>Karena <code>y_preds_new</code> menyimpan <strong>hasil hitungan</strong>, bukan rumusnya.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">y_preds_new</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Baris ini artinya "hitung <strong>sekarang</strong> dengan model yang ada, lalu simpan angkanya". Setelah itu angka tersebut tidak
+terhubung lagi dengan model. Contoh kecilnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">a</span> <span class="o">=</span> <span class="mi">2</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">hasil</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="mi">10</span>   <span class="c1"># hasil = 20</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">hasil</span>            <span class="c1"># tetap 20, bukan 50</span>
+</span></code></pre></div>
+<p>Supaya <code>hasil</code> menjadi 50, baris <code>hasil = a * 10</code> harus dijalankan lagi. Begitu juga dengan prediksi model:</p>
+<table>
+<thead>
+<tr>
+<th>Urutan</th>
+<th>Yang terjadi</th>
+<th>Isi <code>y_preds_new</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Training 100 epoch</td>
+<td>Belum berubah</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>y_preds_new = model_0(X_test)</code></td>
+<td>Tebakan model <strong>100 epoch</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Training 200 epoch</td>
+<td><strong>Masih</strong> tebakan 100 epoch</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Buat ulang <code>y_preds_new</code></td>
+<td>Tebakan model <strong>200 epoch</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Tanpa langkah 4, yang digambar adalah tebakan lama. Jadi, <strong>setelah model dilatih ulang, buat lagi prediksinya
+sebelum menggambar</strong>.</p>
+</details>
+<h2 id="menyimpan-model">Menyimpan model<a class="headerlink" href="#menyimpan-model" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># 1. Buat folder models</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">MODEL_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"models"</span><span class="p">)</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="n">MODEL_PATH</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># 2. Buat path penyimpanan</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">MODEL_NAME</span> <span class="o">=</span> <span class="s2">"01_pytorch_workflow_model_0.pth"</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="n">MODEL_SAVE_PATH</span> <span class="o">=</span> <span class="n">MODEL_PATH</span> <span class="o">/</span> <span class="n">MODEL_NAME</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="n">MODEL_SAVE_PATH</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>PosixPath('models/01_pytorch_workflow_model_0.pth')
 </span></code></pre></div>
 <p>Pada Windows, tampilannya <code>WindowsPath(...)</code>.</p>
 <ul>
@@ -11504,19 +11618,37 @@ Models</em> di dokumentasi PyTorch, dan cari tahu kelebihan dan kekurangan menyi
   muat konsisten. Nama file diberi awalan <code>01</code> agar kelihatan berasal dari bab ini.</li>
 </ul>
 <p>Lalu simpan:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 3. Simpan state_dict model</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saving model to: </span><span class="si">{</span><span class="n">MODEL_SAVE_PATH</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">f</span><span class="o">=</span><span class="n">MODEL_SAVE_PATH</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># 3. Simpan state_dict model</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saving model to: </span><span class="si">{</span><span class="n">MODEL_SAVE_PATH</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">f</span><span class="o">=</span><span class="n">MODEL_SAVE_PATH</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Saving model to: models/01_pytorch_workflow_model_0.pth
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Saving model to: models/01_pytorch_workflow_model_0.pth
 </span></code></pre></div>
 <p>Argumen <code>obj</code> adalah objek yang disimpan (<code>state_dict</code> model terlatih) dan <code>f</code> adalah path tujuan.</p>
 <p>File tersimpan di panel file Colab. Perhatikan bahwa file di Colab ikut hilang jika instance Colab terputus. Kamu
 bisa mengunduhnya ke komputer lokal, atau menyimpannya ke Google Drive. Keduanya punya panduan di dokumentasi Colab.</p>
 <p>Kamu juga bisa memeriksanya dengan perintah shell di notebook:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="err">!</span><span class="n">ls</span> <span class="o">-</span><span class="n">l</span> <span class="n">models</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="err">!</span><span class="n">ls</span> <span class="o">-</span><span class="n">l</span> <span class="n">models</span>
 </span></code></pre></div>
 <p>File <code>01_pytorch_workflow_model_0.pth</code> akan terdaftar di sana.</p>
+<h2 id="kode-lengkap">Kode lengkap<a class="headerlink" href="#kode-lengkap" title="Permanent link">&para;</a></h2>
+<p>Semua langkah di atas dalam satu sel. Jalankan setelah model selesai dilatih:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># 1. Buat folder models</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">MODEL_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"models"</span><span class="p">)</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">MODEL_PATH</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c1"># 2. Buat path penyimpanan</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">MODEL_NAME</span> <span class="o">=</span> <span class="s2">"01_pytorch_workflow_model_0.pth"</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">MODEL_SAVE_PATH</span> <span class="o">=</span> <span class="n">MODEL_PATH</span> <span class="o">/</span> <span class="n">MODEL_NAME</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="c1"># 3. Simpan state_dict model</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saving model to: </span><span class="si">{</span><span class="n">MODEL_SAVE_PATH</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">f</span><span class="o">=</span><span class="n">MODEL_SAVE_PATH</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Saving model to: models/01_pytorch_workflow_model_0.pth
+</span></code></pre></div>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Simpan model agar hasil training tidak hilang saat notebook terputus.</li>

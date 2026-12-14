@@ -11467,36 +11467,144 @@
 <li>Menilai kemajuan model dari arah perubahan loss.</li>
 <li>Memeriksa prediksi setelah training.</li>
 </ul>
+<details class="example">
+<summary>Sebelum mulai: kenapa training loop dijalankan?</summary>
+<p>Sub-bab <a href="../training-loop/">Training Loop</a> baru <strong>menulis caranya</strong>. Di sini kita <strong>mencobanya</strong>, untuk melihat apakah
+model benar-benar belajar.</p>
+<p>Lanjutan cerita Budi: pelatih sudah menjelaskan cara berlatih (tembak, ukur, cari arah, geser). Sekarang Budi mulai
+memanah berkali-kali, dan kita mencatat apakah melesetnya makin kecil.</p>
+<p><strong>Kenapa dijalankan berulang?</strong> Satu putaran hanya menggeser <code>weights</code> dan <code>bias</code> sedikit sekali. Kalau baru sekali,
+tebakannya masih jauh dari benar.</p>
+<p><strong>Kenapa ada <code>print</code>?</strong> Tanpa itu, training berjalan diam-diam dan kita tidak tahu hasilnya.</p>
+<table>
+<thead>
+<tr>
+<th>Yang dicetak</th>
+<th>Di cerita Budi</th>
+<th>Yang diharapkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loss</code></td>
+<td>Berapa cm melesetnya</td>
+<td>Makin kecil</td>
+</tr>
+<tr>
+<td><code>state_dict()</code></td>
+<td>Posisi bidikan Budi</td>
+<td><code>weights</code> mendekati 0.7, <code>bias</code> mendekati 0.3</td>
+</tr>
+</tbody>
+</table>
+<p>Angka 0.7 dan 0.3 adalah "tengah sasaran" pada contoh ini, karena data latihnya dibuat dari kedua angka itu. Model
+tidak diberi tahu, ia harus menemukannya sendiri.</p>
+<p><strong>Kenapa mulai dari model baru?</strong> Supaya Budi kembali jadi pemula, sehingga kemajuannya terlihat dari awal.</p>
+<p>Intinya, cukup perhatikan satu hal: <strong>apakah loss turun?</strong> Kalau turun, modelnya sedang belajar.</p>
+</details>
 <p>Sekarang kita lihat training loop bekerja. Mulai dari model baru supaya parameternya acak lagi.</p>
 <h2 id="mulai-dari-model-baru">Mulai dari model baru<a class="headerlink" href="#mulai-dari-model-baru" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">model_0</span> <span class="o">=</span> <span class="n">LinearRegressionModel</span><span class="p">()</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Buat ulang loss function dan optimizer untuk model yang baru</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">L1Loss</span><span class="p">()</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="n">model_0</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Parameternya acak (<code>weights</code> dan <code>bias</code>). Kita juga membuat ulang <code>loss_fn</code> dan <code>optimizer</code> untuk <code>model_0</code> yang baru
-ini, dengan <code>nn.L1Loss()</code> dan <code>torch.optim.SGD(params=model_0.parameters(), lr=0.01)</code>. Learning rate 0.01 termasuk
-langkah yang relatif besar. Makin besar learning rate, makin banyak parameter berubah di setiap langkah.</p>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>OrderedDict([('weights', tensor([0.3367])), ('bias', tensor([0.1288]))])
+</span></code></pre></div>
+<p>Parameternya acak (<code>weights</code> dan <code>bias</code>). Jalankan sel ini <strong>sekali saja</strong>. Learning rate 0.01 termasuk langkah yang
+relatif besar. Makin besar learning rate, makin banyak parameter berubah di setiap langkah.</p>
+<div class="admonition warning">
+<p class="admonition-title">Optimizer harus dibuat ulang</p>
+<p>Optimizer hanya menggeser parameter yang diberikan saat ia dibuat. Jika <code>model_0</code> dibuat baru tetapi <code>optimizer</code>
+masih yang lama, <code>optimizer.step()</code> menggeser model lama. Tidak ada pesan error, tetapi <code>weights</code> dan <code>bias</code> model
+baru tetap 0.3367 dan 0.1288 walaupun training dijalankan berulang kali.</p>
+</div>
 <h2 id="satu-epoch-berulang-kali">Satu epoch, berulang kali<a class="headerlink" href="#satu-epoch-berulang-kali" title="Permanent link">&para;</a></h2>
 <p>Jalankan satu epoch (sel training loop dari sub-bab sebelumnya), dan tambahkan cetak loss dan <code>state_dict()</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">epochs</span> <span class="o">=</span> <span class="mi">1</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">model_0</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">y_pred</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loss: </span><span class="si">{</span><span class="n">loss</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">())</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">epochs</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">model_0</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">y_pred</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loss: </span><span class="si">{</span><span class="n">loss</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">())</span>
 </span></code></pre></div>
-<p>Jalankan sel ini berulang kali, dan perhatikan:</p>
+<p>Hasil saat pertama kali dijalankan (loss dibulatkan):</p>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Loss: 0.3129
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>OrderedDict([('weights', tensor([0.3406])), ('bias', tensor([0.1388]))])
+</span></code></pre></div>
+<p>Loss dihitung <strong>sebelum</strong> <code>optimizer.step()</code>, sedangkan <code>state_dict()</code> dicetak <strong>sesudahnya</strong>. Jadi 0.3129 adalah
+kesalahan parameter lama (0.3367 dan 0.1288), dan yang tercetak adalah parameter baru.</p>
+<p>Jalankan <strong>sel training ini saja</strong> berulang kali, dan perhatikan:</p>
 <ul>
 <li><strong>Loss turun</strong> setiap kali.</li>
 <li><code>weights</code> dan <code>bias</code> bergeser ke arah nilai ideal (0.7 dan 0.3), sedikit demi sedikit.</li>
 </ul>
-<p>Setelah sekitar sepuluh kali, loss sudah di sekitar 0.1 dan <code>bias</code> mendekati nilai sebenarnya. Itulah gradient descent
+<p>Jika sel dijalankan berulang dengan seed 42, hasilnya seperti ini:</p>
+<table>
+<thead>
+<tr>
+<th>Dijalankan ke-</th>
+<th>Loss</th>
+<th><code>weights</code></th>
+<th><code>bias</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.3129</td>
+<td>0.3406</td>
+<td>0.1388</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.3014</td>
+<td>0.3445</td>
+<td>0.1488</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.2898</td>
+<td>0.3484</td>
+<td>0.1588</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.2783</td>
+<td>0.3523</td>
+<td>0.1688</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.2668</td>
+<td>0.3562</td>
+<td>0.1788</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.2092</td>
+<td>0.3757</td>
+<td>0.2288</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.0968</td>
+<td>0.4146</td>
+<td>0.3258</td>
+</tr>
+</tbody>
+</table>
+<p>Setelah sekitar dua puluh kali, loss sudah di sekitar 0.1 dan <code>bias</code> mendekati nilai sebenarnya. Itulah gradient descent
 yang bekerja: PyTorch menghitung gradien, dan optimizer melangkah menuju minimum.</p>
 <div class="admonition note">
 <p class="admonition-title">Angkanya bisa berbeda</p>
@@ -11508,13 +11616,76 @@ artinya benar. Karena itu loss yang makin rendah adalah cara praktis mengukur ke
 sub-bab berikutnya.</p>
 <h2 id="periksa-prediksi">Periksa prediksi<a class="headerlink" href="#periksa-prediksi" title="Permanent link">&para;</a></h2>
 <p>Bandingkan prediksi sekarang dengan prediksi awal yang acak:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">y_preds_new</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">plot_predictions</span><span class="p">(</span><span class="n">predictions</span><span class="o">=</span><span class="n">y_preds_new</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">y_preds_new</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">plot_predictions</span><span class="p">(</span><span class="n">predictions</span><span class="o">=</span><span class="n">y_preds_new</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Titik merah bergerak mendekati titik hijau. Dengan hanya sekitar sepuluh langkah training, prediksinya sudah jauh
+<p><img alt="Prediksi setelah sekitar dua puluh langkah" src="../../assets/images/plot-prediksi-20.svg" /></p>
+<p>Titik merah bergerak mendekati titik hijau. Dengan hanya sekitar dua puluh langkah training, prediksinya sudah jauh
 lebih baik. Selisih antara prediksi model dan hasil ideal berkurang berkat backpropagation dan gradient descent.</p>
+<details class="example">
+<summary>Kenapa prediksinya harus dibuat ulang?</summary>
+<p>Variabel prediksi menyimpan <strong>hasil hitungan</strong>, bukan rumusnya.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">y_preds_new</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Baris ini artinya "hitung <strong>sekarang</strong> dengan model yang ada, lalu simpan angkanya". Setelah itu angka tersebut tidak
+terhubung lagi dengan model. Contoh kecilnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">a</span> <span class="o">=</span> <span class="mi">2</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">hasil</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="mi">10</span>   <span class="c1"># hasil = 20</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">a</span> <span class="o">=</span> <span class="mi">5</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">hasil</span>            <span class="c1"># tetap 20, bukan 50</span>
+</span></code></pre></div>
+<p>Supaya <code>hasil</code> menjadi 50, baris <code>hasil = a * 10</code> harus dijalankan lagi. Begitu juga dengan prediksi model:</p>
+<ul>
+<li><code>y_preds</code> dibuat <strong>sebelum</strong> training, jadi isinya tetap tebakan acak walaupun model sudah dilatih.</li>
+<li><code>y_preds_new</code> dibuat <strong>sesudah</strong> training, jadi isinya tebakan model yang sekarang.</li>
+</ul>
+<p>Jika model dilatih lagi, <code>y_preds_new</code> juga tidak ikut berubah. Jadi, <strong>setelah model dilatih ulang, buat lagi
+prediksinya sebelum menggambar</strong>.</p>
+<p><strong>Dalam kondisi apa harus dibuat ulang?</strong> Kalau ada yang berubah setelah prediksi itu dibuat, baik modelnya maupun
+datanya.</p>
+<table>
+<thead>
+<tr>
+<th>Kondisi</th>
+<th>Buat ulang?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model dilatih lagi (tambah epoch)</td>
+<td><strong>Ya</strong>, <code>weights</code> dan <code>bias</code> berubah</td>
+</tr>
+<tr>
+<td>Model dibuat baru (<code>model_0 = LinearRegressionModel()</code>)</td>
+<td><strong>Ya</strong>, parameternya kembali acak</td>
+</tr>
+<tr>
+<td>Model lain dimuat dari file</td>
+<td><strong>Ya</strong>, kalau ingin melihat hasil model itu</td>
+</tr>
+<tr>
+<td>Data uji (<code>X_test</code>) diganti</td>
+<td><strong>Ya</strong>, datanya sudah lain</td>
+</tr>
+<tr>
+<td>Hanya menggambar ulang plot</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Hanya melihat <code>state_dict()</code></td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Hanya menyimpan model (<code>torch.save</code>)</td>
+<td>Tidak</td>
+</tr>
+</tbody>
+</table>
+<p>Cara mengingatnya, tanyakan: <strong>"Sejak prediksi ini dibuat, apakah model atau datanya berubah?"</strong> Kalau ragu,
+jalankan ulang saja. Membuat prediksi tidak mengubah model, jadi aman.</p>
+</details>
 <h2 id="tantangan">Tantangan<a class="headerlink" href="#tantangan" title="Permanent link">&para;</a></h2>
 <p>Ubah <code>epochs</code> menjadi 100, jalankan lagi, lalu lihat seberapa rendah loss bisa turun. Buat prediksi dan plot hasilnya.
 Setelah itu, kita tulis testing loop untuk mengevaluasi model secara sistematis.</p>

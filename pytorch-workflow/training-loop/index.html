@@ -1827,6 +1827,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#prosesnya-baris-demi-baris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prosesnya, baris demi baris
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prosesnya, baris demi baris">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-forward-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Forward pass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-hitung-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Hitung loss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-nolkan-gradien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Nolkan gradien
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-backpropagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Backpropagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-langkah-optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Langkah optimizer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#putaran-berikutnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putaran berikutnya
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mengapa-gradien-dinolkan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11358,6 +11441,89 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#prosesnya-baris-demi-baris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prosesnya, baris demi baris
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prosesnya, baris demi baris">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-forward-pass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Forward pass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-hitung-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Hitung loss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-nolkan-gradien" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Nolkan gradien
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-backpropagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Backpropagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-langkah-optimizer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Langkah optimizer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#putaran-berikutnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putaran berikutnya
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mengapa-gradien-dinolkan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11510,11 +11676,82 @@ adalah <code>model_0</code>, dengan <code>loss_fn</code> dan <code>optimizer</co
 tidak mengubah hasil, tetapi mengikuti dokumentasi adalah kebiasaan yang baik.</p>
 <p>Perhatikan bahwa kita melatih dengan <code>X_train</code>. Data uji tidak disentuh, karena model belajar dari data latih
 dan baru dievaluasi dengan data uji.</p>
+<h2 id="prosesnya-baris-demi-baris">Prosesnya, baris demi baris<a class="headerlink" href="#prosesnya-baris-demi-baris" title="Permanent link">&para;</a></h2>
+<p>Inti training loop adalah <strong>menebak, mengukur kesalahan, lalu memperbaiki</strong>. Satu putaran berjalan seperti ini:</p>
+<p><img alt="Alur satu putaran training loop" src="../../assets/images/training-loop-proses.svg" /></p>
+<p>Gambar berikut merinci tiap langkahnya. Ini hanya sketsa untuk memahami alur, bukan hasil perhitungan asli.</p>
+<p><img alt="Rincian lima langkah training loop" src="../../assets/images/training-loop-detail.svg" /></p>
+<p>Model kita menghitung <code>y = weights * x + bias</code>. Jadi yang "dipelajari" hanya dua angka, <code>weights</code> dan <code>bias</code>.
+Awalnya keduanya acak. <code>X_train</code> dan <code>y_train</code> tidak pernah berubah selama training.</p>
+<table>
+<thead>
+<tr>
+<th>Baris kode</th>
+<th>Pertanyaan yang dijawab</th>
+<th>Yang berubah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y_pred = model_0(X_train)</code></td>
+<td>Apa tebakan model sekarang?</td>
+<td><code>y_pred</code> dibuat</td>
+</tr>
+<tr>
+<td><code>loss = loss_fn(y_pred, y_train)</code></td>
+<td>Seberapa salah tebakan itu?</td>
+<td><code>loss</code> dibuat</td>
+</tr>
+<tr>
+<td><code>optimizer.zero_grad()</code></td>
+<td>Sudah bersihkah catatan lama?</td>
+<td>Gradien lama dikosongkan</td>
+</tr>
+<tr>
+<td><code>loss.backward()</code></td>
+<td>Ke arah mana parameter membuat loss naik?</td>
+<td>Gradien baru diisi</td>
+</tr>
+<tr>
+<td><code>optimizer.step()</code></td>
+<td>Digeser ke mana dan sejauh apa?</td>
+<td><code>weights</code> dan <code>bias</code></td>
+</tr>
+</tbody>
+</table>
+<p>Perhatikan kolom terakhir: <strong>parameter model baru berubah di baris paling akhir</strong>. Empat baris sebelumnya hanya
+menyiapkan informasi untuk perubahan itu.</p>
+<h3 id="1-forward-pass">1. Forward pass<a class="headerlink" href="#1-forward-pass" title="Permanent link">&para;</a></h3>
+<p><code>model_0(X_train)</code> menjalankan method <code>forward</code>. Setiap nilai di <code>X_train</code> dikalikan <code>weights</code> lalu ditambah
+<code>bias</code>. Hasilnya 40 tebakan, satu untuk setiap data latih. Karena parameternya masih acak, tebakannya meleset.</p>
+<h3 id="2-hitung-loss">2. Hitung loss<a class="headerlink" href="#2-hitung-loss" title="Permanent link">&para;</a></h3>
+<p><code>loss_fn</code> adalah <code>nn.L1Loss</code>. Ia menghitung selisih absolut antara setiap tebakan dan label aslinya, lalu
+merata-ratakannya. Hasilnya <strong>satu angka</strong>. Makin besar angkanya, makin salah modelnya.</p>
+<h3 id="3-nolkan-gradien">3. Nolkan gradien<a class="headerlink" href="#3-nolkan-gradien" title="Permanent link">&para;</a></h3>
+<p><strong>Gradien</strong> adalah catatan untuk setiap parameter: "kalau nilai ini dinaikkan sedikit, loss naik atau turun, dan
+seberapa tajam?". PyTorch menyimpannya di atribut <code>.grad</code> milik parameter. <code>zero_grad()</code> mengosongkan catatan dari
+putaran sebelumnya.</p>
+<h3 id="4-backpropagation">4. Backpropagation<a class="headerlink" href="#4-backpropagation" title="Permanent link">&para;</a></h3>
+<p><code>loss.backward()</code> menelusuri perhitungan dari <code>loss</code> mundur sampai ke <code>weights</code> dan <code>bias</code>, lalu mengisi <code>.grad</code>
+masing-masing. Di tahap ini nilai <code>weights</code> dan <code>bias</code> <strong>belum berubah</strong>. Kita baru tahu arahnya.</p>
+<h3 id="5-langkah-optimizer">5. Langkah optimizer<a class="headerlink" href="#5-langkah-optimizer" title="Permanent link">&para;</a></h3>
+<p><code>optimizer.step()</code> memakai gradien tadi untuk menggeser parameter. Pada SGD, aturannya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>nilai baru = nilai lama - (learning rate × gradien)
+</span></code></pre></div>
+<p>Tanda minus berarti parameter digeser ke arah yang berlawanan dengan gradien:</p>
+<ul>
+<li>Gradien <strong>positif</strong> (menaikkan parameter membuat loss naik): parameter <strong>diturunkan</strong>.</li>
+<li>Gradien <strong>negatif</strong> (menaikkan parameter membuat loss turun): parameter <strong>dinaikkan</strong>.</li>
+</ul>
+<h3 id="putaran-berikutnya">Putaran berikutnya<a class="headerlink" href="#putaran-berikutnya" title="Permanent link">&para;</a></h3>
+<p>Pada epoch berikutnya, forward pass memakai <code>weights</code> dan <code>bias</code> yang sudah digeser, sehingga tebakannya sedikit
+lebih dekat ke <code>y_train</code>. Loss dihitung lagi, gradien dihitung lagi, parameter digeser lagi. Proses belajar adalah
+pengulangan putaran ini. Di contoh di atas <code>epochs = 1</code>, jadi parameter baru digeser satu kali.</p>
 <h2 id="mengapa-gradien-dinolkan">Mengapa gradien dinolkan?<a class="headerlink" href="#mengapa-gradien-dinolkan" title="Permanent link">&para;</a></h2>
-<p>Pada <code>optimizer.step()</code>, optimizer menghitung perubahan parameter berdasarkan hasil backpropagation. Secara bawaan,
-gradien yang dihitung <strong>menumpuk</strong> (<em>accumulate</em>) dari satu iterasi ke iterasi berikutnya. Jika tidak dinolkan,
-perubahan dari epoch pertama akan terus bertambah di epoch kedua, ketiga, dan seterusnya. Karena setiap iterasi
-harus mulai dari awal, kita panggil <code>optimizer.zero_grad()</code> di setiap putaran.</p>
+<p>Secara bawaan, gradien yang dihitung <code>loss.backward()</code> <strong>ditambahkan</strong> (<em>accumulate</em>) ke gradien yang sudah
+tersimpan, bukan menggantikannya. Jika tidak dinolkan, gradien epoch pertama ikut terbawa ke epoch kedua, ketiga,
+dan seterusnya, sehingga <code>optimizer.step()</code> menggeser parameter berdasarkan catatan yang sudah basi. Karena itu
+<code>optimizer.zero_grad()</code> dipanggil di setiap putaran.</p>
 <p>Urutan yang lazim: forward pass dan loss lebih dulu (loss tidak bisa dihitung sebelum forward pass), lalu <code>zero_grad</code>,
 <code>loss.backward()</code>, dan terakhir <code>optimizer.step()</code> setelah backpropagation.</p>
 <h2 id="mengapa-gradien-dilacak">Mengapa gradien dilacak?<a class="headerlink" href="#mengapa-gradien-dilacak" title="Permanent link">&para;</a></h2>
@@ -11539,6 +11776,57 @@ jauh dari koin, kamu bergerak dengan langkah besar. Makin dekat, langkahnya maki
 </ul>
 <p>Titik terendah itu disebut <strong>konvergensi</strong> (<em>convergence</em>). Ada juga teknik <em>learning rate scheduling</em>, yaitu
 mulai dengan langkah besar lalu memperkecilnya seiring mendekati dasar. Itu bahan untuk dipelajari sendiri.</p>
+<details class="example">
+<summary>Belum paham? Baca cerita: Budi belajar memanah</summary>
+<p>Budi baru pertama kali memanah. Di sampingnya ada seorang pelatih.</p>
+<p><strong>Tembakan.</strong> Budi menarik busur dan melepas panah. Panahnya menancap jauh di <strong>kiri</strong> sasaran.</p>
+<p><strong>Melihat kesalahan.</strong> Pelatih mengukur: "Meleset 50 cm."</p>
+<p><strong>Melupakan koreksi lama.</strong> Pelatih berkata, "Lupakan saran saya yang tadi. Kita lihat tembakan yang barusan saja."</p>
+<p><strong>Mencari arah.</strong> "Panahmu terlalu ke kiri. Berarti bidikanmu perlu digeser ke kanan."</p>
+<p><strong>Memperbaiki.</strong> Budi menggeser bidikannya <strong>sedikit</strong> ke kanan. Tidak langsung banyak, supaya tidak kebablasan ke
+sisi kanan.</p>
+<p>Lalu Budi memanah lagi. Sekarang melesetnya 40 cm, lalu 30 cm, lalu 20 cm. Setelah puluhan kali, panahnya mendekati
+tengah sasaran.</p>
+<p>Budi tidak menjadi jago dalam satu tembakan. Ia membaik karena <strong>mengulang</strong> dan setiap kali memperbaiki sedikit.</p>
+<p><strong>Hubungannya dengan training</strong></p>
+<p>Budi adalah <strong>model</strong>, yaitu program yang sedang belajar.</p>
+<table>
+<thead>
+<tr>
+<th>Di cerita</th>
+<th>Di kode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Budi memanah</td>
+<td><code>y_pred = model_0(X_train)</code></td>
+</tr>
+<tr>
+<td>Pelatih mengukur melesetnya</td>
+<td><code>loss = loss_fn(y_pred, y_train)</code></td>
+</tr>
+<tr>
+<td>Lupakan saran lama</td>
+<td><code>optimizer.zero_grad()</code></td>
+</tr>
+<tr>
+<td>"Harus geser ke kanan"</td>
+<td><code>loss.backward()</code></td>
+</tr>
+<tr>
+<td>Budi menggeser bidikan</td>
+<td><code>optimizer.step()</code></td>
+</tr>
+<tr>
+<td>Memanah berkali-kali</td>
+<td><code>for epoch in range(epochs)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Kodenya tidak perlu dihafal dulu. Cukup ingat urutan ceritanya: <strong>tembak, ukur, lupakan yang lama, cari arah,
+geser, ulangi.</strong></p>
+</details>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Training loop: <code>model.train()</code>, forward pass, hitung loss, <code>zero_grad()</code>, <code>loss.backward()</code>, <code>optimizer.step()</code>.</li>

@@ -11515,9 +11515,14 @@ bisa diulang, atur <em>random seed</em> lebih dulu:</p>
 <h2 id="parameter">Parameter<a class="headerlink" href="#parameter" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">list</span><span class="p">(</span><span class="n">model_0</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
 </span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>[Parameter containing:
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a> tensor([0.3367], requires_grad=True),
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a> Parameter containing:
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a> tensor([0.1288], requires_grad=True)]
+</span></code></pre></div>
 <p><code>parameters()</code> mengembalikan <em>generator</em>, jadi dibungkus <code>list()</code> agar bisa dilihat. Hasilnya dua tensor
-bertanda <code>Parameter containing</code> dengan <code>requires_grad=True</code>. Nilainya acak, jadi tidak ditulis di sini. Dengan seed
-yang sama kamu akan mendapat nilai yang sama berulang kali.</p>
+bertanda <code>Parameter containing</code> dengan <code>requires_grad=True</code>. Nilainya acak, tetapi dengan seed yang sama kamu akan
+mendapat nilai yang sama berulang kali.</p>
 <h3 id="mengapa-seed-penting">Mengapa seed penting<a class="headerlink" href="#mengapa-seed-penting" title="Permanent link">&para;</a></h3>
 <p><code>torch.rand(1)</code> tanpa seed memberi nilai berbeda setiap kali dijalankan. Dengan <code>torch.manual_seed(42)</code> sebelum
 memanggilnya, nilainya sama setiap kali. Jika seed dihapus, nilai awal model berubah lagi di setiap pembuatan.
@@ -11526,9 +11531,11 @@ bisa jadi cara PyTorch menghitung seed sudah diperbarui.</p>
 <h2 id="parameter-berlabel">Parameter berlabel<a class="headerlink" href="#parameter-berlabel" title="Permanent link">&para;</a></h2>
 <p>Daftar tensor sulit dibaca karena tidak ada nama. Gunakan <code>state_dict()</code> untuk mendapat dictionary
 parameter beserta namanya:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Hasilnya berisi dua entri, <code>weights</code> dan <code>bias</code>, dengan nilai acak. Nama-namanya berasal dari atribut yang kita
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>OrderedDict([('weights', tensor([0.3367])), ('bias', tensor([0.1288]))])
+</span></code></pre></div>
+<p>Hasilnya berisi dua entri, <code>weights</code> dan <code>bias</code>, dengan nilai awal acak. Nama-namanya berasal dari atribut yang kita
 buat di <code>__init__</code>.</p>
 <h2 id="mengapa-ini-penting">Mengapa ini penting<a class="headerlink" href="#mengapa-ini-penting" title="Permanent link">&para;</a></h2>
 <p>Tujuan kita adalah menulis kode yang membuat model melihat titik biru (data latih), lalu menyesuaikan

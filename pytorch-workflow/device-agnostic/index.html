@@ -11509,6 +11509,9 @@ GPU belum diperlukan. Tetapi menulis kode device agnostic adalah kebiasaan baik,
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
+<p>Jika GPU tersedia:</p>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Using device: cuda
+</span></code></pre></div>
 <p>CUDA adalah <em>programming framework</em> dari Nvidia untuk GPU-nya. Hasil cetaknya (<code>cuda</code> atau <code>cpu</code>) bergantung pada
 lingkunganmu.</p>
 <h3 id="mengaktifkan-gpu-di-colab">Mengaktifkan GPU di Colab<a class="headerlink" href="#mengaktifkan-gpu-di-colab" title="Permanent link">&para;</a></h3>

@@ -11499,12 +11499,14 @@ kita biasanya memakai <strong>layer yang sudah ada</strong> di <code>torch.nn</c
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">model_1</span> <span class="o">=</span> <span class="n">LinearRegressionModelV2</span><span class="p">()</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">model_1</span><span class="p">,</span> <span class="n">model_1</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Hasilnya, kurang lebih:</p>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>LinearRegressionModelV2(
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  (linear_layer): Linear(in_features=1, out_features=1, bias=True)
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>)
+<p>Hasilnya:</p>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(LinearRegressionModelV2(
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>   (linear_layer): Linear(in_features=1, out_features=1, bias=True)
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a> ),
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a> OrderedDict([('linear_layer.weight', tensor([[0.7645]])),
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>              ('linear_layer.bias', tensor([0.8300]))]))
 </span></code></pre></div>
-<p>Dan <code>state_dict()</code> berisi <code>linear_layer.weight</code> dan <code>linear_layer.bias</code> dengan nilai acak.</p>
+<p><code>state_dict()</code> berisi <code>linear_layer.weight</code> dan <code>linear_layer.bias</code> dengan nilai awal acak (seed 42).</p>
 <h3 id="penjelasan">Penjelasan<a class="headerlink" href="#penjelasan" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>nn.Linear(in_features=1, out_features=1)</code>: menerima input berukuran 1 dan mengeluarkan output berukuran 1. Itu cocok

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 860" width="900" height="860">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<rect width="900" height="860" fill="#ffffff"/>
+<text x="450" y="34" font-family="sans-serif" font-size="22" fill="#333" text-anchor="middle" font-weight="bold">Satu putaran training loop</text>
+<rect x="20" y="56" width="860" height="126" rx="10" fill="#ffffff" stroke="#1e88e5" stroke-width="2"/>
+<text x="40" y="88" font-family="sans-serif" font-size="18" fill="#1e88e5" text-anchor="start" font-weight="bold">1. Forward pass</text>
+<text x="40" y="118" font-family="monospace" font-size="14" fill="#222" text-anchor="start">y_pred = model_0(X_train)</text>
+<text x="40" y="146" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">Model menebak dengan weights</text>
+<text x="40" y="166" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">dan bias yang dimiliki sekarang.</text>
+<rect x="430" y="66" width="430" height="106" rx="6" fill="#fafafa" stroke="#e0e0e0" stroke-width="1"/>
+<circle cx="465" cy="144" r="5" fill="#2e7d32"/>
+<circle cx="465" cy="156" r="5" fill="#e53935"/>
+<circle cx="497" cy="136" r="5" fill="#2e7d32"/>
+<circle cx="497" cy="154" r="5" fill="#e53935"/>
+<circle cx="529" cy="128" r="5" fill="#2e7d32"/>
+<circle cx="529" cy="152" r="5" fill="#e53935"/>
+<circle cx="561" cy="120" r="5" fill="#2e7d32"/>
+<circle cx="561" cy="150" r="5" fill="#e53935"/>
+<circle cx="593" cy="112" r="5" fill="#2e7d32"/>
+<circle cx="593" cy="148" r="5" fill="#e53935"/>
+<circle cx="625" cy="104" r="5" fill="#2e7d32"/>
+<circle cx="625" cy="146" r="5" fill="#e53935"/>
+<circle cx="690" cy="104" r="5" fill="#2e7d32"/>
+<text x="702" y="109" font-family="sans-serif" font-size="13" fill="#333" text-anchor="start">label asli (y_train)</text>
+<circle cx="690" cy="136" r="5" fill="#e53935"/>
+<text x="702" y="141" font-family="sans-serif" font-size="13" fill="#333" text-anchor="start">tebakan (y_pred)</text>
+<line x1="215" y1="184" x2="215" y2="206" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="208" width="860" height="126" rx="10" fill="#ffffff" stroke="#e53935" stroke-width="2"/>
+<text x="40" y="240" font-family="sans-serif" font-size="18" fill="#e53935" text-anchor="start" font-weight="bold">2. Hitung loss</text>
+<text x="40" y="270" font-family="monospace" font-size="14" fill="#222" text-anchor="start">loss = loss_fn(y_pred, y_train)</text>
+<text x="40" y="298" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">Jarak tebakan ke label dihitung,</text>
+<text x="40" y="318" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">lalu dirata-ratakan jadi satu angka.</text>
+<rect x="430" y="218" width="430" height="106" rx="6" fill="#fafafa" stroke="#e0e0e0" stroke-width="1"/>
+<line x1="465" y1="296" x2="465" y2="308" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="465" cy="296" r="5" fill="#2e7d32"/>
+<circle cx="465" cy="308" r="5" fill="#e53935"/>
+<line x1="497" y1="288" x2="497" y2="306" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="497" cy="288" r="5" fill="#2e7d32"/>
+<circle cx="497" cy="306" r="5" fill="#e53935"/>
+<line x1="529" y1="280" x2="529" y2="304" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="529" cy="280" r="5" fill="#2e7d32"/>
+<circle cx="529" cy="304" r="5" fill="#e53935"/>
+<line x1="561" y1="272" x2="561" y2="302" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="561" cy="272" r="5" fill="#2e7d32"/>
+<circle cx="561" cy="302" r="5" fill="#e53935"/>
+<line x1="593" y1="264" x2="593" y2="300" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="593" cy="264" r="5" fill="#2e7d32"/>
+<circle cx="593" cy="300" r="5" fill="#e53935"/>
+<line x1="625" y1="256" x2="625" y2="298" stroke="#e53935" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="625" cy="256" r="5" fill="#2e7d32"/>
+<circle cx="625" cy="298" r="5" fill="#e53935"/>
+<line x1="650" y1="271" x2="700" y2="271" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="712" y="248" width="130" height="46" rx="10" fill="#ffebee" stroke="#e53935" stroke-width="2"/>
+<text x="777" y="277" font-family="sans-serif" font-size="18" fill="#b71c1c" text-anchor="middle" font-weight="bold">loss</text>
+<line x1="215" y1="336" x2="215" y2="358" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="360" width="860" height="126" rx="10" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text x="40" y="392" font-family="sans-serif" font-size="18" fill="#757575" text-anchor="start" font-weight="bold">3. Nolkan gradien</text>
+<text x="40" y="422" font-family="monospace" font-size="14" fill="#222" text-anchor="start">optimizer.zero_grad()</text>
+<text x="40" y="450" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">Catatan gradien dari putaran</text>
+<text x="40" y="470" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">sebelumnya dikosongkan.</text>
+<rect x="430" y="370" width="430" height="106" rx="6" fill="#fafafa" stroke="#e0e0e0" stroke-width="1"/>
+<text x="530" y="396" font-family="sans-serif" font-size="13" fill="#333" text-anchor="middle">gradien lama</text>
+<rect x="470" y="408" width="120" height="48" rx="10" fill="#eeeeee" stroke="#757575" stroke-width="2"/>
+<text x="530" y="438" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" font-weight="bold">terisi</text>
+<text x="760" y="396" font-family="sans-serif" font-size="13" fill="#333" text-anchor="middle">sesudah zero_grad</text>
+<rect x="700" y="408" width="120" height="48" rx="10" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text x="760" y="438" font-family="sans-serif" font-size="16" fill="#333" text-anchor="middle" font-weight="bold">kosong</text>
+<line x1="605" y1="432" x2="685" y2="432" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="215" y1="488" x2="215" y2="510" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="512" width="860" height="126" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="2"/>
+<text x="40" y="544" font-family="sans-serif" font-size="18" fill="#8e24aa" text-anchor="start" font-weight="bold">4. Backpropagation</text>
+<text x="40" y="574" font-family="monospace" font-size="14" fill="#222" text-anchor="start">loss.backward()</text>
+<text x="40" y="602" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">Dihitung kemiringan loss untuk</text>
+<text x="40" y="622" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">tiap parameter. Parameter belum berubah.</text>
+<rect x="430" y="522" width="430" height="106" rx="6" fill="#fafafa" stroke="#e0e0e0" stroke-width="1"/>
+<path d="M470 534 Q575 684 680 534" fill="none" stroke="#999" stroke-width="2.5"/>
+<text x="700" y="624" font-family="sans-serif" font-size="11" fill="#777" text-anchor="start">nilai parameter →</text>
+<text x="442" y="540" font-family="sans-serif" font-size="11" fill="#777" text-anchor="start">loss</text>
+<line x1="485.65913563993183" y1="558.0369240136519" x2="543.2253829761091" y2="610.6689215781569" stroke="#8e24aa" stroke-width="3" />
+<circle cx="507.8" cy="578.28" r="7" fill="#8e24aa"/>
+<text x="700" y="564" font-family="sans-serif" font-size="13" fill="#333" text-anchor="start">garis ungu =</text>
+<text x="700" y="584" font-family="sans-serif" font-size="13" fill="#333" text-anchor="start">gradien (kemiringan)</text>
+<line x1="215" y1="640" x2="215" y2="662" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="664" width="860" height="126" rx="10" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+<text x="40" y="696" font-family="sans-serif" font-size="18" fill="#2e7d32" text-anchor="start" font-weight="bold">5. Langkah optimizer</text>
+<text x="40" y="726" font-family="monospace" font-size="14" fill="#222" text-anchor="start">optimizer.step()</text>
+<text x="40" y="754" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">Parameter digeser menuruni lereng.</text>
+<text x="40" y="774" font-family="sans-serif" font-size="14" fill="#333" text-anchor="start">Di sinilah model berubah.</text>
+<rect x="430" y="674" width="430" height="106" rx="6" fill="#fafafa" stroke="#e0e0e0" stroke-width="1"/>
+<path d="M470 686 Q575 836 680 686" fill="none" stroke="#999" stroke-width="2.5"/>
+<text x="700" y="776" font-family="sans-serif" font-size="11" fill="#777" text-anchor="start">nilai parameter →</text>
+<text x="442" y="692" font-family="sans-serif" font-size="11" fill="#777" text-anchor="start">loss</text>
+<circle cx="507.8" cy="730.28" r="7" fill="#ffffff" stroke="#2e7d32" stroke-width="2" stroke-dasharray="3 2"/>
+<line x1="519.8" y1="726.28" x2="543.6" y2="743.12" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="545.6" cy="755.12" r="7" fill="#2e7d32"/>
+<text x="700" y="716" font-family="sans-serif" font-size="13" fill="#333" text-anchor="start">posisi lama → baru,</text>
+<text x="700" y="736" font-family="sans-serif" font-size="13" fill="#333" text-anchor="start">loss lebih rendah</text>
+<text x="450" y="834" font-family="sans-serif" font-size="15" fill="#333" text-anchor="middle" font-weight="bold">Setelah langkah 5, ulangi lagi dari langkah 1 (epoch berikutnya) dengan parameter yang baru.</text>
+</svg>
