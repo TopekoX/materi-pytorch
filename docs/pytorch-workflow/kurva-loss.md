@@ -143,7 +143,7 @@ OrderedDict([('weights', tensor([0.6951])), ('bias', tensor([0.2993]))])
 import numpy as np
 
 plt.plot(epoch_count, np.array(torch.tensor(loss_values).numpy()), label="Train loss")
-plt.plot(epoch_count, test_loss_values, label="Test loss")
+plt.plot(epoch_count, np.array(torch.tensor(test_loss_values).numpy()), label="Test loss")
 plt.title("Training and test loss curves")
 plt.ylabel("Loss")
 plt.xlabel("Epochs")
@@ -152,9 +152,14 @@ plt.legend();
 
 ![Kurva loss data latih dan data uji](../assets/images/plot-kurva-loss.svg)
 
-Mengapa `np.array(torch.tensor(...).numpy())`? Nilai di `loss_values` berupa tensor PyTorch, sedangkan `matplotlib`
-bekerja dengan NumPy. Tensor di GPU juga harus dipindah ke CPU dulu (`.cpu()`) sebelum dijadikan NumPy.
-Di sini kita masih di CPU, jadi `.cpu()` belum diperlukan, tetapi nanti akan dibutuhkan.
+Mengapa `np.array(torch.tensor(...).numpy())`? Nilai di `loss_values` dan `test_loss_values` berupa tensor PyTorch,
+sedangkan `matplotlib` bekerja dengan NumPy. Kedua list dikonversi dengan cara yang sama agar kodenya seragam
+dan aman, baik untuk tensor yang melacak gradien (`loss`) maupun yang tidak (`test_loss`, yang dihitung di dalam
+`inference_mode`).
+
+Tensor di GPU juga harus dipindah ke CPU dulu (`.cpu()`) sebelum dijadikan NumPy, misalnya
+`torch.tensor(loss_values).cpu().numpy()`. Di sini kita masih di CPU, jadi `.cpu()` belum diperlukan, tetapi nanti
+akan dibutuhkan.
 
 ### Membaca kurvanya
 
