@@ -11653,16 +11653,20 @@ isi model saat itu, sehingga terlihat <code>weights</code> dan <code>bias</code>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">epoch_count</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">loss_values</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Train loss"</span><span class="p">)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">epoch_count</span><span class="p">,</span> <span class="n">test_loss_values</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Test loss"</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">epoch_count</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">test_loss_values</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Test loss"</span><span class="p">)</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Training and test loss curves"</span><span class="p">)</span>
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Loss"</span><span class="p">)</span>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Epochs"</span><span class="p">)</span>
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span>
 </span></code></pre></div>
 <p><img alt="Kurva loss data latih dan data uji" src="../../assets/images/plot-kurva-loss.svg" /></p>
-<p>Mengapa <code>np.array(torch.tensor(...).numpy())</code>? Nilai di <code>loss_values</code> berupa tensor PyTorch, sedangkan <code>matplotlib</code>
-bekerja dengan NumPy. Tensor di GPU juga harus dipindah ke CPU dulu (<code>.cpu()</code>) sebelum dijadikan NumPy.
-Di sini kita masih di CPU, jadi <code>.cpu()</code> belum diperlukan, tetapi nanti akan dibutuhkan.</p>
+<p>Mengapa <code>np.array(torch.tensor(...).numpy())</code>? Nilai di <code>loss_values</code> dan <code>test_loss_values</code> berupa tensor PyTorch,
+sedangkan <code>matplotlib</code> bekerja dengan NumPy. Kedua list dikonversi dengan cara yang sama agar kodenya seragam
+dan aman, baik untuk tensor yang melacak gradien (<code>loss</code>) maupun yang tidak (<code>test_loss</code>, yang dihitung di dalam
+<code>inference_mode</code>).</p>
+<p>Tensor di GPU juga harus dipindah ke CPU dulu (<code>.cpu()</code>) sebelum dijadikan NumPy, misalnya
+<code>torch.tensor(loss_values).cpu().numpy()</code>. Di sini kita masih di CPU, jadi <code>.cpu()</code> belum diperlukan, tetapi nanti
+akan dibutuhkan.</p>
 <h3 id="membaca-kurvanya">Membaca kurvanya<a class="headerlink" href="#membaca-kurvanya" title="Permanent link">&para;</a></h3>
 <p><strong>Kurva loss</strong> (<em>loss curve</em>) menunjukkan loss terhadap epoch. Kurva yang ideal turun dari kiri ke kanan:</p>
 <ul>
