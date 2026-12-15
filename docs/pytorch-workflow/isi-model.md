@@ -48,6 +48,39 @@ memanggilnya, nilainya sama setiap kali. Jika seed dihapus, nilai awal model ber
 Dengan seed, kamu seharusnya mendapat nilai yang mirip dengan yang ada di materi ini. Jika berbeda sedikit,
 bisa jadi cara PyTorch menghitung seed sudah diperbarui.
 
+### Apa yang dilakukan seed
+
+Saat model dibuat, `__init__` mengisi `weights` dan `bias` dengan `torch.randn(...)`, yaitu angka acak. Tanpa seed,
+angka awalnya berbeda setiap kali kode dijalankan. `torch.manual_seed(42)` mengunci pembangkit angka acak
+PyTorch ke titik awal yang tetap. Angka yang dihasilkan tetap acak secara statistik, tetapi **urutannya selalu
+sama** setiap kali dijalankan.
+
+### Mengapa harus sebelum membuat instance
+
+Seed hanya memengaruhi angka acak yang dibuat **setelah** seed dipasang. Parameter model baru diacak saat
+`LinearRegressionModel()` dipanggil, jadi seed harus ada di atasnya:
+
+```python
+torch.manual_seed(42)               # kunci dulu
+model_0 = LinearRegressionModel()   # baru angka acak dibuat
+```
+
+Jika urutannya dibalik, pembuatan model memakai angka acak yang belum terkunci, sehingga seed tidak
+berpengaruh pada model itu. Seed juga berlaku untuk satu rangkaian angka acak. Jika setelah seed kamu memanggil
+`torch.randn` lagi sebelum membuat model, panggilan itu ikut menghabiskan urutan angka acak, sehingga nilai
+parameter model bergeser. Karena itu seed dipasang tepat sebelum model dibuat, dan dipasang lagi sebelum
+model berikutnya.
+
+### Manfaatnya
+
+- **Hasil bisa diulang.** Kamu dan pembaca mendapat nilai awal yang sama, jadi angka di output bisa dibandingkan.
+- **Perbandingan eksperimen adil.** Jika kamu mengubah `lr` dan hasilnya berubah, kamu tahu itu karena `lr`,
+  bukan karena angka awal acaknya berbeda.
+- **Debugging lebih mudah.** Masalah yang hanya muncul pada angka acak tertentu bisa direproduksi.
+
+Angka `42` tidak punya arti khusus. Itu angka favorit yang populer di kalangan programmer. Angka lain, misalnya
+`0` atau `1234`, sama bagusnya, hanya saja nilai acaknya berbeda.
+
 ## Parameter berlabel
 
 Daftar tensor sulit dibaca karena tidak ada nama. Gunakan `state_dict()` untuk mendapat dictionary
