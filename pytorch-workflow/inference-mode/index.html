@@ -1738,6 +1738,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#bagaimana-kalau-tanpa-inference_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagaimana kalau tanpa inference_mode()?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#torchno_grad" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11381,6 +11392,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#bagaimana-kalau-tanpa-inference_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagaimana kalau tanpa inference_mode()?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#torchno_grad" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11537,10 +11559,52 @@ gradient descent dan backpropagation. Saat membuat prediksi kita tidak sedang tr
 tidak diperlukan. <code>inference_mode</code> <strong>mematikan</strong> pelacakan gradien dan hal-hal lain yang hanya berguna saat training.</p>
 <p>Manfaatnya: PyTorch menyimpan lebih sedikit data di memori, sehingga prediksi bisa lebih cepat, terutama pada
 dataset besar. Dengan dataset kecil seperti ini bedanya belum terasa, tetapi biasakan sejak awal.</p>
+<h3 id="bagaimana-kalau-tanpa-inference_mode">Bagaimana kalau tanpa <code>inference_mode()</code>?<a class="headerlink" href="#bagaimana-kalau-tanpa-inference_mode" title="Permanent link">&para;</a></h3>
+<p>Mari lihat langsung perbedaannya. Tanpa <code>with torch.inference_mode()</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">y_preds</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">y_preds</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>tensor([[0.3982],
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>        [0.4049],
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        [0.4116],
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        [0.4184],
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        [0.4251],
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        [0.4318],
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        [0.4386],
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        [0.4453],
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        [0.4520],
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        [0.4588]], grad_fn=&lt;AddBackward0&gt;)
+</span></code></pre></div>
+<p>Nilainya <strong>sama persis</strong>. Yang berbeda adalah tambahan <code>grad_fn=&lt;AddBackward0&gt;</code> di ujung. Itu tanda bahwa
+tensor ini masih terhubung ke <em>computation graph</em>, yaitu catatan semua operasi yang dilakukan, yang dibutuhkan
+PyTorch untuk menghitung gradien saat <code>loss.backward()</code>. Karena kita hanya membuat prediksi dan tidak akan
+memanggil <code>backward()</code>, catatan itu sia-sia. Dampaknya:</p>
+<ol>
+<li><strong>Memori lebih boros.</strong> PyTorch menyimpan nilai-nilai antara untuk keperluan backward.</li>
+<li><strong>Lebih lambat.</strong> Ada pekerjaan tambahan untuk mencatat setiap operasi. Pada model besar selisihnya terasa.</li>
+<li><strong>Maksud kode kurang jelas.</strong> Dengan <code>with torch.inference_mode():</code>, pembaca langsung tahu blok ini
+   hanya untuk prediksi, bukan training.</li>
+<li>
+<p><strong>Bisa menimbulkan error di langkah berikutnya.</strong> Tensor yang masih memiliki gradien tidak bisa langsung
+   diubah menjadi array NumPy, padahal hasil prediksi biasanya di-<em>plot</em> dengan matplotlib:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">y_preds</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.
+</span></code></pre></div>
+<p>Tanpa <code>inference_mode</code>, kamu harus menulis <code>y_preds.detach().numpy()</code>. <code>detach()</code> memutus tensor dari graph,
+tetapi graph-nya sudah terlanjur dibangun, jadi tidak menghemat memori maupun waktu.</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title"><code>inference_mode()</code> bukan <code>model.eval()</code></p>
+<p>Keduanya berbeda. <code>model.eval()</code> mengubah perilaku layer tertentu, seperti Dropout dan BatchNorm.
+<code>inference_mode()</code> hanya mematikan pelacakan gradien. Model sederhana kita belum punya layer semacam itu,
+tetapi pada model yang punya, biasanya keduanya dipakai bersamaan (lihat bagian testing loop).</p>
+</div>
 <h3 id="torchno_grad"><code>torch.no_grad()</code><a class="headerlink" href="#torchno_grad" title="Permanent link">&para;</a></h3>
 <p>Kamu juga akan menemukan kode lama yang memakai <code>torch.no_grad()</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">y_preds</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">y_preds</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Hasilnya mirip. <code>inference_mode</code> relatif baru dan punya beberapa keunggulan dibanding <code>no_grad</code>, sehingga
 <strong><code>inference_mode</code> yang disarankan</strong> untuk membuat prediksi.</p>
@@ -11549,6 +11613,7 @@ dataset besar. Dengan dataset kecil seperti ini bedanya belum terasa, tetapi bia
 <li>Prediksi dengan model: <code>with torch.inference_mode(): y_preds = model_0(X_test)</code>.</li>
 <li>Model yang belum dilatih menghasilkan prediksi buruk karena parameternya acak.</li>
 <li><code>inference_mode</code> mematikan pelacakan gradien, sehingga lebih hemat memori dan lebih cepat.</li>
+<li>Tanpa <code>inference_mode</code>, nilai prediksi sama, tetapi tensor memuat <code>grad_fn</code>, memori lebih boros, dan <code>.numpy()</code> gagal kecuali memakai <code>.detach()</code>.</li>
 <li><code>torch.no_grad()</code> serupa dan sering ditemui di kode lama, tetapi <code>inference_mode</code> lebih disarankan.</li>
 </ul>
 

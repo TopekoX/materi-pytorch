@@ -1726,6 +1726,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#perbedaan-parameters-dan-state_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perbedaan parameters() dan state_dict()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Perbedaan parameters() dan state_dict()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jalan-tengah-named_parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jalan tengah: named_parameters()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mengapa-ini-penting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11408,6 +11436,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#perbedaan-parameters-dan-state_dict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perbedaan parameters() dan state_dict()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Perbedaan parameters() dan state_dict()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jalan-tengah-named_parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jalan tengah: named_parameters()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mengapa-ini-penting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11499,6 +11555,7 @@
 <ul>
 <li>Membuat instance dari model dan memeriksa parameternya dengan <code>parameters()</code>.</li>
 <li>Melihat parameter berlabel lewat <code>state_dict()</code>.</li>
+<li>Membedakan <code>parameters()</code>, <code>named_parameters()</code>, dan <code>state_dict()</code>.</li>
 <li>Memakai <code>torch.manual_seed</code> agar nilai acak bisa diulang.</li>
 </ul>
 <p>Setelah model dibuat, mari lihat isinya. Kamu mungkin bisa menebak: ada <code>weights</code> dan <code>bias</code> yang kita
@@ -11537,6 +11594,65 @@ parameter beserta namanya:</p>
 </span></code></pre></div>
 <p>Hasilnya berisi dua entri, <code>weights</code> dan <code>bias</code>, dengan nilai awal acak. Nama-namanya berasal dari atribut yang kita
 buat di <code>__init__</code>.</p>
+<h2 id="perbedaan-parameters-dan-state_dict">Perbedaan <code>parameters()</code> dan <code>state_dict()</code><a class="headerlink" href="#perbedaan-parameters-dan-state_dict" title="Permanent link">&para;</a></h2>
+<p>Dua cara tadi berisi nilai yang sama, tetapi bentuk dan fungsinya berbeda.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>parameters()</code></th>
+<th><code>state_dict()</code> (parameter berlabel)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bentuk</td>
+<td><em>generator</em> berisi objek <code>Parameter</code></td>
+<td>dictionary (<code>OrderedDict</code>)</td>
+</tr>
+<tr>
+<td>Nama</td>
+<td>tidak ada, hanya urutan</td>
+<td>ada: <code>'weights'</code> dan <code>'bias'</code></td>
+</tr>
+<tr>
+<td>Isi tiap entri</td>
+<td><code>Parameter</code> dengan <code>requires_grad=True</code></td>
+<td>tensor biasa tanpa pelacakan gradien</td>
+</tr>
+<tr>
+<td>Dilihat dengan</td>
+<td><code>list(model_0.parameters())</code></td>
+<td><code>model_0.state_dict()</code></td>
+</tr>
+<tr>
+<td>Dipakai untuk</td>
+<td>memberi parameter ke optimizer, misalnya <code>SGD(params=model_0.parameters(), ...)</code></td>
+<td>menyimpan dan memuat model</td>
+</tr>
+</tbody>
+</table>
+<p>Beberapa hal yang perlu diperhatikan:</p>
+<ul>
+<li><strong><code>parameters()</code> tidak memberi nama.</strong> Kita tidak bisa melihat tensor mana yang <code>weights</code> dan mana yang <code>bias</code>,
+  hanya urutannya. Itu cukup untuk optimizer, yang hanya perlu tahu tensor mana yang harus diperbarui, tetapi sulit
+  dibaca manusia.</li>
+<li><strong><code>state_dict()</code> memberi nama pada setiap nilai.</strong> Nama itu berasal dari atribut yang kita buat di <code>__init__</code>
+  (<code>self.weights</code> dan <code>self.bias</code>). Nama inilah yang dipakai saat menyimpan dan memuat model dengan
+  <code>load_state_dict()</code>, karena PyTorch mencocokkan nilai ke parameter lewat namanya.</li>
+<li><strong><code>state_dict()</code> bisa memuat lebih banyak daripada <code>parameters()</code>.</strong> Pada model yang punya layer seperti
+  BatchNorm, <code>state_dict()</code> juga menyimpan nilai yang bukan parameter terlatih, misalnya statistik rata-rata
+  berjalan. Di model sederhana ini keduanya kebetulan berisi hal yang sama.</li>
+</ul>
+<h3 id="jalan-tengah-named_parameters">Jalan tengah: <code>named_parameters()</code><a class="headerlink" href="#jalan-tengah-named_parameters" title="Permanent link">&para;</a></h3>
+<p><code>named_parameters()</code> mengembalikan pasangan (nama, <code>Parameter</code>), jadi bernama tetapi tetap berupa <code>Parameter</code>
+yang masih punya <code>requires_grad</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">model_0</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">():</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">param</span><span class="o">.</span><span class="n">requires_grad</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>weights True
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>bias True
+</span></code></pre></div>
 <h2 id="mengapa-ini-penting">Mengapa ini penting<a class="headerlink" href="#mengapa-ini-penting" title="Permanent link">&para;</a></h2>
 <p>Tujuan kita adalah menulis kode yang membuat model melihat titik biru (data latih), lalu menyesuaikan
 <code>weights</code> dan <code>bias</code> sedekat mungkin dengan <code>weight</code> dan <code>bias</code> yang dipakai membuat data (0.7 dan 0.3).
@@ -11550,6 +11666,7 @@ akan menyesuaikannya satu per satu.</p>
 <ul>
 <li><code>model_0 = LinearRegressionModel()</code> membuat instance model dengan parameter acak.</li>
 <li><code>list(model_0.parameters())</code> menampilkan parameter, <code>model_0.state_dict()</code> menampilkannya lengkap dengan nama.</li>
+<li><code>parameters()</code> tanpa nama dan dipakai optimizer, <code>state_dict()</code> bernama dan dipakai untuk simpan/muat, <code>named_parameters()</code> bernama dengan <code>requires_grad</code> tetap ada.</li>
 <li><code>torch.manual_seed(42)</code> membuat nilai acak bisa diulang.</li>
 <li>Model dimulai dari nilai acak lalu digeser mendekati nilai ideal.</li>
 </ul>
