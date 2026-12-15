@@ -1709,6 +1709,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#apa-yang-dilakukan-seed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa yang dilakukan seed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengapa-harus-sebelum-membuat-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa harus sebelum membuat instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manfaatnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manfaatnya
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -11419,6 +11452,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#apa-yang-dilakukan-seed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa yang dilakukan seed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mengapa-harus-sebelum-membuat-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa harus sebelum membuat instance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manfaatnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manfaatnya
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -11585,12 +11651,37 @@ mendapat nilai yang sama berulang kali.</p>
 memanggilnya, nilainya sama setiap kali. Jika seed dihapus, nilai awal model berubah lagi di setiap pembuatan.
 Dengan seed, kamu seharusnya mendapat nilai yang mirip dengan yang ada di materi ini. Jika berbeda sedikit,
 bisa jadi cara PyTorch menghitung seed sudah diperbarui.</p>
+<h3 id="apa-yang-dilakukan-seed">Apa yang dilakukan seed<a class="headerlink" href="#apa-yang-dilakukan-seed" title="Permanent link">&para;</a></h3>
+<p>Saat model dibuat, <code>__init__</code> mengisi <code>weights</code> dan <code>bias</code> dengan <code>torch.randn(...)</code>, yaitu angka acak. Tanpa seed,
+angka awalnya berbeda setiap kali kode dijalankan. <code>torch.manual_seed(42)</code> mengunci pembangkit angka acak
+PyTorch ke titik awal yang tetap. Angka yang dihasilkan tetap acak secara statistik, tetapi <strong>urutannya selalu
+sama</strong> setiap kali dijalankan.</p>
+<h3 id="mengapa-harus-sebelum-membuat-instance">Mengapa harus sebelum membuat instance<a class="headerlink" href="#mengapa-harus-sebelum-membuat-instance" title="Permanent link">&para;</a></h3>
+<p>Seed hanya memengaruhi angka acak yang dibuat <strong>setelah</strong> seed dipasang. Parameter model baru diacak saat
+<code>LinearRegressionModel()</code> dipanggil, jadi seed harus ada di atasnya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>               <span class="c1"># kunci dulu</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">model_0</span> <span class="o">=</span> <span class="n">LinearRegressionModel</span><span class="p">()</span>   <span class="c1"># baru angka acak dibuat</span>
+</span></code></pre></div>
+<p>Jika urutannya dibalik, pembuatan model memakai angka acak yang belum terkunci, sehingga seed tidak
+berpengaruh pada model itu. Seed juga berlaku untuk satu rangkaian angka acak. Jika setelah seed kamu memanggil
+<code>torch.randn</code> lagi sebelum membuat model, panggilan itu ikut menghabiskan urutan angka acak, sehingga nilai
+parameter model bergeser. Karena itu seed dipasang tepat sebelum model dibuat, dan dipasang lagi sebelum
+model berikutnya.</p>
+<h3 id="manfaatnya">Manfaatnya<a class="headerlink" href="#manfaatnya" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Hasil bisa diulang.</strong> Kamu dan pembaca mendapat nilai awal yang sama, jadi angka di output bisa dibandingkan.</li>
+<li><strong>Perbandingan eksperimen adil.</strong> Jika kamu mengubah <code>lr</code> dan hasilnya berubah, kamu tahu itu karena <code>lr</code>,
+  bukan karena angka awal acaknya berbeda.</li>
+<li><strong>Debugging lebih mudah.</strong> Masalah yang hanya muncul pada angka acak tertentu bisa direproduksi.</li>
+</ul>
+<p>Angka <code>42</code> tidak punya arti khusus. Itu angka favorit yang populer di kalangan programmer. Angka lain, misalnya
+<code>0</code> atau <code>1234</code>, sama bagusnya, hanya saja nilai acaknya berbeda.</p>
 <h2 id="parameter-berlabel">Parameter berlabel<a class="headerlink" href="#parameter-berlabel" title="Permanent link">&para;</a></h2>
 <p>Daftar tensor sulit dibaca karena tidak ada nama. Gunakan <code>state_dict()</code> untuk mendapat dictionary
 parameter beserta namanya:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">model_0</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>OrderedDict([('weights', tensor([0.3367])), ('bias', tensor([0.1288]))])
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>OrderedDict([('weights', tensor([0.3367])), ('bias', tensor([0.1288]))])
 </span></code></pre></div>
 <p>Hasilnya berisi dua entri, <code>weights</code> dan <code>bias</code>, dengan nilai awal acak. Nama-namanya berasal dari atribut yang kita
 buat di <code>__init__</code>.</p>
@@ -11647,11 +11738,11 @@ buat di <code>__init__</code>.</p>
 <h3 id="jalan-tengah-named_parameters">Jalan tengah: <code>named_parameters()</code><a class="headerlink" href="#jalan-tengah-named_parameters" title="Permanent link">&para;</a></h3>
 <p><code>named_parameters()</code> mengembalikan pasangan (nama, <code>Parameter</code>), jadi bernama tetapi tetap berupa <code>Parameter</code>
 yang masih punya <code>requires_grad</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">model_0</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">():</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">param</span><span class="o">.</span><span class="n">requires_grad</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">model_0</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">():</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">param</span><span class="o">.</span><span class="n">requires_grad</span><span class="p">)</span>
 </span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>weights True
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>bias True
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>weights True
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>bias True
 </span></code></pre></div>
 <h2 id="mengapa-ini-penting">Mengapa ini penting<a class="headerlink" href="#mengapa-ini-penting" title="Permanent link">&para;</a></h2>
 <p>Tujuan kita adalah menulis kode yang membuat model melihat titik biru (data latih), lalu menyesuaikan

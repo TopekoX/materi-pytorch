@@ -1675,6 +1675,34 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#mengapa-modelx-tidak-menulis-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa model(x) tidak menulis forward?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mengapa model(x) tidak menulis forward?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apakah-ini-karena-memakai-nn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apakah ini karena memakai nn?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -11435,6 +11463,34 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#mengapa-modelx-tidak-menulis-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa model(x) tidak menulis forward?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mengapa model(x) tidak menulis forward?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apakah-ini-karena-memakai-nn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apakah ini karena memakai nn?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -11543,6 +11599,7 @@
 <ul>
 <li>Membuat model regresi linear sebagai class yang mewarisi <code>nn.Module</code>.</li>
 <li>Memahami <code>nn.Parameter</code>, <code>requires_grad</code>, dan method <code>forward</code>.</li>
+<li>Memahami mengapa <code>model(x)</code> memanggil <code>forward</code> tanpa menuliskannya.</li>
 <li>Memahami garis besar cara model belajar: gradient descent dan backpropagation.</li>
 </ul>
 <p>Sekarang saatnya membangun model PyTorch pertama. Model ini menjalankan perhitungan yang sama dengan
@@ -11603,6 +11660,65 @@ menimbulkan <code>NotImplementedError</code>. Kodenya tidak error saat class did
 dipanggil. Di Colab, aktifkan nomor baris dan <em>indentation guides</em> lewat <strong>Tools &gt; Settings &gt; Editor</strong>
 agar mudah dicek.</p>
 </div>
+<h3 id="mengapa-modelx-tidak-menulis-forward">Mengapa <code>model(x)</code> tidak menulis <code>forward</code>?<a class="headerlink" href="#mengapa-modelx-tidak-menulis-forward" title="Permanent link">&para;</a></h3>
+<p>Nanti kita akan memanggil model seperti ini:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">y_pred</span> <span class="o">=</span> <span class="n">model_0</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Di baris itu kita tidak menulis <code>forward</code>, tetapi <code>forward</code> <strong>tetap dipanggil</strong>. Pemanggilannya terjadi di balik
+layar. <code>model_0(X_train)</code> menjalankan method <code>__call__</code>, bukan <code>forward</code> secara langsung. Class <code>nn.Module</code>, yang
+kita warisi, sudah mendefinisikan <code>__call__</code>, dan salah satu tugasnya adalah memanggil <code>self.forward(...)</code>.
+Alurnya, disederhanakan:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>model_0(X_train)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>   └─ nn.Module.__call__(X_train)
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>         ├─ menjalankan hook (jika ada)
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>         ├─ self.forward(X_train)   ← kode forward kita dijalankan di sini
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>         └─ menjalankan hook setelahnya, lalu mengembalikan hasil
+</span></code></pre></div>
+<p>Ini fitur bawaan Python: objek apa pun yang punya method <code>__call__</code> bisa dipanggil seperti fungsi.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Kali</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">kali</span> <span class="o">=</span> <span class="n">Kali</span><span class="p">()</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">kali</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>   <span class="c1"># 10, sama dengan kali.__call__(5)</span>
+</span></code></pre></div>
+<p><code>nn.Module</code> memakai cara yang sama, sehingga <code>model_0(X)</code> terbaca seperti memanggil fungsi.</p>
+<p>Kamu sebenarnya bisa menulis <code>model_0.forward(X_train)</code>, dan hasilnya sama untuk model sederhana ini. Tetapi
+jangan dibiasakan. Memanggil <code>forward</code> langsung melewati <code>__call__</code>, sehingga <em>hook</em> (fungsi tambahan yang bisa
+dipasang pada model, antara lain untuk debugging) tidak dijalankan. Gaya <code>model(x)</code> juga yang dipakai di
+dokumentasi dan kode PyTorch pada umumnya.</p>
+<p>Aturan praktisnya: <strong>kita menulis</strong> logika di <code>forward</code>, dan <strong>kita memanggil</strong> model dengan <code>model(x)</code>. Kita tidak
+perlu menulis <code>__call__</code> sendiri, karena sudah diwarisi dari <code>nn.Module</code>.</p>
+<h4 id="apakah-ini-karena-memakai-nn">Apakah ini karena memakai <code>nn</code>?<a class="headerlink" href="#apakah-ini-karena-memakai-nn" title="Permanent link">&para;</a></h4>
+<p>Tepatnya karena class kita <strong>mewarisi <code>nn.Module</code></strong>, bukan sekadar karena kita memakai <code>nn</code>. Perhatikan tanda
+kurung pada definisi class:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">LinearRegressionModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>   <span class="c1"># warisan inilah yang penting</span>
+</span></code></pre></div>
+<p>Perbandingannya:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Mewarisi nn.Module: model(x) berjalan dan memanggil forward</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">ModelA</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">ModelA</span><span class="p">()(</span><span class="mi">5</span><span class="p">)</span>   <span class="c1"># memanggil forward lewat __call__ milik nn.Module</span>
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># TIDAK mewarisi nn.Module: tidak ada __call__</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">ModelB</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">ModelB</span><span class="p">()(</span><span class="mi">5</span><span class="p">)</span>   <span class="c1"># TypeError: 'ModelB' object is not callable</span>
+</span></code></pre></div>
+<p>Pada <code>ModelB</code>, <code>forward</code> hanyalah method biasa. Python tidak memanggilnya otomatis, dan objeknya tidak bisa
+dipanggil seperti fungsi karena tidak ada <code>__call__</code>.</p>
+<p>Dua hal yang sering tertukar:</p>
+<ul>
+<li><strong><code>nn</code> (modul <code>torch.nn</code>)</strong> hanyalah tempat penyimpanan. Isinya <code>nn.Module</code>, <code>nn.Parameter</code>, <code>nn.Linear</code>, dan
+  lain-lain. Menulis <code>from torch import nn</code> saja tidak mengubah apa pun pada class kita.</li>
+<li><strong><code>nn.Module</code></strong> adalah <em>base class</em>. Efeknya muncul jika class kita <strong>mewarisinya</strong>, yaitu lewat <code>(nn.Module)</code>
+  pada definisi class.</li>
+</ul>
+<p>Warisan itu juga yang memberi <code>parameters()</code> dan <code>state_dict()</code> pada <code>model_0</code>, padahal kita tidak menulisnya.</p>
 <h2 id="apa-yang-dilakukan-model">Apa yang dilakukan model<a class="headerlink" href="#apa-yang-dilakukan-model" title="Permanent link">&para;</a></h2>
 <p>Model mulai dari nilai <code>weights</code> dan <code>bias</code> yang acak, lalu melihat data latih dan menyesuaikan nilai-nilai itu
 agar mendekati nilai ideal, yaitu <code>weight</code> dan <code>bias</code> yang dipakai untuk membuat data (0.7 dan 0.3).
@@ -11630,6 +11746,7 @@ memakai layer lengkap dari <code>torch.nn</code> yang membuat parameternya sendi
 <li>Model ditulis sebagai class yang mewarisi <code>nn.Module</code>.</li>
 <li>Parameter dibuat dengan <code>nn.Parameter</code> dan nilai awal acak, dengan <code>requires_grad=True</code>.</li>
 <li>Semua subclass <code>nn.Module</code> wajib menimpa <code>forward</code>, tempat komputasi model didefinisikan.</li>
+<li>Model dipanggil dengan <code>model(x)</code>. Itu menjalankan <code>__call__</code> milik <code>nn.Module</code>, yang kemudian memanggil <code>forward</code>.</li>
 <li>Model belajar lewat gradient descent dan backpropagation, yang ditangani PyTorch.</li>
 </ul>
 
