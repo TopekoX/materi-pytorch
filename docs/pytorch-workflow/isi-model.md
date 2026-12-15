@@ -4,6 +4,7 @@
 
 - Membuat instance dari model dan memeriksa parameternya dengan `parameters()`.
 - Melihat parameter berlabel lewat `state_dict()`.
+- Membedakan `parameters()`, `named_parameters()`, dan `state_dict()`.
 - Memakai `torch.manual_seed` agar nilai acak bisa diulang.
 
 Setelah model dibuat, mari lihat isinya. Kamu mungkin bisa menebak: ada `weights` dan `bias` yang kita
@@ -63,6 +64,45 @@ OrderedDict([('weights', tensor([0.3367])), ('bias', tensor([0.1288]))])
 Hasilnya berisi dua entri, `weights` dan `bias`, dengan nilai awal acak. Nama-namanya berasal dari atribut yang kita
 buat di `__init__`.
 
+## Perbedaan `parameters()` dan `state_dict()`
+
+Dua cara tadi berisi nilai yang sama, tetapi bentuk dan fungsinya berbeda.
+
+| | `parameters()` | `state_dict()` (parameter berlabel) |
+|---|---|---|
+| Bentuk | *generator* berisi objek `Parameter` | dictionary (`OrderedDict`) |
+| Nama | tidak ada, hanya urutan | ada: `'weights'` dan `'bias'` |
+| Isi tiap entri | `Parameter` dengan `requires_grad=True` | tensor biasa tanpa pelacakan gradien |
+| Dilihat dengan | `list(model_0.parameters())` | `model_0.state_dict()` |
+| Dipakai untuk | memberi parameter ke optimizer, misalnya `SGD(params=model_0.parameters(), ...)` | menyimpan dan memuat model |
+
+Beberapa hal yang perlu diperhatikan:
+
+- **`parameters()` tidak memberi nama.** Kita tidak bisa melihat tensor mana yang `weights` dan mana yang `bias`,
+  hanya urutannya. Itu cukup untuk optimizer, yang hanya perlu tahu tensor mana yang harus diperbarui, tetapi sulit
+  dibaca manusia.
+- **`state_dict()` memberi nama pada setiap nilai.** Nama itu berasal dari atribut yang kita buat di `__init__`
+  (`self.weights` dan `self.bias`). Nama inilah yang dipakai saat menyimpan dan memuat model dengan
+  `load_state_dict()`, karena PyTorch mencocokkan nilai ke parameter lewat namanya.
+- **`state_dict()` bisa memuat lebih banyak daripada `parameters()`.** Pada model yang punya layer seperti
+  BatchNorm, `state_dict()` juga menyimpan nilai yang bukan parameter terlatih, misalnya statistik rata-rata
+  berjalan. Di model sederhana ini keduanya kebetulan berisi hal yang sama.
+
+### Jalan tengah: `named_parameters()`
+
+`named_parameters()` mengembalikan pasangan (nama, `Parameter`), jadi bernama tetapi tetap berupa `Parameter`
+yang masih punya `requires_grad`:
+
+```python
+for name, param in model_0.named_parameters():
+    print(name, param.requires_grad)
+```
+
+```text title="Output"
+weights True
+bias True
+```
+
 ## Mengapa ini penting
 
 Tujuan kita adalah menulis kode yang membuat model melihat titik biru (data latih), lalu menyesuaikan
@@ -80,5 +120,6 @@ akan menyesuaikannya satu per satu.
 
 - `model_0 = LinearRegressionModel()` membuat instance model dengan parameter acak.
 - `list(model_0.parameters())` menampilkan parameter, `model_0.state_dict()` menampilkannya lengkap dengan nama.
+- `parameters()` tanpa nama dan dipakai optimizer, `state_dict()` bernama dan dipakai untuk simpan/muat, `named_parameters()` bernama dengan `requires_grad` tetap ada.
 - `torch.manual_seed(42)` membuat nilai acak bisa diulang.
 - Model dimulai dari nilai acak lalu digeser mendekati nilai ideal.

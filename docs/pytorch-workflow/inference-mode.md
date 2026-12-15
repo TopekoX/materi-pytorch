@@ -85,6 +85,56 @@ tidak diperlukan. `inference_mode` **mematikan** pelacakan gradien dan hal-hal l
 Manfaatnya: PyTorch menyimpan lebih sedikit data di memori, sehingga prediksi bisa lebih cepat, terutama pada
 dataset besar. Dengan dataset kecil seperti ini bedanya belum terasa, tetapi biasakan sejak awal.
 
+### Bagaimana kalau tanpa `inference_mode()`?
+
+Mari lihat langsung perbedaannya. Tanpa `with torch.inference_mode()`:
+
+```python
+y_preds = model_0(X_test)
+y_preds
+```
+
+```text title="Output"
+tensor([[0.3982],
+        [0.4049],
+        [0.4116],
+        [0.4184],
+        [0.4251],
+        [0.4318],
+        [0.4386],
+        [0.4453],
+        [0.4520],
+        [0.4588]], grad_fn=<AddBackward0>)
+```
+
+Nilainya **sama persis**. Yang berbeda adalah tambahan `grad_fn=<AddBackward0>` di ujung. Itu tanda bahwa
+tensor ini masih terhubung ke *computation graph*, yaitu catatan semua operasi yang dilakukan, yang dibutuhkan
+PyTorch untuk menghitung gradien saat `loss.backward()`. Karena kita hanya membuat prediksi dan tidak akan
+memanggil `backward()`, catatan itu sia-sia. Dampaknya:
+
+1. **Memori lebih boros.** PyTorch menyimpan nilai-nilai antara untuk keperluan backward.
+2. **Lebih lambat.** Ada pekerjaan tambahan untuk mencatat setiap operasi. Pada model besar selisihnya terasa.
+3. **Maksud kode kurang jelas.** Dengan `with torch.inference_mode():`, pembaca langsung tahu blok ini
+   hanya untuk prediksi, bukan training.
+4. **Bisa menimbulkan error di langkah berikutnya.** Tensor yang masih memiliki gradien tidak bisa langsung
+   diubah menjadi array NumPy, padahal hasil prediksi biasanya di-*plot* dengan matplotlib:
+
+    ```python
+    y_preds.numpy()
+    ```
+
+    ```text title="Output"
+    RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.
+    ```
+
+    Tanpa `inference_mode`, kamu harus menulis `y_preds.detach().numpy()`. `detach()` memutus tensor dari graph,
+    tetapi graph-nya sudah terlanjur dibangun, jadi tidak menghemat memori maupun waktu.
+
+!!! note "`inference_mode()` bukan `model.eval()`"
+    Keduanya berbeda. `model.eval()` mengubah perilaku layer tertentu, seperti Dropout dan BatchNorm.
+    `inference_mode()` hanya mematikan pelacakan gradien. Model sederhana kita belum punya layer semacam itu,
+    tetapi pada model yang punya, biasanya keduanya dipakai bersamaan (lihat bagian testing loop).
+
 ### `torch.no_grad()`
 
 Kamu juga akan menemukan kode lama yang memakai `torch.no_grad()`:
@@ -102,4 +152,5 @@ Hasilnya mirip. `inference_mode` relatif baru dan punya beberapa keunggulan diba
 - Prediksi dengan model: `with torch.inference_mode(): y_preds = model_0(X_test)`.
 - Model yang belum dilatih menghasilkan prediksi buruk karena parameternya acak.
 - `inference_mode` mematikan pelacakan gradien, sehingga lebih hemat memori dan lebih cepat.
+- Tanpa `inference_mode`, nilai prediksi sama, tetapi tensor memuat `grad_fn`, memori lebih boros, dan `.numpy()` gagal kecuali memakai `.detach()`.
 - `torch.no_grad()` serupa dan sering ditemui di kode lama, tetapi `inference_mode` lebih disarankan.
