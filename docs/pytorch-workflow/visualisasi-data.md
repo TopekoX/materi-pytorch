@@ -49,6 +49,22 @@ Penjelasan singkatnya:
 - Prediksi dibandingkan dengan `test_labels`, bukan dengan data latih. Model dilatih dengan data latih,
   lalu dievaluasi dengan meminta prediksi `y` dari `X_test` dan membandingkannya dengan `y_test` yang sebenarnya.
 
+!!! note "Mengapa `is not None`, bukan `!= None`?"
+    Baris `if predictions is not None:` memeriksa apakah prediksi diberikan. Jika tidak, `predictions`
+    bernilai `None` dan bagian plot prediksi dilewati.
+
+    - **`is not None`** membandingkan **identitas**: apakah objeknya benar-benar objek `None`. `None` hanya ada
+      satu di seluruh program, sehingga pemeriksaan ini selalu tepat.
+    - **`!= None`** membandingkan **nilai** lewat method `__ne__` milik objek yang diperiksa. Pada array NumPy,
+      `arr != None` bisa menghasilkan array boolean per elemen, dan `if` pada array itu menimbulkan error
+      *"The truth value of an array with more than one element is ambiguous"*. Tensor PyTorch dan array NumPy
+      sama-sama punya perilaku perbandingan per elemen, jadi jangan mengandalkan `!=` untuk keduanya.
+
+    Karena `predictions` nanti berupa tensor, `is not None` adalah pilihan yang aman. Gaya ini juga dianjurkan
+    PEP 8. Jangan menggantinya dengan `if predictions:`, sebab pada tensor banyak elemen itu juga memicu
+    error "ambigu". Aturannya: untuk memeriksa `None`, pakai `is None` atau `is not None`. Untuk
+    membandingkan angka atau string, pakai `==` dan `!=`.
+
 Jalankan fungsinya. Karena semua argumen sudah punya nilai bawaan, tidak ada yang perlu dimasukkan:
 
 ```python
