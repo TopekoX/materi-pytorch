@@ -1941,6 +1941,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Learning rate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#learning-rate-untuk-pemula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning rate untuk pemula
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -11555,6 +11572,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Learning rate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#learning-rate-untuk-pemula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning rate untuk pemula
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -11776,6 +11810,79 @@ jauh dari koin, kamu bergerak dengan langkah besar. Makin dekat, langkahnya maki
 </ul>
 <p>Titik terendah itu disebut <strong>konvergensi</strong> (<em>convergence</em>). Ada juga teknik <em>learning rate scheduling</em>, yaitu
 mulai dengan langkah besar lalu memperkecilnya seiring mendekati dasar. Itu bahan untuk dipelajari sendiri.</p>
+<h4 id="learning-rate-untuk-pemula">Learning rate untuk pemula<a class="headerlink" href="#learning-rate-untuk-pemula" title="Permanent link">&para;</a></h4>
+<p>Di kode, learning rate ditulis sebagai <code>lr</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="n">model_0</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Bayangkan kamu berdiri di lereng bukit dalam kabut tebal dan ingin sampai ke lembah. Kamu hanya bisa merasakan
+arah mana yang menurun, lalu melangkah ke arah itu, merasakan lagi, dan melangkah lagi.</p>
+<ul>
+<li><strong>Arah turun</strong> berasal dari gradien, yang dihitung PyTorch sendiri.</li>
+<li><strong>Panjang langkah</strong> adalah learning rate, yang kita tentukan lewat <code>lr=0.01</code>.</li>
+</ul>
+<p>"Lembah" di sini adalah titik dengan loss paling kecil, dan "posisi" kita adalah nilai <code>weights</code> dan <code>bias</code>.
+Dua argumen di kode tadi berperan berbeda: <code>params=model_0.parameters()</code> memberi tahu optimizer <strong>apa yang boleh
+diubah</strong>, sedangkan <code>lr=0.01</code> memberi tahu <strong>seberapa besar langkahnya</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Learning rate</th>
+<th>Yang terjadi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Terlalu kecil</strong></td>
+<td>Pasti sampai ke lembah, tetapi sangat lama. Training butuh banyak epoch.</td>
+</tr>
+<tr>
+<td><strong>Terlalu besar</strong></td>
+<td>Melompati lembah, mendarat di lereng seberang, lalu melompat lagi. Bisa bolak-balik tanpa pernah sampai, bahkan makin jauh.</td>
+</tr>
+<tr>
+<td><strong>Pas</strong></td>
+<td>Loss turun stabil sampai di dasar.</td>
+</tr>
+</tbody>
+</table>
+<p>Sebagai gambaran, anggap kita mencari angka <strong>10</strong> dan mulai dari <strong>0</strong>. Di setiap langkah, kita bergerak sebesar
+<code>learning rate × jarak ke target</code>. Angka ini hanya ilustrasi, bukan hasil dari kode di materi:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>lr = 0.1 (kecil):  0 → 1 → 1.9 → 2.71 → 3.439 ...   pelan, tetapi terus mendekati 10
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>lr = 2.5 (besar):  0 → 25 → -12.5 → 43.75 ...        melompat makin jauh, tidak pernah sampai
+</span></code></pre></div>
+<p>Dengan <code>lr</code> kecil kita pasti mendekat, hanya lambat. Dengan <code>lr</code> terlalu besar, kita justru menjauh.</p>
+<div class="admonition note">
+<p class="admonition-title">Parameter vs hyperparameter</p>
+<p><code>weights</code> dan <code>bias</code> adalah <strong>parameter</strong>: nilainya dicari model sendiri saat training. <code>lr</code> adalah
+<strong>hyperparameter</strong>: nilainya kita tentukan sendiri sebelum training dimulai. Nilai awal yang umum adalah
+<code>0.01</code> atau <code>0.001</code>. Jika loss turun terlalu pelan, naikkan <code>lr</code>. Jika loss naik-turun tak karuan atau
+membesar, turunkan <code>lr</code>.</p>
+</div>
+<p>Nilai <code>lr</code> yang cocok bergantung pada optimizer dan modelnya. Tabel berikut hanya kebiasaan umum, bukan aturan:</p>
+<table>
+<thead>
+<tr>
+<th>Konteks</th>
+<th>Nilai yang sering dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SGD (contoh belajar, seperti di bab ini)</td>
+<td><code>0.01</code>, <code>0.1</code>, atau <code>0.001</code></td>
+</tr>
+<tr>
+<td>Adam / AdamW (nilai bawaan PyTorch untuk Adam adalah <code>0.001</code>)</td>
+<td><code>0.001</code> atau <code>0.0001</code></td>
+</tr>
+<tr>
+<td>Fine-tuning model yang sudah dilatih sebelumnya</td>
+<td>jauh lebih kecil, misalnya <code>0.0001</code> sampai <code>0.00001</code>, agar bobot yang sudah bagus tidak rusak</td>
+</tr>
+</tbody>
+</table>
+<p><code>0.01</code> adalah titik awal yang wajar. Di praktiknya, <code>lr</code> hampir selalu dicoba-coba: mulai dari nilai umum, lalu
+dinaikkan atau diturunkan sambil mengamati kurva loss.</p>
 <details class="example">
 <summary>Belum paham? Baca cerita: Budi belajar memanah</summary>
 <p>Budi baru pertama kali memanah. Di sampingnya ada seorang pelatih.</p>
