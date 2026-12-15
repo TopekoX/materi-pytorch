@@ -11461,6 +11461,23 @@ sudah disiapkan untuk dipakai nanti. Nilai awal <code>predictions</code> adalah 
 <li>Prediksi dibandingkan dengan <code>test_labels</code>, bukan dengan data latih. Model dilatih dengan data latih,
   lalu dievaluasi dengan meminta prediksi <code>y</code> dari <code>X_test</code> dan membandingkannya dengan <code>y_test</code> yang sebenarnya.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Mengapa <code>is not None</code>, bukan <code>!= None</code>?</p>
+<p>Baris <code>if predictions is not None:</code> memeriksa apakah prediksi diberikan. Jika tidak, <code>predictions</code>
+bernilai <code>None</code> dan bagian plot prediksi dilewati.</p>
+<ul>
+<li><strong><code>is not None</code></strong> membandingkan <strong>identitas</strong>: apakah objeknya benar-benar objek <code>None</code>. <code>None</code> hanya ada
+  satu di seluruh program, sehingga pemeriksaan ini selalu tepat.</li>
+<li><strong><code>!= None</code></strong> membandingkan <strong>nilai</strong> lewat method <code>__ne__</code> milik objek yang diperiksa. Pada array NumPy,
+  <code>arr != None</code> bisa menghasilkan array boolean per elemen, dan <code>if</code> pada array itu menimbulkan error
+  <em>"The truth value of an array with more than one element is ambiguous"</em>. Tensor PyTorch dan array NumPy
+  sama-sama punya perilaku perbandingan per elemen, jadi jangan mengandalkan <code>!=</code> untuk keduanya.</li>
+</ul>
+<p>Karena <code>predictions</code> nanti berupa tensor, <code>is not None</code> adalah pilihan yang aman. Gaya ini juga dianjurkan
+PEP 8. Jangan menggantinya dengan <code>if predictions:</code>, sebab pada tensor banyak elemen itu juga memicu
+error "ambigu". Aturannya: untuk memeriksa <code>None</code>, pakai <code>is None</code> atau <code>is not None</code>. Untuk
+membandingkan angka atau string, pakai <code>==</code> dan <code>!=</code>.</p>
+</div>
 <p>Jalankan fungsinya. Karena semua argumen sudah punya nilai bawaan, tidak ada yang perlu dimasukkan:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">plot_predictions</span><span class="p">();</span>
 </span></code></pre></div>
