@@ -144,6 +144,57 @@ jauh dari koin, kamu bergerak dengan langkah besar. Makin dekat, langkahnya maki
 Titik terendah itu disebut **konvergensi** (*convergence*). Ada juga teknik *learning rate scheduling*, yaitu
 mulai dengan langkah besar lalu memperkecilnya seiring mendekati dasar. Itu bahan untuk dipelajari sendiri.
 
+#### Learning rate untuk pemula
+
+Di kode, learning rate ditulis sebagai `lr`:
+
+```python
+optimizer = torch.optim.SGD(params=model_0.parameters(), lr=0.01)
+```
+
+Bayangkan kamu berdiri di lereng bukit dalam kabut tebal dan ingin sampai ke lembah. Kamu hanya bisa merasakan
+arah mana yang menurun, lalu melangkah ke arah itu, merasakan lagi, dan melangkah lagi.
+
+- **Arah turun** berasal dari gradien, yang dihitung PyTorch sendiri.
+- **Panjang langkah** adalah learning rate, yang kita tentukan lewat `lr=0.01`.
+
+"Lembah" di sini adalah titik dengan loss paling kecil, dan "posisi" kita adalah nilai `weights` dan `bias`.
+Dua argumen di kode tadi berperan berbeda: `params=model_0.parameters()` memberi tahu optimizer **apa yang boleh
+diubah**, sedangkan `lr=0.01` memberi tahu **seberapa besar langkahnya**.
+
+| Learning rate | Yang terjadi |
+|---|---|
+| **Terlalu kecil** | Pasti sampai ke lembah, tetapi sangat lama. Training butuh banyak epoch. |
+| **Terlalu besar** | Melompati lembah, mendarat di lereng seberang, lalu melompat lagi. Bisa bolak-balik tanpa pernah sampai, bahkan makin jauh. |
+| **Pas** | Loss turun stabil sampai di dasar. |
+
+Sebagai gambaran, anggap kita mencari angka **10** dan mulai dari **0**. Di setiap langkah, kita bergerak sebesar
+`learning rate × jarak ke target`. Angka ini hanya ilustrasi, bukan hasil dari kode di materi:
+
+```text
+lr = 0.1 (kecil):  0 → 1 → 1.9 → 2.71 → 3.439 ...   pelan, tetapi terus mendekati 10
+lr = 2.5 (besar):  0 → 25 → -12.5 → 43.75 ...        melompat makin jauh, tidak pernah sampai
+```
+
+Dengan `lr` kecil kita pasti mendekat, hanya lambat. Dengan `lr` terlalu besar, kita justru menjauh.
+
+!!! note "Parameter vs hyperparameter"
+    `weights` dan `bias` adalah **parameter**: nilainya dicari model sendiri saat training. `lr` adalah
+    **hyperparameter**: nilainya kita tentukan sendiri sebelum training dimulai. Nilai awal yang umum adalah
+    `0.01` atau `0.001`. Jika loss turun terlalu pelan, naikkan `lr`. Jika loss naik-turun tak karuan atau
+    membesar, turunkan `lr`.
+
+Nilai `lr` yang cocok bergantung pada optimizer dan modelnya. Tabel berikut hanya kebiasaan umum, bukan aturan:
+
+| Konteks | Nilai yang sering dipakai |
+|---|---|
+| SGD (contoh belajar, seperti di bab ini) | `0.01`, `0.1`, atau `0.001` |
+| Adam / AdamW (nilai bawaan PyTorch untuk Adam adalah `0.001`) | `0.001` atau `0.0001` |
+| Fine-tuning model yang sudah dilatih sebelumnya | jauh lebih kecil, misalnya `0.0001` sampai `0.00001`, agar bobot yang sudah bagus tidak rusak |
+
+`0.01` adalah titik awal yang wajar. Di praktiknya, `lr` hampir selalu dicoba-coba: mulai dari nilai umum, lalu
+dinaikkan atau diturunkan sambil mengamati kurva loss.
+
 ??? example "Belum paham? Baca cerita: Budi belajar memanah"
 
     Budi baru pertama kali memanah. Di sampingnya ada seorang pelatih.
