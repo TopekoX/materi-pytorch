@@ -158,6 +158,88 @@ di lingkunganmu. Yang penting arahnya.
 
 Tantangan sebelum lanjut: buat prediksi dengan `model_1` lalu plot di atas data asli.
 
+## Kode lengkap
+
+Berikut kode dari awal sampai training selesai, dalam satu blok yang bisa dijalankan dari sel kosong.
+Isinya gabungan kode device agnostic, data, model, dan training loop.
+
+```python
+import torch
+from torch import nn
+import matplotlib.pyplot as plt
+
+# Kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+print(f"Using device: {device}")
+
+# Data: garis lurus dari parameter yang diketahui
+weight = 0.7
+bias = 0.3
+X = torch.arange(0, 1, 0.02).unsqueeze(dim=1)  # features
+y = weight * X + bias                          # labels
+
+# Bagi data: 80% training, 20% test
+train_split = int(0.8 * len(X))
+X_train, y_train = X[:train_split], y[:train_split]
+X_test, y_test = X[train_split:], y[train_split:]
+
+# Model regresi linear dengan nn.Linear
+class LinearRegressionModelV2(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # Pakai nn.Linear() untuk membuat parameter model
+        self.linear_layer = nn.Linear(in_features=1,
+                                      out_features=1)
+
+    # Forward: melewatkan data ke linear layer
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.linear_layer(x)
+
+# Atur seed dan buat instance
+torch.manual_seed(42)
+model_1 = LinearRegressionModelV2()
+
+# Pindahkan model ke device target
+model_1.to(device)
+
+# Loss function dan optimizer
+loss_fn = nn.L1Loss()  # sama dengan MAE
+optimizer = torch.optim.SGD(params=model_1.parameters(), lr=0.01)
+
+torch.manual_seed(42)
+epochs = 200
+
+# Data ke device target
+X_train = X_train.to(device)
+X_test = X_test.to(device)
+y_train = y_train.to(device)
+y_test = y_test.to(device)
+
+for epoch in range(epochs):
+    ### Training
+    model_1.train()
+    y_pred = model_1(X_train)          # 1. Forward pass
+    loss = loss_fn(y_pred, y_train)    # 2. Hitung loss
+    optimizer.zero_grad()              # 3. Nolkan gradien optimizer
+    loss.backward()                    # 4. Backpropagation
+    optimizer.step()                   # 5. Langkah optimizer
+
+    ### Testing
+    model_1.eval()
+    with torch.inference_mode():
+        test_pred = model_1(X_test)
+        test_loss = loss_fn(test_pred, y_test)
+
+    # Cetak setiap 10 epoch
+    if epoch % 10 == 0:
+        print(f"Epoch: {epoch} | Loss: {loss} | Test loss: {test_loss}")
+
+print(model_1.state_dict())
+```
+
+Kode ini mencetak device yang dipakai, loss setiap 10 epoch, lalu parameter yang mendekati 0.7 dan 0.3.
+Di sini angka loss tidak dibulatkan.
+
 ## Ringkasan
 
 - Pindahkan model dan data ke `device` yang sama dengan `.to(device)`.

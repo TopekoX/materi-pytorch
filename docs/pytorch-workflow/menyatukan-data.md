@@ -89,6 +89,71 @@ didefinisikan karena kamu mulai dari sel ini, salin dulu fungsinya dari sub-bab 
 
 Data ini sudah berupa tensor karena dibuat dengan PyTorch. Langkah berikutnya: membangun model.
 
+## Kode lengkap
+
+Berikut semua kode di halaman ini dalam satu blok, sehingga bisa dijalankan dari sel kosong. Impornya sama
+dengan yang disiapkan di sub-bab Device Agnostic, dan fungsi `plot_predictions` disalin dari sub-bab
+Visualisasi Data.
+
+```python
+import torch
+from torch import nn  # belum dipakai di sini, dipakai saat membangun model
+import matplotlib.pyplot as plt
+
+# 1. Parameter yang diketahui
+weight = 0.7
+bias = 0.3
+
+# 2. Buat data
+start = 0
+end = 1
+step = 0.02
+X = torch.arange(start, end, step).unsqueeze(dim=1)  # features
+y = weight * X + bias                                # labels
+
+# 3. Bagi data: 80% training, 20% test
+train_split = int(0.8 * len(X))
+X_train, y_train = X[:train_split], y[:train_split]
+X_test, y_test = X[train_split:], y[train_split:]
+
+print(len(X_train), len(y_train), len(X_test), len(y_test))
+
+
+# 4. Fungsi visualisasi (didefinisikan setelah data karena nilai bawaannya memakai data tersebut)
+def plot_predictions(train_data=X_train,
+                     train_labels=y_train,
+                     test_data=X_test,
+                     test_labels=y_test,
+                     predictions=None):
+    """
+    Plots training data, test data and compares predictions.
+    """
+    plt.figure(figsize=(10, 7))
+
+    # Data latih dengan warna biru
+    plt.scatter(train_data, train_labels, c="b", s=4, label="Training data")
+
+    # Data uji dengan warna hijau
+    plt.scatter(test_data, test_labels, c="g", s=4, label="Testing data")
+
+    # Jika ada prediksi, gambar dengan warna merah
+    if predictions is not None:
+        plt.scatter(test_data, predictions, c="r", s=4, label="Predictions")
+
+    # Tampilkan legenda
+    plt.legend(prop={"size": 14})
+
+
+# 5. Tampilkan plot
+plot_predictions(X_train, y_train, X_test, y_test)
+```
+
+```text title="Output"
+40 40 10 10
+```
+
+Selain angka di atas, kode ini menampilkan plot yang sama dengan pada bagian Visualisasi.
+
 ## Ringkasan
 
 - Data dibuat dengan `y = weight * X + bias` dan `unsqueeze(dim=1)`.

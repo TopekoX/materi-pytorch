@@ -77,6 +77,49 @@ transformer, linear, dropout, dan lainnya. Neural network memang tersusun dari l
 Layer ini juga disebut *linear transform*, *probing layer*, *fully connected layer*, atau *dense layer* (di
 TensorFlow). Semuanya mengimplementasikan transformasi linear yang sama.
 
+## Kode lengkap
+
+Berikut kode dari awal sampai model dibuat, dalam satu blok yang bisa dijalankan dari sel kosong.
+Bagian datanya diambil dari sub-bab Menyatukan (1).
+
+```python
+import torch
+from torch import nn
+import matplotlib.pyplot as plt
+
+# Data: garis lurus dari parameter yang diketahui
+weight = 0.7
+bias = 0.3
+X = torch.arange(0, 1, 0.02).unsqueeze(dim=1)  # features
+y = weight * X + bias                          # labels
+
+# Bagi data: 80% training, 20% test
+train_split = int(0.8 * len(X))
+X_train, y_train = X[:train_split], y[:train_split]
+X_test, y_test = X[train_split:], y[train_split:]
+
+# Model regresi linear dengan nn.Linear
+class LinearRegressionModelV2(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # Pakai nn.Linear() untuk membuat parameter model
+        self.linear_layer = nn.Linear(in_features=1,
+                                      out_features=1)
+
+    # Forward: melewatkan data ke linear layer
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.linear_layer(x)
+
+# Atur seed dan buat instance
+torch.manual_seed(42)
+model_1 = LinearRegressionModelV2()
+
+print(model_1)
+print(model_1.state_dict())
+```
+
+Kode ini mencetak struktur model dan `state_dict` dengan nilai awal yang sama seperti di atas.
+
 ## Ringkasan
 
 - `nn.Linear(in_features, out_features)` membuat `weight` dan `bias` secara otomatis.
