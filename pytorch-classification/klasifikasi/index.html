@@ -2321,6 +2321,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Contoh masalah klasifikasi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiclass-vs-multi-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiclass vs multi-label
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11327,6 +11344,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Contoh masalah klasifikasi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiclass-vs-multi-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiclass vs multi-label
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11471,6 +11505,96 @@ di tab <em>Discussions</em> repositori materi dengan menyertakan kode dan pertan
 </ul>
 <p>Perbedaan multiclass dan multi-label mudah tertukar. Multiclass punya banyak kelas tetapi <strong>satu label per sampel</strong>,
 sedangkan multi-label bisa memberi <strong>beberapa label</strong> pada satu sampel.</p>
+<h3 id="multiclass-vs-multi-label">Multiclass vs multi-label<a class="headerlink" href="#multiclass-vs-multi-label" title="Permanent link">&para;</a></h3>
+<p><strong>Multiclass: pilih satu.</strong> Kamu membuat aplikasi penebak makanan dengan tiga kelas: pizza, steak, dan sushi. Satu foto
+hanya boleh mendapat satu jawaban.</p>
+<table>
+<thead>
+<tr>
+<th>Foto</th>
+<th>pizza</th>
+<th>steak</th>
+<th>sushi</th>
+<th>Jawaban</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foto 1</td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>0</td>
+<td>pizza</td>
+</tr>
+<tr>
+<td>Foto 2</td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>sushi</td>
+</tr>
+<tr>
+<td>Foto 3</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>steak</td>
+</tr>
+</tbody>
+</table>
+<p>Di setiap baris <strong>selalu ada tepat satu angka 1</strong>. Angka 1 berarti "ya", angka 0 berarti "tidak".</p>
+<p><strong>Multi-label: centang semua yang cocok.</strong> Kamu membuat aplikasi galeri foto yang memberi tag otomatis, dengan pilihan
+tag: pantai, orang, dan anjing. Satu foto boleh mendapat beberapa tag sekaligus.</p>
+<table>
+<thead>
+<tr>
+<th>Foto</th>
+<th>pantai</th>
+<th>orang</th>
+<th>anjing</th>
+<th>Jawaban</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anak bermain dengan anjing di pantai</td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+<td>pantai, orang, anjing</td>
+</tr>
+<tr>
+<td>Orang berjalan di pantai</td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>pantai, orang</td>
+</tr>
+<tr>
+<td>Anjing tidur di sofa</td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td>anjing</td>
+</tr>
+<tr>
+<td>Semangkuk sup di meja</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>tidak ada tag</td>
+</tr>
+</tbody>
+</table>
+<p>Di setiap baris angka 1 bisa berjumlah <strong>nol, satu, atau lebih</strong>.</p>
+<p>Cara cepat membedakannya, tanyakan: "Bisakah satu sampel punya dua jawaban yang benar sekaligus?"</p>
+<ul>
+<li><strong>Tidak</strong>, berarti multiclass. Contoh lain: mengenali satu angka tulisan tangan (0 sampai 9). Satu gambar angka tidak
+  mungkin bernilai 3 sekaligus 8.</li>
+<li><strong>Ya</strong>, berarti multi-label. Contoh lain: menentukan genre film. Satu film bisa bergenre aksi sekaligus komedi.</li>
+</ul>
+<p>Perhatikan bahwa jumlah pilihannya sama-sama tiga pada kedua tabel di atas. Yang membedakan bukan banyaknya kelas,
+melainkan <strong>berapa label yang boleh dimiliki satu sampel</strong>.</p>
 <p>Contoh biner lain: model dilatih dengan 10.000 foto anjing dan 10.000 foto kucing, lalu diberi foto acak dan ditanya
 anjing atau kucing. Jika kemudian foto ayam ditambahkan, masalahnya menjadi multiclass karena ada lebih dari dua pilihan.</p>
 <h2 id="yang-dibahas-di-bab-ini">Yang dibahas di bab ini<a class="headerlink" href="#yang-dibahas-di-bab-ini" title="Permanent link">&para;</a></h2>

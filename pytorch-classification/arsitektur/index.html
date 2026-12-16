@@ -2391,10 +2391,60 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#contoh-kasus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh kasus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contoh kasus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kasus-biner-penyakit-jantung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kasus biner: penyakit jantung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kasus-multiclass-jenis-buah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kasus multiclass: jenis buah
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contoh-susunan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Contoh susunan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kode-lengkap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kode lengkap
       
     </span>
   </a>
@@ -11352,10 +11402,60 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#contoh-kasus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh kasus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contoh kasus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kasus-biner-penyakit-jantung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kasus biner: penyakit jantung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kasus-multiclass-jenis-buah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kasus multiclass: jenis buah
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#contoh-susunan" class="md-nav__link">
     <span class="md-ellipsis">
       
         Contoh susunan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kode-lengkap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kode lengkap
       
     </span>
   </a>
@@ -11498,6 +11598,9 @@
 </tr>
 </tbody>
 </table>
+<p>Gambar di bawah menunjukkan komponen tersebut. Perhatikan bahwa bagian input dan hidden layer sama, sedangkan yang
+berbeda adalah output layer, fungsi aktivasi output, dan loss function. Jumlah layer dan neuron di gambar hanya contoh.</p>
+<p><img alt="Arsitektur neural network untuk klasifikasi biner dan multiclass: input layer, dua hidden layer dengan ReLU, lalu output layer dengan sigmoid atau softmax" src="../../assets/images/classification-architecture.svg" /></p>
 <h2 id="penjelasan">Penjelasan<a class="headerlink" href="#penjelasan" title="Permanent link">&para;</a></h2>
 <p><strong>Input layer shape.</strong> Ditentukan oleh <code>in_features</code>, sama dengan jumlah fitur. Misal untuk memprediksi apakah seseorang
 mengidap penyakit jantung, fitur bisa berupa usia, jenis kelamin (0 atau 1, karena harus numerik), tinggi, berat,
@@ -11518,6 +11621,111 @@ sudah tahu garis linear itu garis lurus, jadi bayangkan seperti apa garis non-li
 entropy, dan untuk multiclass dipakai cross entropy.</p>
 <p><strong>Optimizer.</strong> SGD (<em>stochastic gradient descent</em>) sudah pernah kita pakai. Pilihan umum lain adalah Adam. Paket
 <code>torch.optim</code> punya lebih banyak pilihan.</p>
+<h2 id="contoh-kasus">Contoh kasus<a class="headerlink" href="#contoh-kasus" title="Permanent link">&para;</a></h2>
+<p>Dua kasus berikut menunjukkan cara mengisi komponen arsitektur di atas. Jumlah hidden layer dan neuronnya hanya contoh.</p>
+<h3 id="kasus-biner-penyakit-jantung">Kasus biner: penyakit jantung<a class="headerlink" href="#kasus-biner-penyakit-jantung" title="Permanent link">&para;</a></h3>
+<p><strong>Pertanyaan:</strong> apakah seseorang mengidap penyakit jantung (ya atau tidak)?</p>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Isi</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in_features</code></td>
+<td>5</td>
+<td>Usia, jenis kelamin, tinggi, berat, status merokok</td>
+</tr>
+<tr>
+<td>Hidden layer</td>
+<td>1 layer, 8 neuron, ReLU</td>
+<td>Hyperparameter, boleh diubah</td>
+</tr>
+<tr>
+<td><code>out_features</code></td>
+<td>1</td>
+<td>Cukup satu nilai untuk "ya atau tidak"</td>
+</tr>
+<tr>
+<td>Output activation</td>
+<td>Sigmoid</td>
+<td>Mengubah nilai menjadi angka antara 0 dan 1</td>
+</tr>
+<tr>
+<td>Loss function</td>
+<td><code>nn.BCELoss</code></td>
+<td>Binary cross entropy</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">model_jantung</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span>  <span class="c1"># input layer -&gt; hidden layer</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>                                 <span class="c1"># aktivasi non-linear</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># hidden layer -&gt; output layer</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">()</span>                               <span class="c1"># hasil antara 0 dan 1</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Misalnya model mengeluarkan <code>0.83</code>. Dengan batas 0.5, nilai itu dibaca sebagai "ya" (mengidap penyakit jantung).</p>
+<h3 id="kasus-multiclass-jenis-buah">Kasus multiclass: jenis buah<a class="headerlink" href="#kasus-multiclass-jenis-buah" title="Permanent link">&para;</a></h3>
+<p><strong>Pertanyaan:</strong> buah ini apel, jeruk, atau pisang?</p>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Isi</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in_features</code></td>
+<td>3</td>
+<td>Berat, panjang, tingkat warna merah</td>
+</tr>
+<tr>
+<td>Hidden layer</td>
+<td>1 layer, 8 neuron, ReLU</td>
+<td>Hyperparameter, boleh diubah</td>
+</tr>
+<tr>
+<td><code>out_features</code></td>
+<td>3</td>
+<td>Satu neuron untuk setiap kelas</td>
+</tr>
+<tr>
+<td>Output activation</td>
+<td>Softmax</td>
+<td>Probabilitas ketiga kelas berjumlah 1</td>
+</tr>
+<tr>
+<td>Loss function</td>
+<td><code>nn.CrossEntropyLoss</code></td>
+<td>Cross entropy</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">model_buah</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># 3 kelas, 3 output</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Misalnya setelah softmax hasilnya <code>[0.10, 0.15, 0.75]</code> dengan urutan apel, jeruk, pisang. Nilai terbesar ada pada
+posisi ketiga, jadi jawabannya pisang.</p>
+<div class="admonition note">
+<p class="admonition-title">Mengapa tidak ada <code>nn.Softmax</code> di dalam model?</p>
+<p><code>nn.CrossEntropyLoss</code> menerima nilai mentah dari output layer (disebut <em>logit</em>) dan sudah menghitung softmax di
+dalamnya. Softmax baru kita panggil sendiri (<code>torch.softmax</code>) saat ingin membaca hasil prediksi.</p>
+</div>
 <h2 id="contoh-susunan">Contoh susunan<a class="headerlink" href="#contoh-susunan" title="Permanent link">&para;</a></h2>
 <p>Jaringan pada contoh di materi ini disusun dari layer berurutan, misalnya <code>nn.Linear</code>, <code>nn.ReLU</code>, lalu <code>nn.Linear</code>.
 Disebut <em>sequential</em> karena data melewati setiap langkah satu per satu. Jaringan dengan tiga output feature (makanan,
@@ -11525,6 +11733,27 @@ orang, atau anjing) adalah masalah multiclass karena ada lebih dari dua pilihan.
 <p>Untuk contoh Food Vision, input bisa berupa foto sushi, steak, atau pizza, dan outputnya tiga fitur: satu probabilitas
 prediksi per kelas.</p>
 <p>Sekarang cukup teorinya. Saatnya menulis kode.</p>
+<h2 id="kode-lengkap">Kode lengkap<a class="headerlink" href="#kode-lengkap" title="Permanent link">&para;</a></h2>
+<p>Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">model_jantung</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span>  <span class="c1"># input layer -&gt; hidden layer</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>                                 <span class="c1"># aktivasi non-linear</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># hidden layer -&gt; output layer</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">()</span>                               <span class="c1"># hasil antara 0 dan 1</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">model_buah</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># 3 kelas, 3 output</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">)</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+</span></code></pre></div>
 <h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Komponen: input layer, hidden layer, output layer, fungsi aktivasi, loss function, dan optimizer.</li>
