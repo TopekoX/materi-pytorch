@@ -8,6 +8,10 @@
 
 Karena model kita sederhana (hanya dua layer), kita bisa membuatnya dengan lebih ringkas lewat `nn.Sequential`.
 
+!!! info "Tentang output"
+    Output di halaman ini berasal dari menjalankan "Kode lengkap" di bagian bawah, memakai GPU dan PyTorch 2.15.
+    Angka acak (bobot, logit, loss, akurasi) bisa sedikit berbeda di lingkunganmu.
+
 ## Kodenya
 
 ```python
@@ -64,6 +68,14 @@ adalah `nn.Sequential`, dan subclass lebih rumit tetapi dapat berkembang untuk j
 model_0.state_dict()
 ```
 
+```text title="Output"
+OrderedDict([('0.weight', tensor([[ 0.5406,  0.5869],
+        [-0.1657,  0.6496],
+        [-0.1549,  0.1427],
+        [-0.3443,  0.4153],
+        [ 0.6233, -0.5188]], device='cuda:0')), ('0.bias', tensor([0.6146, 0.1323, 0.5224, 0.0958, 0.3410], device='cuda:0')), ('1.weight', tensor([[-0.0631,  0.3448,  0.0661, -0.2088,  0.1140]], device='cuda:0')), ('1.bias', tensor([-0.2060], device='cuda:0'))])
+```
+
 PyTorch membuat tensor `weight` dan `bias` untuk setiap layer sesuai bentuk yang kita tentukan:
 
 | Nama | Bentuk | Penjelasan |
@@ -79,6 +91,43 @@ cepat. Kita biarkan PyTorch yang menanganinya.
 
 Nilai-nilai ini acak (belum diberi seed). Saat training loop nanti dijalankan, optimizer mengubah semuanya sedikit demi
 sedikit lewat backpropagation dan gradient descent agar lebih mewakili data.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan. `torch.manual_seed(42)` ditambahkan
+sebelum model dibuat agar hasilnya bisa diulang.
+
+```python
+import torch
+from torch import nn
+
+# Siapkan kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
+model_0 = nn.Sequential(
+    nn.Linear(in_features=2, out_features=5),
+    nn.Linear(in_features=5, out_features=1)
+).to(device)
+
+model_0
+
+class CircleModelV0(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.two_linear_layers = nn.Sequential(
+            nn.Linear(in_features=2, out_features=5),
+            nn.Linear(in_features=5, out_features=1)
+        )
+
+    def forward(self, x):
+        return self.two_linear_layers(x)
+
+model_0.state_dict()
+```
 
 ## Ringkasan
 

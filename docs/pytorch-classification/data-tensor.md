@@ -9,6 +9,10 @@
 Data sudah siap, tetapi masih berupa array NumPy. Di bagian ini kita memeriksa bentuknya, mengubahnya menjadi tensor,
 dan membaginya menjadi training dan test set.
 
+!!! info "Tentang output"
+    Output di halaman ini berasal dari menjalankan "Kode lengkap" di bagian bawah, memakai GPU dan PyTorch 2.15.
+    Angka acak (bobot, logit, loss, akurasi) bisa sedikit berbeda di lingkunganmu.
+
 ## Bentuk input dan output
 
 Kita memperhatikan bentuk input dan output karena machine learning banyak berurusan dengan representasi numerik
@@ -58,6 +62,14 @@ y = torch.from_numpy(y).type(torch.float)
 X[:5], y[:5]
 ```
 
+```text title="Output"
+(tensor([[ 0.7542,  0.2315],
+        [-0.7562,  0.1533],
+        [-0.8154,  0.1733],
+        [-0.3937,  0.6929],
+        [ 0.4422, -0.8967]]), tensor([1., 1., 1., 1., 0.]))
+```
+
 - `torch.from_numpy` mengubah array NumPy menjadi tensor.
 - `.type(torch.float)` mengubahnya ke `float32`. `torch.float` adalah alias untuk `float32`.
 
@@ -69,7 +81,7 @@ type(X), X.dtype, y.dtype
 ```
 
 ```text title="Output"
-(torch.Tensor, torch.float32, torch.float32)
+(<class 'torch.Tensor'>, torch.float32, torch.float32)
 ```
 
 ## Training dan test set
@@ -101,6 +113,49 @@ Hal yang perlu diperhatikan:
   Dengan `random_state` yang sama, hasil split-mu sama persis dengan yang di sini.
 
 Data sudah disiapkan, diubah menjadi tensor, dan dibagi. Sekarang saatnya membangun model.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+from sklearn.datasets import make_circles
+
+# Buat 1000 sampel
+n_samples = 1000
+
+X, y = make_circles(n_samples,
+                    noise=0.03,
+                    random_state=42)
+
+len(X), len(y)
+
+X.shape, y.shape
+
+X_sample = X[0]
+y_sample = y[0]
+
+print(f"Values for one sample of X: {X_sample} and the same for y: {y_sample}")
+print(f"Shapes for one sample of X: {X_sample.shape} and the same for y: {y_sample.shape}")
+
+import torch
+
+X = torch.from_numpy(X).type(torch.float)
+y = torch.from_numpy(y).type(torch.float)
+
+X[:5], y[:5]
+
+type(X), X.dtype, y.dtype
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X,
+                                                    y,
+                                                    test_size=0.2,
+                                                    random_state=42)
+
+len(X_train), len(X_test), len(y_train), len(y_test)
+```
 
 ## Ringkasan
 

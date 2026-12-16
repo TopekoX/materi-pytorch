@@ -36,6 +36,40 @@ Kamu mungkin sudah bertemu klasifikasi berbasis machine learning setiap hari.
 Perbedaan multiclass dan multi-label mudah tertukar. Multiclass punya banyak kelas tetapi **satu label per sampel**,
 sedangkan multi-label bisa memberi **beberapa label** pada satu sampel.
 
+### Multiclass vs multi-label
+
+**Multiclass: pilih satu.** Kamu membuat aplikasi penebak makanan dengan tiga kelas: pizza, steak, dan sushi. Satu foto
+hanya boleh mendapat satu jawaban.
+
+| Foto | pizza | steak | sushi | Jawaban |
+| --- | --- | --- | --- | --- |
+| Foto 1 | **1** | 0 | 0 | pizza |
+| Foto 2 | 0 | 0 | **1** | sushi |
+| Foto 3 | 0 | **1** | 0 | steak |
+
+Di setiap baris **selalu ada tepat satu angka 1**. Angka 1 berarti "ya", angka 0 berarti "tidak".
+
+**Multi-label: centang semua yang cocok.** Kamu membuat aplikasi galeri foto yang memberi tag otomatis, dengan pilihan
+tag: pantai, orang, dan anjing. Satu foto boleh mendapat beberapa tag sekaligus.
+
+| Foto | pantai | orang | anjing | Jawaban |
+| --- | --- | --- | --- | --- |
+| Anak bermain dengan anjing di pantai | **1** | **1** | **1** | pantai, orang, anjing |
+| Orang berjalan di pantai | **1** | **1** | 0 | pantai, orang |
+| Anjing tidur di sofa | 0 | 0 | **1** | anjing |
+| Semangkuk sup di meja | 0 | 0 | 0 | tidak ada tag |
+
+Di setiap baris angka 1 bisa berjumlah **nol, satu, atau lebih**.
+
+Cara cepat membedakannya, tanyakan: "Bisakah satu sampel punya dua jawaban yang benar sekaligus?"
+
+- **Tidak**, berarti multiclass. Contoh lain: mengenali satu angka tulisan tangan (0 sampai 9). Satu gambar angka tidak
+  mungkin bernilai 3 sekaligus 8.
+- **Ya**, berarti multi-label. Contoh lain: menentukan genre film. Satu film bisa bergenre aksi sekaligus komedi.
+
+Perhatikan bahwa jumlah pilihannya sama-sama tiga pada kedua tabel di atas. Yang membedakan bukan banyaknya kelas,
+melainkan **berapa label yang boleh dimiliki satu sampel**.
+
 Contoh biner lain: model dilatih dengan 10.000 foto anjing dan 10.000 foto kucing, lalu diberi foto acak dan ditanya
 anjing atau kucing. Jika kemudian foto ayam ditambahkan, masalahnya menjadi multiclass karena ada lebih dari dua pilihan.
 

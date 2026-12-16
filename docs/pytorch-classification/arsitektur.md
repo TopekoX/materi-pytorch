@@ -21,6 +21,11 @@ Sub-bab ini hanya gambaran. Hampir semua istilah di bawah dijelaskan lagi saat m
 | **Loss function** | Binary cross entropy (`torch.nn.BCELoss`) | Cross entropy (`torch.nn.CrossEntropyLoss`) |
 | **Optimizer** | SGD (`torch.optim.SGD`) atau Adam (`torch.optim.Adam`) | Sama |
 
+Gambar di bawah menunjukkan komponen tersebut. Perhatikan bahwa bagian input dan hidden layer sama, sedangkan yang
+berbeda adalah output layer, fungsi aktivasi output, dan loss function. Jumlah layer dan neuron di gambar hanya contoh.
+
+![Arsitektur neural network untuk klasifikasi biner dan multiclass: input layer, dua hidden layer dengan ReLU, lalu output layer dengan sigmoid atau softmax](../assets/images/classification-architecture.svg)
+
 ## Penjelasan
 
 **Input layer shape.** Ditentukan oleh `in_features`, sama dengan jumlah fitur. Misal untuk memprediksi apakah seseorang
@@ -50,6 +55,66 @@ entropy, dan untuk multiclass dipakai cross entropy.
 **Optimizer.** SGD (*stochastic gradient descent*) sudah pernah kita pakai. Pilihan umum lain adalah Adam. Paket
 `torch.optim` punya lebih banyak pilihan.
 
+## Contoh kasus
+
+Dua kasus berikut menunjukkan cara mengisi komponen arsitektur di atas. Jumlah hidden layer dan neuronnya hanya contoh.
+
+### Kasus biner: penyakit jantung
+
+**Pertanyaan:** apakah seseorang mengidap penyakit jantung (ya atau tidak)?
+
+| Komponen | Isi | Alasan |
+| --- | --- | --- |
+| `in_features` | 5 | Usia, jenis kelamin, tinggi, berat, status merokok |
+| Hidden layer | 1 layer, 8 neuron, ReLU | Hyperparameter, boleh diubah |
+| `out_features` | 1 | Cukup satu nilai untuk "ya atau tidak" |
+| Output activation | Sigmoid | Mengubah nilai menjadi angka antara 0 dan 1 |
+| Loss function | `nn.BCELoss` | Binary cross entropy |
+
+```python
+from torch import nn
+
+model_jantung = nn.Sequential(
+    nn.Linear(in_features=5, out_features=8),  # input layer -> hidden layer
+    nn.ReLU(),                                 # aktivasi non-linear
+    nn.Linear(in_features=8, out_features=1),  # hidden layer -> output layer
+    nn.Sigmoid()                               # hasil antara 0 dan 1
+)
+
+loss_fn = nn.BCELoss()
+```
+
+Misalnya model mengeluarkan `0.83`. Dengan batas 0.5, nilai itu dibaca sebagai "ya" (mengidap penyakit jantung).
+
+### Kasus multiclass: jenis buah
+
+**Pertanyaan:** buah ini apel, jeruk, atau pisang?
+
+| Komponen | Isi | Alasan |
+| --- | --- | --- |
+| `in_features` | 3 | Berat, panjang, tingkat warna merah |
+| Hidden layer | 1 layer, 8 neuron, ReLU | Hyperparameter, boleh diubah |
+| `out_features` | 3 | Satu neuron untuk setiap kelas |
+| Output activation | Softmax | Probabilitas ketiga kelas berjumlah 1 |
+| Loss function | `nn.CrossEntropyLoss` | Cross entropy |
+
+```python
+model_buah = nn.Sequential(
+    nn.Linear(in_features=3, out_features=8),
+    nn.ReLU(),
+    nn.Linear(in_features=8, out_features=3)  # 3 kelas, 3 output
+)
+
+loss_fn = nn.CrossEntropyLoss()
+```
+
+Misalnya setelah softmax hasilnya `[0.10, 0.15, 0.75]` dengan urutan apel, jeruk, pisang. Nilai terbesar ada pada
+posisi ketiga, jadi jawabannya pisang.
+
+!!! note "Mengapa tidak ada `nn.Softmax` di dalam model?"
+    `nn.CrossEntropyLoss` menerima nilai mentah dari output layer (disebut *logit*) dan sudah menghitung softmax di
+    dalamnya. Softmax baru kita panggil sendiri (`torch.softmax`) saat ingin membaca hasil prediksi.
+
 ## Contoh susunan
 
 Jaringan pada contoh di materi ini disusun dari layer berurutan, misalnya `nn.Linear`, `nn.ReLU`, lalu `nn.Linear`.
@@ -60,6 +125,31 @@ Untuk contoh Food Vision, input bisa berupa foto sushi, steak, atau pizza, dan o
 prediksi per kelas.
 
 Sekarang cukup teorinya. Saatnya menulis kode.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+from torch import nn
+
+model_jantung = nn.Sequential(
+    nn.Linear(in_features=5, out_features=8),  # input layer -> hidden layer
+    nn.ReLU(),                                 # aktivasi non-linear
+    nn.Linear(in_features=8, out_features=1),  # hidden layer -> output layer
+    nn.Sigmoid()                               # hasil antara 0 dan 1
+)
+
+loss_fn = nn.BCELoss()
+
+model_buah = nn.Sequential(
+    nn.Linear(in_features=3, out_features=8),
+    nn.ReLU(),
+    nn.Linear(in_features=8, out_features=3)  # 3 kelas, 3 output
+)
+
+loss_fn = nn.CrossEntropyLoss()
+```
 
 ## Ringkasan
 
