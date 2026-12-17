@@ -1555,6 +1555,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Rumus regresi linear">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#untuk-apa-kodenya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Untuk apa kodenya?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kodenya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kodenya
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#membaca-kodenya-pelan-pelan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Membaca kodenya pelan-pelan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11349,6 +11388,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Rumus regresi linear">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#untuk-apa-kodenya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Untuk apa kodenya?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kodenya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kodenya
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#membaca-kodenya-pelan-pelan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Membaca kodenya pelan-pelan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11457,62 +11535,169 @@ gambar, video, audio seperti lagu atau podcast, bahkan DNA, dan tentu saja teks.
 (juga disebut pola, fitur, atau <em>weights</em>) dari encoding itu, dan hasilnya diubah menjadi sesuatu yang
 bisa dipahami manusia, misalnya apakah gambar ini ramen atau spaghetti.</p>
 <h2 id="rumus-regresi-linear">Rumus regresi linear<a class="headerlink" href="#rumus-regresi-linear" title="Permanent link">&para;</a></h2>
-<p>Untuk mencontohkannya, kita buat data dengan rumus <strong>regresi linear</strong>:</p>
+<p>Bayangkan tarif ojek. Ada <strong>biaya awal</strong> Rp3.000, lalu setiap kilometer bertambah Rp7.000:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ongkos = 7000 * jarak + 3000
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Jarak</th>
+<th>Ongkos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 km</td>
+<td>Rp3.000</td>
+</tr>
+<tr>
+<td>1 km</td>
+<td>Rp10.000</td>
+</tr>
+<tr>
+<td>2 km</td>
+<td>Rp17.000</td>
+</tr>
+</tbody>
+</table>
+<p>Kalau digambar, titik-titik ini membentuk <strong>garis lurus</strong>. Rumus garis lurus seperti inilah yang disebut
+<strong>regresi linear</strong>:</p>
 <div class="arithmatex">\[
 y = a + bx
 \]</div>
-<p>Di sini <span class="arithmatex">\(x\)</span> adalah variabel penjelas dan <span class="arithmatex">\(y\)</span> variabel yang dijelaskan. <span class="arithmatex">\(b\)</span> adalah kemiringan garis
-(<em>slope</em> atau gradien), sedangkan <span class="arithmatex">\(a\)</span> adalah <em>intercept</em>, yaitu nilai <span class="arithmatex">\(y\)</span> saat <span class="arithmatex">\(x = 0\)</span>.</p>
-<p>Nilai-nilai yang menentukan garis ini disebut <strong>parameter</strong>. Dalam machine learning, parameter adalah sesuatu
-yang dipelajari oleh model. Di contoh ini kita sengaja membuat data dari parameter yang <strong>sudah diketahui</strong>,
-lalu nanti meminta model menebak parameter itu hanya dengan melihat data.</p>
-<p>Kita pakai nama <code>weight</code> untuk <span class="arithmatex">\(b\)</span> dan <code>bias</code> untuk <span class="arithmatex">\(a\)</span>. Kedua istilah ini sangat umum di neural network.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Parameter yang diketahui</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">weight</span> <span class="o">=</span> <span class="mf">0.7</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">bias</span> <span class="o">=</span> <span class="mf">0.3</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Buat data</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">end</span> <span class="o">=</span> <span class="mi">1</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">step</span> <span class="o">=</span> <span class="mf">0.02</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">y</span> <span class="o">=</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">X</span> <span class="o">+</span> <span class="n">bias</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">X</span><span class="p">[:</span><span class="mi">10</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="mi">10</span><span class="p">]</span>
-</span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>(tensor([[0.0000],
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>         [0.0200],
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>         [0.0400],
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>         [0.0600],
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>         [0.0800],
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>         [0.1000],
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>         [0.1200],
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>         [0.1400],
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>         [0.1600],
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>         [0.1800]]),
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a> tensor([[0.3000],
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>         [0.3140],
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>         [0.3280],
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>         [0.3420],
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>         [0.3560],
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>         [0.3700],
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>         [0.3840],
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>         [0.3980],
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>         [0.4120],
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>         [0.4260]]))
-</span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-</span></code></pre></div>
-<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>(50, 50)
-</span></code></pre></div>
-<p>Beberapa catatan tentang kode di atas:</p>
+<table>
+<thead>
+<tr>
+<th>Huruf</th>
+<th>Di contoh ojek</th>
+<th>Nama di kode</th>
+<th>Nilai di kode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x\)</span></td>
+<td>jarak (yang kita masukkan)</td>
+<td><code>X</code></td>
+<td>0 sampai 0.98</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y\)</span></td>
+<td>ongkos (hasilnya)</td>
+<td><code>y</code></td>
+<td>dihitung dari <code>X</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b\)</span></td>
+<td>tambahan per kilometer</td>
+<td><code>weight</code></td>
+<td>0.7</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a\)</span></td>
+<td>biaya awal</td>
+<td><code>bias</code></td>
+<td>0.3</td>
+</tr>
+</tbody>
+</table>
+<p><code>weight</code> dan <code>bias</code> disebut <strong>parameter</strong>, yaitu angka yang menentukan bentuk garisnya.</p>
+<h3 id="untuk-apa-kodenya">Untuk apa kodenya?<a class="headerlink" href="#untuk-apa-kodenya" title="Permanent link">&para;</a></h3>
+<p>Untuk membuat <strong>soal latihan</strong> bagi model, lengkap dengan kunci jawabannya.</p>
 <ul>
-<li><code>X</code> ditulis dengan huruf kapital karena di machine learning ia biasanya matriks atau tensor.
-  Seperti di bab sebelumnya, huruf kapital untuk matriks atau tensor dan huruf kecil untuk vektor.</li>
-<li><code>unsqueeze(dim=1)</code> menambahkan satu dimensi, sehingga bentuk <code>X</code> menjadi <code>[50, 1]</code>. Dimensi ekstra ini
-  diperlukan nanti saat membangun model. Tanpa <code>unsqueeze</code>, tidak ada kurung siku tambahan.</li>
-<li>Ada 50 nilai <code>X</code> dan 50 nilai <code>y</code>, satu <code>X</code> berpasangan dengan satu <code>y</code>.</li>
+<li>Kita tahu rahasianya: <code>weight = 0.7</code> dan <code>bias = 0.3</code>.</li>
+<li>Model nanti hanya melihat daftar <code>X</code> dan <code>y</code>.</li>
+<li>Tugas model adalah <strong>menebak</strong> angka rahasia tadi.</li>
 </ul>
+<p>Sama seperti orang yang melihat daftar jarak dan ongkos, lalu menebak berapa biaya awal dan tarif per kilometernya.</p>
+<h3 id="kodenya">Kodenya<a class="headerlink" href="#kodenya" title="Permanent link">&para;</a></h3>
+<p>Pastikan <code>torch</code> sudah diimpor (<code>import torch</code>) sebelum menjalankan kode berikut.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Angka rahasia yang nanti ditebak model</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">weight</span> <span class="o">=</span> <span class="mf">0.7</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">bias</span> <span class="o">=</span> <span class="mf">0.3</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="c1"># Buat daftar input: dari 0 sampai sebelum 1, loncat 0.02</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">end</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">step</span> <span class="o">=</span> <span class="mf">0.02</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># Hitung jawabannya</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">y</span> <span class="o">=</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">X</span> <span class="o">+</span> <span class="n">bias</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="c1"># Lihat 10 data pertama</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">X</span><span class="p">[:</span><span class="mi">10</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="mi">10</span><span class="p">]</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>(tensor([[0.0000],
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>         [0.0200],
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>         [0.0400],
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>         [0.0600],
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>         [0.0800],
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>         [0.1000],
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>         [0.1200],
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>         [0.1400],
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>         [0.1600],
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>         [0.1800]]),
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a> tensor([[0.3000],
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>         [0.3140],
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>         [0.3280],
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>         [0.3420],
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>         [0.3560],
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>         [0.3700],
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>         [0.3840],
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>         [0.3980],
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>         [0.4120],
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>         [0.4260]]))
+</span></code></pre></div>
+<h3 id="membaca-kodenya-pelan-pelan">Membaca kodenya pelan-pelan<a class="headerlink" href="#membaca-kodenya-pelan-pelan" title="Permanent link">&para;</a></h3>
+<p><strong>1. Membuat input <code>X</code></strong></p>
+<p><code>torch.arange(0, 1, 0.02)</code> artinya: mulai dari 0, tambah 0.02 terus, berhenti <strong>sebelum</strong> 1.
+Hasilnya 50 angka: <code>0.00, 0.02, 0.04, ... 0.98</code>.</p>
+<p><strong>2. Merapikan bentuknya dengan <code>unsqueeze</code></strong></p>
+<p><code>unsqueeze(dim=1)</code> membungkus setiap angka dengan kurung sendiri. Angkanya tidak berubah, hanya susunannya:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Sebelum: [0.00, 0.02, 0.04]          bentuk [3]
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Sesudah: [[0.00], [0.02], [0.04]]    bentuk [3, 1]
+</span></code></pre></div>
+<p>Data asli kita berisi 50 angka, jadi bentuknya berubah dari <code>[50]</code> menjadi <code>[50, 1]</code>: 50 baris, 1 kolom.
+Model yang kita buat nanti memerlukan susunan seperti ini.</p>
+<p><strong>3. Menghitung jawaban <code>y</code></strong></p>
+<p><code>y = weight * X + bias</code> berarti setiap angka di <code>X</code> dikali 0.7 lalu ditambah 0.3. PyTorch menghitung
+semuanya sekaligus:</p>
+<table>
+<thead>
+<tr>
+<th><code>X</code></th>
+<th>Hitungan</th>
+<th><code>y</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00</td>
+<td>0.7 × 0.00 + 0.3</td>
+<td>0.300</td>
+</tr>
+<tr>
+<td>0.02</td>
+<td>0.7 × 0.02 + 0.3</td>
+<td>0.314</td>
+</tr>
+<tr>
+<td>0.04</td>
+<td>0.7 × 0.04 + 0.3</td>
+<td>0.328</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4. Memeriksa hasil</strong></p>
+<ul>
+<li><code>X[:10]</code> artinya ambil 10 data pertama. Begitu juga <code>y[:10]</code>.</li>
+<li><code>len(X), len(y)</code> menghitung jumlah datanya:</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><span class="filename">Output</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>(50, 50)
+</span></code></pre></div>
 <h2 id="inti-permainannya">Inti permainannya<a class="headerlink" href="#inti-permainannya" title="Permanent link">&para;</a></h2>
 <p><code>X</code> adalah input dan <code>y</code> adalah output ideal. Di dunia nyata kita jarang tahu hubungan di antara keduanya.
 Itulah tujuan machine learning: mempelajari representasi input dan bagaimana ia terpetakan ke output.

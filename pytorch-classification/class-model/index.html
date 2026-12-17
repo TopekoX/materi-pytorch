@@ -2500,6 +2500,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Memilih in_features dan out_features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mengapa-out_features-layer-1-sama-dengan-in_features-layer-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa out_features layer 1 sama dengan in_features layer 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11371,6 +11388,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Memilih in_features dan out_features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mengapa-out_features-layer-1-sama-dengan-in_features-layer-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa out_features layer 1 sama dengan in_features layer 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -11536,6 +11570,18 @@ di bab ini.</p>
   <em>shape mismatch error</em>.</li>
 <li><code>out_features=1</code> pada layer kedua (output layer): menghasilkan satu angka, bentuknya sama dengan <code>y</code>.</li>
 </ul>
+<h3 id="mengapa-out_features-layer-1-sama-dengan-in_features-layer-2">Mengapa <code>out_features</code> layer 1 sama dengan <code>in_features</code> layer 2<a class="headerlink" href="#mengapa-out_features-layer-1-sama-dengan-in_features-layer-2" title="Permanent link">&para;</a></h3>
+<p>Alasannya sederhana: keluaran <code>layer_1</code> langsung menjadi masukan <code>layer_2</code>.</p>
+<p><img alt="Keluaran layer_1 berbentuk [N, 5] menjadi masukan layer_2 yang harus menerima 5 fitur; jika in_features diubah menjadi 3 terjadi shape mismatch error" src="../../assets/images/class-model-features.svg" /></p>
+<ul>
+<li><code>layer_1</code> menerima <code>[N, 2]</code> dan menghasilkan <code>[N, 5]</code>, dengan <code>N</code> jumlah sampel.</li>
+<li>Tensor <code>[N, 5]</code> itu menjadi input <code>layer_2</code>, sehingga <code>layer_2</code> harus menerima lima fitur: <code>in_features=5</code>.</li>
+<li>Secara teknis, bobot <code>nn.Linear</code> berbentuk <code>[out_features, in_features]</code>. Perkalian matriks hanya bisa dilakukan jika
+  dimensi dalamnya cocok. Jika <code>in_features</code> diubah menjadi 3, PyTorch menolaknya dengan <em>shape mismatch error</em>.</li>
+</ul>
+<p>Jadi yang terikat hanya <strong>sambungan antar layer</strong>. Angka lima di tengah (jumlah <em>hidden unit</em>) bebas dipilih, asalkan
+dipakai konsisten di kedua sisi. Dua ujungnya ditentukan oleh data: <code>in_features=2</code> mengikuti jumlah fitur input, dan
+<code>out_features=1</code> mengikuti bentuk target <code>y</code>.</p>
 <p>Setiap <code>nn.Linear</code> menerapkan transformasi linear pada input, dengan rumus yang sama dengan yang kita temui di bab
 sebelumnya.</p>
 <h2 id="forward">Forward<a class="headerlink" href="#forward" title="Permanent link">&para;</a></h2>

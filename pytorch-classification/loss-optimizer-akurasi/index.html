@@ -2593,6 +2593,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tiga-komponen-sebelum-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tiga komponen sebelum training
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#memilih-loss-function" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11358,6 +11369,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tiga-komponen-sebelum-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tiga komponen sebelum training
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#memilih-loss-function" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11503,6 +11525,45 @@
 </ul>
 <p>Model sudah dibangun, sekarang kita memilih loss function dan optimizer. Ingat: loss function mengukur seberapa
 salah prediksi model.</p>
+<h2 id="tiga-komponen-sebelum-training">Tiga komponen sebelum training<a class="headerlink" href="#tiga-komponen-sebelum-training" title="Permanent link">&para;</a></h2>
+<p>Bayangkan kamu belajar untuk ujian. Kamu mengerjakan soal latihan, memeriksa jawabanmu, lalu memperbaiki cara belajarmu.
+Training model berjalan dengan cara yang sama, dan ada tiga alat yang kita siapkan:</p>
+<table>
+<thead>
+<tr>
+<th>Alat</th>
+<th>Seperti apa</th>
+<th>Tugasnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Loss function</strong></td>
+<td>Pemeriksa jawaban</td>
+<td>Menghitung seberapa salah tebakan model. Makin salah, makin besar angkanya</td>
+</tr>
+<tr>
+<td><strong>Optimizer</strong></td>
+<td>Pelajaran perbaikan</td>
+<td>Mengubah isi model sedikit demi sedikit supaya tebakan berikutnya lebih baik</td>
+</tr>
+<tr>
+<td><strong>Akurasi</strong></td>
+<td>Nilai akhir</td>
+<td>Menunjukkan berapa persen tebakan yang benar</td>
+</tr>
+</tbody>
+</table>
+<p>Cara kerjanya:</p>
+<ol>
+<li>Model menebak.</li>
+<li><strong>Loss function</strong> menghitung seberapa salah tebakan itu. Angka ini yang ingin kita buat sekecil mungkin.</li>
+<li><strong>Optimizer</strong> memperbaiki model berdasarkan angka tersebut.</li>
+<li>Ulangi. Dengan begitu tebakan model makin lama makin baik.</li>
+</ol>
+<p><strong>Akurasi</strong> tidak ikut memperbaiki model. Ia hanya angka yang mudah dibaca, misalnya "benar 90 dari 100 tebakan berarti 90%",
+supaya kita tahu model sudah cukup baik atau belum.</p>
+<p>Bagian-bagian berikut membahas pilihan untuk masing-masing alat.</p>
 <h2 id="memilih-loss-function">Memilih loss function<a class="headerlink" href="#memilih-loss-function" title="Permanent link">&para;</a></h2>
 <p><code>nn.L1Loss</code> (mean absolute error) yang kita pakai untuk regresi <strong>tidak cocok</strong> untuk klasifikasi. Pilihan bergantung
 pada masalahnya:</p>
