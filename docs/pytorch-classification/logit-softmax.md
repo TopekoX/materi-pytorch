@@ -8,6 +8,10 @@
 
 ![Dari logit ke label](../assets/images/logits-to-labels.svg)
 
+!!! info "Tentang output"
+    Output di halaman ini berasal dari menjalankan "Kode lengkap" di bagian bawah, memakai GPU dan PyTorch 2.15.
+    Angka acak (bobot, logit, loss, akurasi) bisa sedikit berbeda di lingkunganmu.
+
 ## Forward pass awal
 
 Mari lewatkan data uji ke model:
@@ -18,6 +22,19 @@ with torch.inference_mode():
     y_logits = model_4(X_blob_test.to(device))
 
 y_logits[:10]
+```
+
+```text title="Output"
+tensor([[-1.2549, -0.8112, -1.4795, -0.5696],
+        [ 1.7168, -1.2270,  1.7367,  2.1010],
+        [ 2.2400,  0.7714,  2.6020,  1.0107],
+        [-0.7993, -0.3723, -0.9138, -0.5388],
+        [-0.4332, -1.6117, -0.6891,  0.6852],
+        [ 2.0878, -1.3728,  2.1248,  2.5052],
+        [ 1.8310,  0.8851,  2.1674,  0.6006],
+        [ 0.1412, -1.4742, -0.0360,  1.0373],
+        [ 2.9426,  0.7047,  3.3670,  1.6184],
+        [-0.0645, -1.5006, -0.2666,  0.8940]], device='cuda:0')
 ```
 
 Jika data tidak dipindah dengan `.to(device)`, muncul error:
@@ -50,6 +67,19 @@ print(y_logits[:5])
 print(y_pred_probs[:5])
 ```
 
+```text title="Output"
+tensor([[-1.2549, -0.8112, -1.4795, -0.5696],
+        [ 1.7168, -1.2270,  1.7367,  2.1010],
+        [ 2.2400,  0.7714,  2.6020,  1.0107],
+        [-0.7993, -0.3723, -0.9138, -0.5388],
+        [-0.4332, -1.6117, -0.6891,  0.6852]], device='cuda:0')
+tensor([[0.1872, 0.2918, 0.1495, 0.3715],
+        [0.2824, 0.0149, 0.2881, 0.4147],
+        [0.3380, 0.0778, 0.4854, 0.0989],
+        [0.2118, 0.3246, 0.1889, 0.2748],
+        [0.1945, 0.0598, 0.1506, 0.5951]], device='cuda:0')
+```
+
 `dim=1` berarti softmax dihitung sepanjang dimensi kedua (di antara keempat kelas pada tiap sampel).
 
 Beberapa hal yang bisa diamati pada `y_pred_probs`:
@@ -73,6 +103,18 @@ y_preds = torch.argmax(y_pred_probs, dim=1)
 y_preds
 ```
 
+```text title="Output"
+tensor([3, 3, 2, 1, 3, 3, 2, 3, 2, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 2,
+        2, 2, 3, 3, 3, 3, 3, 1, 1, 2, 1, 2, 1, 3, 3, 2, 3, 3, 3, 2, 3, 3, 3, 3,
+        3, 3, 1, 3, 3, 1, 3, 2, 3, 1, 3, 2, 2, 3, 3, 2, 2, 3, 3, 3, 3, 3, 3, 3,
+        3, 3, 2, 3, 3, 3, 3, 1, 3, 2, 3, 2, 3, 3, 2, 3, 3, 2, 3, 3, 1, 3, 3, 3,
+        1, 3, 3, 2, 3, 3, 3, 3, 2, 3, 1, 3, 3, 2, 1, 1, 3, 2, 2, 3, 3, 3, 1, 2,
+        2, 3, 3, 1, 2, 3, 3, 3, 2, 3, 3, 2, 3, 2, 3, 3, 3, 3, 3, 1, 1, 3, 2, 2,
+        2, 2, 3, 3, 3, 2, 2, 1, 3, 2, 3, 3, 3, 3, 2, 3, 2, 3, 3, 2, 3, 3, 2, 3,
+        2, 2, 2, 3, 3, 1, 1, 1, 1, 1, 3, 1, 3, 2, 2, 3, 2, 2, 3, 3, 2, 2, 3, 3,
+        1, 3, 2, 3, 3, 1, 2, 3], device='cuda:0')
+```
+
 `y_preds` kini berformat sama dengan `y_blob_test`. Banyak yang masih salah, karena model belum dilatih dan prediksinya
 masih berasal dari angka acak. Setelah training, prediksi akan makin mendekati label sebenarnya.
 
@@ -81,6 +123,96 @@ masih berasal dari angka acak. Setelah training, prediksi akan makin mendekati l
 1. **Logit**: keluaran mentah model.
 2. **Probabilitas prediksi**: `torch.softmax(logit, dim=1)`.
 3. **Label prediksi**: `torch.argmax(probabilitas, dim=1)`.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan. `torch.manual_seed(42)` ditambahkan
+sebelum model dibuat agar hasilnya bisa diulang.
+
+```python
+import torch
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.model_selection import train_test_split
+
+# Hyperparameter pembuatan data
+NUM_CLASSES = 4
+NUM_FEATURES = 2
+RANDOM_SEED = 42
+
+# 1. Buat data multiclass
+X_blob, y_blob = make_blobs(n_samples=1000,
+                            n_features=NUM_FEATURES,
+                            centers=NUM_CLASSES,
+                            cluster_std=1.5,  # sebaran gugus
+                            random_state=RANDOM_SEED)
+
+# 2. Ubah menjadi tensor
+X_blob = torch.from_numpy(X_blob).type(torch.float)
+y_blob = torch.from_numpy(y_blob).type(torch.LongTensor)
+
+# 3. Bagi menjadi data latih dan uji
+X_blob_train, X_blob_test, y_blob_train, y_blob_test = train_test_split(X_blob,
+                                                                        y_blob,
+                                                                        test_size=0.2,
+                                                                        random_state=RANDOM_SEED)
+
+# 4. Visualisasi
+plt.figure(figsize=(10, 7))
+plt.scatter(X_blob[:, 0], X_blob[:, 1], c=y_blob, cmap=plt.cm.RdYlBu);
+plt.show()
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
+from torch import nn
+
+class BlobModel(nn.Module):
+    def __init__(self, input_features, output_features, hidden_units=8):
+        """Menginisialisasi model klasifikasi multiclass.
+
+        Args:
+            input_features (int): Jumlah fitur input model.
+            output_features (int): Jumlah fitur output (jumlah kelas).
+            hidden_units (int): Jumlah hidden unit antar layer, bawaan 8.
+        """
+        super().__init__()
+        self.linear_layer_stack = nn.Sequential(
+            nn.Linear(in_features=input_features, out_features=hidden_units),
+            # nn.ReLU(),  # bisa disisipkan di antara layer (apakah data ini perlu?)
+            nn.Linear(in_features=hidden_units, out_features=hidden_units),
+            # nn.ReLU(),
+            nn.Linear(in_features=hidden_units, out_features=output_features)
+        )
+
+    def forward(self, x):
+        return self.linear_layer_stack(x)
+
+model_4 = BlobModel(input_features=2,
+                    output_features=4,
+                    hidden_units=8).to(device)
+model_4
+
+model_4.eval()
+with torch.inference_mode():
+    y_logits = model_4(X_blob_test.to(device))
+
+y_logits[:10]
+
+y_pred_probs = torch.softmax(y_logits, dim=1)
+
+print(y_logits[:5])
+print(y_pred_probs[:5])
+
+torch.max(y_pred_probs[0])      # nilai probabilitas terbesar sampel pertama
+torch.argmax(y_pred_probs[0])   # indeks kelas dengan nilai terbesar
+
+y_preds = torch.argmax(y_pred_probs, dim=1)
+y_preds
+```
 
 ## Ringkasan
 

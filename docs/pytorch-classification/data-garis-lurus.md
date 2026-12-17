@@ -73,6 +73,8 @@ plot_predictions(train_data=X_train_regression,
                  test_labels=y_test_regression);
 ```
 
+![Data latih dan uji pada garis lurus](../assets/images/output-data-garis-lurus-2.png)
+
 Hasilnya titik biru (latih) dan hijau (uji) pada garis lurus.
 
 ## Apakah `model_1` bisa dipakai?
@@ -80,6 +82,55 @@ Hasilnya titik biru (latih) dan hijau (uji) pada garis lurus.
 Pertanyaan untuk dipikirkan: apakah `model_1` cocok untuk data ini? Perhatikan bentuk input dan output. Data
 regresi hanya punya **satu fitur per sampel**, sedangkan `model_1` dibuat untuk dua fitur. Jawabannya dibahas di
 sub-bab berikutnya.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import matplotlib.pyplot as plt
+
+import torch
+
+import requests
+from pathlib import Path
+
+# Unduh helper functions jika belum ada
+if Path("helper_functions.py").is_file():
+    print("helper_functions.py already exists, skipping download")
+else:
+    print("Downloading helper_functions.py")
+    request = requests.get("https://raw.githubusercontent.com/mrdbourke/pytorch-deep-learning/main/helper_functions.py")
+    with open("helper_functions.py", "wb") as f:
+        f.write(request.content)
+
+from helper_functions import plot_predictions, plot_decision_boundary
+
+# Parameter yang diketahui
+weight = 0.7
+bias = 0.3
+start = 0
+end = 1
+step = 0.01
+
+# Buat data
+X_regression = torch.arange(start, end, step).unsqueeze(dim=1)
+y_regression = weight * X_regression + bias  # rumus regresi linear (tanpa epsilon)
+
+len(X_regression)
+
+train_split = int(0.8 * len(X_regression))
+X_train_regression, y_train_regression = X_regression[:train_split], y_regression[:train_split]
+X_test_regression, y_test_regression = X_regression[train_split:], y_regression[train_split:]
+
+len(X_train_regression), len(X_test_regression), len(y_train_regression), len(y_test_regression)
+
+plot_predictions(train_data=X_train_regression,
+                 train_labels=y_train_regression,
+                 test_data=X_test_regression,
+                 test_labels=y_test_regression);
+plt.show()
+```
 
 ## Ringkasan
 

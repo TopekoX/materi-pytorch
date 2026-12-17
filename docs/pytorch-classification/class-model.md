@@ -79,6 +79,10 @@ latih, `X_train` melewati layer pertama, lalu layer kedua, lalu keluar sebagai p
 next(model_0.parameters()).device
 ```
 
+```text title="Output"
+device(type='cuda', index=0)
+```
+
 Hasilnya `cuda:0` jika GPU aktif, dan `cpu` jika tidak. Parameter model berada di device target.
 
 Menulis model sebagai class juga membuatnya mudah dipindahkan ke file Python (misalnya `model.py`) lalu dipakai
@@ -87,6 +91,67 @@ ulang tanpa menulisnya kembali.
 !!! warning "Perhatikan `self`"
     Salah ketik seperti lupa `self.` saat memanggil layer di `forward` akan menimbulkan error. Periksa pesan error
     dan nama atributnya.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan. `torch.manual_seed(42)` ditambahkan
+sebelum model dibuat agar hasilnya bisa diulang.
+
+```python
+from sklearn.datasets import make_circles
+
+# Buat 1000 sampel
+n_samples = 1000
+
+X, y = make_circles(n_samples,
+                    noise=0.03,
+                    random_state=42)
+
+len(X), len(y)
+
+import torch
+
+X = torch.from_numpy(X).type(torch.float)
+y = torch.from_numpy(y).type(torch.float)
+
+X[:5], y[:5]
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X,
+                                                    y,
+                                                    test_size=0.2,
+                                                    random_state=42)
+
+len(X_train), len(X_test), len(y_train), len(y_test)
+
+import torch
+from torch import nn
+
+# Siapkan kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
+class CircleModelV0(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # 2. Dua layer nn.Linear yang bisa menangani bentuk data kita
+        self.layer_1 = nn.Linear(in_features=2, out_features=5)  # 2 fitur masuk, 5 fitur keluar
+        self.layer_2 = nn.Linear(in_features=5, out_features=1)  # 5 fitur masuk, 1 fitur keluar
+
+    # 3. Method forward yang mendefinisikan forward pass
+    def forward(self, x):
+        return self.layer_2(self.layer_1(x))  # x -> layer_1 -> layer_2 -> output
+
+# 4. Buat instance model dan pindahkan ke device target
+model_0 = CircleModelV0().to(device)
+model_0
+
+next(model_0.parameters()).device
+```
 
 ## Ringkasan
 

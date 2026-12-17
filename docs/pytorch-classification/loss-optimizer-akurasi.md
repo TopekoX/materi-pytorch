@@ -83,6 +83,69 @@ def accuracy_fn(y_true, y_pred):
 
 Ketiganya (loss function, optimizer, dan akurasi) akan dipakai bersama di training loop.
 
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan. `torch.manual_seed(42)` ditambahkan
+sebelum model dibuat agar hasilnya bisa diulang.
+
+```python
+from sklearn.datasets import make_circles
+
+# Buat 1000 sampel
+n_samples = 1000
+
+X, y = make_circles(n_samples,
+                    noise=0.03,
+                    random_state=42)
+
+len(X), len(y)
+
+import torch
+
+X = torch.from_numpy(X).type(torch.float)
+y = torch.from_numpy(y).type(torch.float)
+
+X[:5], y[:5]
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X,
+                                                    y,
+                                                    test_size=0.2,
+                                                    random_state=42)
+
+len(X_train), len(X_test), len(y_train), len(y_test)
+
+import torch
+from torch import nn
+
+# Siapkan kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
+model_0 = nn.Sequential(
+    nn.Linear(in_features=2, out_features=5),
+    nn.Linear(in_features=5, out_features=1)
+).to(device)
+
+model_0
+
+# Loss function
+loss_fn = nn.BCEWithLogitsLoss()  # sudah ada sigmoid di dalamnya
+
+# Optimizer
+optimizer = torch.optim.SGD(params=model_0.parameters(),
+                            lr=0.1)
+
+def accuracy_fn(y_true, y_pred):
+    correct = torch.eq(y_true, y_pred).sum().item()
+    acc = (correct / len(y_pred)) * 100
+    return acc
+```
+
 ## Ringkasan
 
 - Klasifikasi biner: `nn.BCEWithLogitsLoss` (sigmoid sudah menyatu, lebih stabil secara numerik). Multiclass: `nn.CrossEntropyLoss`.

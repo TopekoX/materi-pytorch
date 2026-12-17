@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Roboto, Arial, sans-serif" text-anchor="middle" fill="#1f2937">
+<rect width="900" height="640" fill="#ffffff"/>
+<text x="450" y="26" font-size="19" font-weight="700">Klasifikasi biner</text>
+<line x1="110" y1="113.0" x2="300" y2="85.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="113.0" x2="300" y2="125.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="113.0" x2="300" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="113.0" x2="300" y2="205.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="113.0" x2="300" y2="245.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="165.0" x2="300" y2="85.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="165.0" x2="300" y2="125.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="165.0" x2="300" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="165.0" x2="300" y2="205.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="165.0" x2="300" y2="245.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="217.0" x2="300" y2="85.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="217.0" x2="300" y2="125.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="217.0" x2="300" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="217.0" x2="300" y2="205.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="217.0" x2="300" y2="245.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="85.0" x2="480" y2="85.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="85.0" x2="480" y2="125.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="85.0" x2="480" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="85.0" x2="480" y2="205.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="85.0" x2="480" y2="245.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="125.0" x2="480" y2="85.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="125.0" x2="480" y2="125.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="125.0" x2="480" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="125.0" x2="480" y2="205.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="125.0" x2="480" y2="245.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="165.0" x2="480" y2="85.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="165.0" x2="480" y2="125.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="165.0" x2="480" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="165.0" x2="480" y2="205.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="165.0" x2="480" y2="245.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="205.0" x2="480" y2="85.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="205.0" x2="480" y2="125.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="205.0" x2="480" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="205.0" x2="480" y2="205.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="205.0" x2="480" y2="245.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="245.0" x2="480" y2="85.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="245.0" x2="480" y2="125.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="245.0" x2="480" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="245.0" x2="480" y2="205.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="245.0" x2="480" y2="245.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="85.0" x2="660" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="125.0" x2="660" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="165.0" x2="660" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="205.0" x2="660" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="245.0" x2="660" y2="165.0" stroke="#64748b" stroke-width="1.3"/>
+<circle cx="110" cy="113.0" r="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="110" cy="165.0" r="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="110" cy="217.0" r="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="300" cy="85.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="300" cy="125.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="300" cy="165.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="300" cy="205.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="300" cy="245.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="85.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="125.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="165.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="205.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="245.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="660" cy="165.0" r="15" fill="#dcfce7" stroke="#0b7a5c" stroke-width="2"/>
+<text x="110" y="62" font-size="15" font-weight="700">Input layer</text>
+<text x="300" y="62" font-size="15" font-weight="700">Hidden layer 1</text>
+<text x="480" y="62" font-size="15" font-weight="700">Hidden layer 2</text>
+<text x="660" y="62" font-size="15" font-weight="700">Output layer</text>
+<text x="110" y="285" font-size="14" >in_features = 3</text>
+<text x="300" y="285" font-size="14" >+ ReLU</text>
+<text x="480" y="285" font-size="14" >+ ReLU</text>
+<text x="660" y="285" font-size="14" >out_features = 1</text>
+<rect x="725" y="141" width="140" height="48" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="795" y="171" font-size="17" font-weight="700">Sigmoid</text>
+<path d="M682 165H712" stroke="#6b7280" stroke-width="2.5"/><path d="M722 165l-11 -6v12z" fill="#6b7280"/>
+<text x="795" y="217" font-size="13" >Loss function:</text>
+<text x="795" y="236" font-size="13" font-weight="700">Binary cross entropy</text>
+<line x1="40" y1="315" x2="860" y2="315" stroke="#d5dbe5" stroke-width="2"/>
+<text x="450" y="348" font-size="19" font-weight="700">Klasifikasi multiclass (3 kelas)</text>
+<line x1="110" y1="435.0" x2="300" y2="407.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="435.0" x2="300" y2="447.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="435.0" x2="300" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="435.0" x2="300" y2="527.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="435.0" x2="300" y2="567.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="487.0" x2="300" y2="407.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="487.0" x2="300" y2="447.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="487.0" x2="300" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="487.0" x2="300" y2="527.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="487.0" x2="300" y2="567.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="539.0" x2="300" y2="407.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="539.0" x2="300" y2="447.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="539.0" x2="300" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="539.0" x2="300" y2="527.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="110" y1="539.0" x2="300" y2="567.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="407.0" x2="480" y2="407.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="407.0" x2="480" y2="447.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="407.0" x2="480" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="407.0" x2="480" y2="527.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="407.0" x2="480" y2="567.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="447.0" x2="480" y2="407.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="447.0" x2="480" y2="447.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="447.0" x2="480" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="447.0" x2="480" y2="527.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="447.0" x2="480" y2="567.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="487.0" x2="480" y2="407.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="487.0" x2="480" y2="447.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="487.0" x2="480" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="487.0" x2="480" y2="527.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="487.0" x2="480" y2="567.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="527.0" x2="480" y2="407.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="527.0" x2="480" y2="447.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="527.0" x2="480" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="527.0" x2="480" y2="527.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="527.0" x2="480" y2="567.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="567.0" x2="480" y2="407.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="567.0" x2="480" y2="447.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="567.0" x2="480" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="567.0" x2="480" y2="527.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="300" y1="567.0" x2="480" y2="567.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="407.0" x2="660" y2="435.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="407.0" x2="660" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="407.0" x2="660" y2="539.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="447.0" x2="660" y2="435.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="447.0" x2="660" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="447.0" x2="660" y2="539.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="487.0" x2="660" y2="435.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="487.0" x2="660" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="487.0" x2="660" y2="539.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="527.0" x2="660" y2="435.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="527.0" x2="660" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="527.0" x2="660" y2="539.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="567.0" x2="660" y2="435.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="567.0" x2="660" y2="487.0" stroke="#64748b" stroke-width="1.3"/>
+<line x1="480" y1="567.0" x2="660" y2="539.0" stroke="#64748b" stroke-width="1.3"/>
+<circle cx="110" cy="435.0" r="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="110" cy="487.0" r="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="110" cy="539.0" r="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="300" cy="407.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="300" cy="447.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="300" cy="487.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="300" cy="527.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="300" cy="567.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="407.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="447.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="487.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="527.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="480" cy="567.0" r="15" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="660" cy="435.0" r="15" fill="#dcfce7" stroke="#0b7a5c" stroke-width="2"/>
+<circle cx="660" cy="487.0" r="15" fill="#dcfce7" stroke="#0b7a5c" stroke-width="2"/>
+<circle cx="660" cy="539.0" r="15" fill="#dcfce7" stroke="#0b7a5c" stroke-width="2"/>
+<text x="110" y="384" font-size="15" font-weight="700">Input layer</text>
+<text x="300" y="384" font-size="15" font-weight="700">Hidden layer 1</text>
+<text x="480" y="384" font-size="15" font-weight="700">Hidden layer 2</text>
+<text x="660" y="384" font-size="15" font-weight="700">Output layer</text>
+<text x="110" y="607" font-size="14" >in_features = 3</text>
+<text x="300" y="607" font-size="14" >+ ReLU</text>
+<text x="480" y="607" font-size="14" >+ ReLU</text>
+<text x="660" y="607" font-size="14" >out_features = 3</text>
+<rect x="725" y="463" width="140" height="48" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="795" y="493" font-size="17" font-weight="700">Softmax</text>
+<path d="M682 487H712" stroke="#6b7280" stroke-width="2.5"/><path d="M722 487l-11 -6v12z" fill="#6b7280"/>
+<text x="795" y="539" font-size="13" >Loss function:</text>
+<text x="795" y="558" font-size="13" font-weight="700">Cross entropy</text>
+</svg>

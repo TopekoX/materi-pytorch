@@ -28,6 +28,10 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 device
 ```
 
+```text title="Output"
+'cuda'
+```
+
 Jika tidak ada GPU, kode otomatis memakai CPU. Jika ada akselerator, komputasi berpotensi lebih cepat. Nanti `device`
 ini dipakai untuk memindahkan model dan data ke perangkat target. Dengan begitu, siapa pun yang menjalankan kodemu (atau kamu
 sendiri di lain waktu) dapat memakainya di perangkat apa pun.
@@ -45,6 +49,19 @@ menjalankan sel `device`, variabel seperti `X_train` belum ada karena runtime ba
     Karena belum ada komputasi besar, hanya butuh waktu singkat.
 
 Setelah itu `device` seharusnya bernilai `cuda`, dan `X_train` sudah terdefinisi lagi.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+from torch import nn
+
+# Siapkan kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+```
 
 ## Ringkasan
 

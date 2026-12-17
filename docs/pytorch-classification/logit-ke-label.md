@@ -11,6 +11,10 @@ yang bisa dibandingkan dengan label sebenarnya.
 
 ![Dari logit ke label](../assets/images/logits-to-labels.svg)
 
+!!! info "Tentang output"
+    Output di halaman ini berasal dari menjalankan "Kode lengkap" di bagian bawah, memakai GPU dan PyTorch 2.15.
+    Angka acak (bobot, logit, loss, akurasi) bisa sedikit berbeda di lingkunganmu.
+
 ## Tiga bentuk keluaran
 
 Untuk benar-benar mengevaluasi model, kita ingin membandingkan "apel dengan apel": prediksi harus punya format yang sama
@@ -37,6 +41,14 @@ with torch.inference_mode():
 y_logits
 ```
 
+```text title="Output"
+tensor([[-0.1269],
+        [-0.0967],
+        [-0.1908],
+        [-0.1089],
+        [-0.1667]], device='cuda:0')
+```
+
 Ini logit: keluaran mentah model tanpa fungsi aktivasi. Tensornya berada di device `cuda` jika GPU aktif.
 
 !!! note "Layer dan fungsi aktivasi"
@@ -49,6 +61,14 @@ Ini logit: keluaran mentah model tanpa fungsi aktivasi. Tensornya berada di devi
 ```python
 y_pred_probs = torch.sigmoid(y_logits)
 y_pred_probs
+```
+
+```text title="Output"
+tensor([[0.4683],
+        [0.4758],
+        [0.4524],
+        [0.4728],
+        [0.4584]], device='cuda:0')
 ```
 
 Sekarang nilainya sudah antara 0 dan 1. **Probabilitas prediksi** adalah seberapa yakin model bahwa sampel
@@ -76,6 +96,11 @@ print(torch.eq(y_preds.squeeze(), y_pred_labels.squeeze()))
 y_preds.squeeze()
 ```
 
+```text title="Output"
+tensor([True, True, True, True, True], device='cuda:0')
+tensor([0., 0., 0., 0., 0.], device='cuda:0')
+```
+
 `torch.round` tidak bisa langsung dipakai pada logit. Langkah sigmoid wajib dilakukan lebih dulu agar logit menjadi
 probabilitas. Hasilnya sama dengan yang dilakukan dalam satu langkah, dan `squeeze()` membuang dimensi tambahan.
 
@@ -87,6 +112,77 @@ nilai 0 atau 1.
 Loss function kita, `BCEWithLogitsLoss`, meminta **logit** sebagai input. Fungsi akurasi kita membandingkan
 **label** dengan label. Karena itu di training loop nanti kita perlu ketiganya: logit untuk loss, serta label
 (hasil dari logit lewat probabilitas) untuk akurasi.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan. `torch.manual_seed(42)` ditambahkan
+sebelum model dibuat agar hasilnya bisa diulang.
+
+```python
+from sklearn.datasets import make_circles
+
+# Buat 1000 sampel
+n_samples = 1000
+
+X, y = make_circles(n_samples,
+                    noise=0.03,
+                    random_state=42)
+
+len(X), len(y)
+
+import torch
+
+X = torch.from_numpy(X).type(torch.float)
+y = torch.from_numpy(y).type(torch.float)
+
+X[:5], y[:5]
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X,
+                                                    y,
+                                                    test_size=0.2,
+                                                    random_state=42)
+
+len(X_train), len(X_test), len(y_train), len(y_test)
+
+import torch
+from torch import nn
+
+# Siapkan kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
+model_0 = nn.Sequential(
+    nn.Linear(in_features=2, out_features=5),
+    nn.Linear(in_features=5, out_features=1)
+).to(device)
+
+model_0
+
+model_0.eval()
+with torch.inference_mode():
+    y_logits = model_0(X_test.to(device))[:5]
+
+y_logits
+
+y_pred_probs = torch.sigmoid(y_logits)
+y_pred_probs
+
+y_preds = torch.round(y_pred_probs)
+
+# Dalam satu langkah penuh
+y_pred_labels = torch.round(torch.sigmoid(model_0(X_test.to(device))[:5]))
+
+# Periksa kesamaan
+print(torch.eq(y_preds.squeeze(), y_pred_labels.squeeze()))
+
+# Buang dimensi tambahan
+y_preds.squeeze()
+```
 
 ## Ringkasan
 

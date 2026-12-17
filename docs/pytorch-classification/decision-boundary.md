@@ -60,6 +60,10 @@ else:
 from helper_functions import plot_predictions, plot_decision_boundary
 ```
 
+```text title="Output"
+helper_functions.py already exists, skipping download
+```
+
 - `Path(...).is_file()` memeriksa apakah file sudah ada agar tidak diunduh ulang.
 - URL harus berupa versi **raw** dari file di GitHub.
 - `open(..., "wb")` membuka file untuk ditulis (*write binary*) dan `f.write(request.content)` menuliskan isinya.
@@ -80,6 +84,8 @@ plt.title("Test")
 plot_decision_boundary(model_0, X_test, y_test)
 ```
 
+![Decision boundary model_0 berupa garis lurus](../assets/images/output-decision-boundary-2.png)
+
 `plt.subplot(1, 2, 1)` berarti 1 baris, 2 kolom, dan plot ini menempati kotak pertama. Plot berikutnya masuk ke
 kotak kedua. Docstring fungsi menunjukkan masukannya: model (`nn.Module`), `X`, dan `y` (tensor).
 
@@ -96,6 +102,150 @@ melengkungkannya, tetapi ada cara yang lebih mudah, yang dibahas nanti.
 
 Coba latih model selama 1000 epoch. Apakah hasilnya membaik? Jika tidak, pikirkan mengapa. Beberapa sub-bab berikutnya
 mencoba memperbaiki model.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan. `torch.manual_seed(42)` ditambahkan
+sebelum model dibuat agar hasilnya bisa diulang.
+
+```python
+from sklearn.datasets import make_circles
+
+# Buat 1000 sampel
+n_samples = 1000
+
+X, y = make_circles(n_samples,
+                    noise=0.03,
+                    random_state=42)
+
+len(X), len(y)
+
+import matplotlib.pyplot as plt
+
+import pandas as pd
+
+circles = pd.DataFrame({"X1": X[:, 0],
+                        "X2": X[:, 1],
+                        "label": y})
+circles.head(10)
+
+import torch
+
+X = torch.from_numpy(X).type(torch.float)
+y = torch.from_numpy(y).type(torch.float)
+
+X[:5], y[:5]
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X,
+                                                    y,
+                                                    test_size=0.2,
+                                                    random_state=42)
+
+len(X_train), len(X_test), len(y_train), len(y_test)
+
+import torch
+from torch import nn
+
+# Siapkan kode device agnostic
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
+model_0 = nn.Sequential(
+    nn.Linear(in_features=2, out_features=5),
+    nn.Linear(in_features=5, out_features=1)
+).to(device)
+
+model_0
+
+# Loss function
+loss_fn = nn.BCEWithLogitsLoss()  # sudah ada sigmoid di dalamnya
+
+# Optimizer
+optimizer = torch.optim.SGD(params=model_0.parameters(),
+                            lr=0.1)
+
+def accuracy_fn(y_true, y_pred):
+    correct = torch.eq(y_true, y_pred).sum().item()
+    acc = (correct / len(y_pred)) * 100
+    return acc
+
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
+epochs = 100
+
+# Pindahkan data ke device target
+X_train, y_train = X_train.to(device), y_train.to(device)
+X_test, y_test = X_test.to(device), y_test.to(device)
+
+for epoch in range(epochs):
+    ### Training
+    model_0.train()
+
+    # 1. Forward pass: logit -> probabilitas -> label
+    y_logits = model_0(X_train).squeeze()
+    y_pred = torch.round(torch.sigmoid(y_logits))
+
+    # 2. Hitung loss dan akurasi
+    loss = loss_fn(y_logits, y_train)   # BCEWithLogitsLoss meminta logit
+    acc = accuracy_fn(y_true=y_train,
+                      y_pred=y_pred)
+
+    # 3. Nolkan gradien optimizer
+    optimizer.zero_grad()
+
+    # 4. Backpropagation
+    loss.backward()
+
+    # 5. Langkah optimizer (gradient descent)
+    optimizer.step()
+
+    ### Testing
+    model_0.eval()
+    with torch.inference_mode():
+        # 1. Forward pass
+        test_logits = model_0(X_test).squeeze()
+        test_pred = torch.round(torch.sigmoid(test_logits))
+
+        # 2. Hitung test loss dan akurasi
+        test_loss = loss_fn(test_logits, y_test)
+        test_acc = accuracy_fn(y_true=y_test,
+                               y_pred=test_pred)
+
+    # Cetak setiap 10 epoch
+    if epoch % 10 == 0:
+        print(f"Epoch: {epoch} | Loss: {loss:.5f}, Acc: {acc:.2f}% | Test loss: {test_loss:.5f}, Test acc: {test_acc:.2f}%")
+
+circles.label.value_counts()
+
+import requests
+from pathlib import Path
+
+# Unduh helper functions jika belum ada
+if Path("helper_functions.py").is_file():
+    print("helper_functions.py already exists, skipping download")
+else:
+    print("Downloading helper_functions.py")
+    request = requests.get("https://raw.githubusercontent.com/mrdbourke/pytorch-deep-learning/main/helper_functions.py")
+    with open("helper_functions.py", "wb") as f:
+        f.write(request.content)
+
+from helper_functions import plot_predictions, plot_decision_boundary
+
+plt.figure(figsize=(12, 6))
+plt.subplot(1, 2, 1)
+plt.title("Train")
+plot_decision_boundary(model_0, X_train, y_train)
+plt.subplot(1, 2, 2)
+plt.title("Test")
+plot_decision_boundary(model_0, X_test, y_test)
+plt.show()
+```
 
 ## Ringkasan
 

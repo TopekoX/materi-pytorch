@@ -9,6 +9,8 @@
 Bayangkan aplikasi yang memahami makanan pada foto yang kita ambil, misalnya bernama *Food Vision*. Alurnya:
 input, algoritma machine learning, lalu output.
 
+![Alur klasifikasi gambar: foto diubah menjadi tensor angka, diproses neural network, menghasilkan probabilitas per kelas, lalu menjadi label](../assets/images/classification-input-output.svg)
+
 ## Input: representasi numerik
 
 Komputer dan algoritma machine learning menyukai angka. Foto harus diwakili secara numerik. Misalkan setiap foto

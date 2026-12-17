@@ -30,6 +30,8 @@ yang dibuat tidak error. Plot `A` adalah **garis lurus** (linear):
 plt.plot(A);
 ```
 
+![Grafik hasil plot](../assets/images/output-fungsi-aktivasi-1.png)
+
 ## ReLU
 
 `nn.ReLU` mengembalikan `max(0, x)`. Tiruannya:
@@ -40,6 +42,8 @@ def relu(x: torch.Tensor) -> torch.Tensor:
 
 plt.plot(relu(A));
 ```
+
+![Grafik hasil plot](../assets/images/output-fungsi-aktivasi-2.png)
 
 Hasil plotnya sama dengan `torch.relu(A)`: semua nilai negatif menjadi nol, nilai positif tetap.
 
@@ -55,6 +59,8 @@ plt.plot(torch.sigmoid(A))  # versi PyTorch
 plt.plot(sigmoid(A));       # versi kita
 ```
 
+![Grafik hasil plot](../assets/images/output-fungsi-aktivasi-3.png)
+
 Dua kurva itu berimpit: kita berhasil meniru `torch.sigmoid`.
 
 ## Kesimpulan
@@ -67,6 +73,35 @@ Yang dilakukan model saat belajar: menyesuaikan nilai-nilai parameter untuk menu
 menggabungkan layer linear dan fungsi non-linear. Prinsip ini sama pada dataset kecil maupun model sangat besar.
 
 Berikutnya: masalah **multiclass**.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan.
+
+```python
+import torch
+
+import matplotlib.pyplot as plt
+
+A = torch.arange(-10, 10, 1, dtype=torch.float32)
+A.dtype
+
+plt.plot(A);
+plt.show()
+
+def relu(x: torch.Tensor) -> torch.Tensor:
+    return torch.maximum(torch.tensor(0), x)  # input harus berupa tensor
+
+plt.plot(relu(A));
+plt.show()
+
+def sigmoid(x):
+    return 1 / (1 + torch.exp(-x))
+
+plt.plot(torch.sigmoid(A))  # versi PyTorch
+plt.plot(sigmoid(A));       # versi kita
+plt.show()
+```
 
 ## Ringkasan
 

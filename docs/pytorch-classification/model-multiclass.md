@@ -29,6 +29,10 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 device
 ```
 
+```text title="Output"
+'cuda'
+```
+
 Jika tidak punya GPU, tidak masalah: datasetnya kecil dan model tidak besar.
 
 ## Class model
@@ -88,6 +92,79 @@ Catatan:
 - ReLU sengaja dikomentari sebagai tantangan: bandingkan hasil model dengan dan tanpa non-linearitas.
 
 Bentuk model sudah cocok dengan data. Berikutnya loss function, optimizer, dan training loop.
+
+## Kode lengkap
+
+Semua kode yang dibutuhkan halaman ini, berurutan dan bisa langsung dijalankan. `torch.manual_seed(42)` ditambahkan
+sebelum model dibuat agar hasilnya bisa diulang.
+
+```python
+import torch
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.model_selection import train_test_split
+
+# Hyperparameter pembuatan data
+NUM_CLASSES = 4
+NUM_FEATURES = 2
+RANDOM_SEED = 42
+
+# 1. Buat data multiclass
+X_blob, y_blob = make_blobs(n_samples=1000,
+                            n_features=NUM_FEATURES,
+                            centers=NUM_CLASSES,
+                            cluster_std=1.5,  # sebaran gugus
+                            random_state=RANDOM_SEED)
+
+# 2. Ubah menjadi tensor
+X_blob = torch.from_numpy(X_blob).type(torch.float)
+y_blob = torch.from_numpy(y_blob).type(torch.LongTensor)
+
+# 3. Bagi menjadi data latih dan uji
+X_blob_train, X_blob_test, y_blob_train, y_blob_test = train_test_split(X_blob,
+                                                                        y_blob,
+                                                                        test_size=0.2,
+                                                                        random_state=RANDOM_SEED)
+
+# 4. Visualisasi
+plt.figure(figsize=(10, 7))
+plt.scatter(X_blob[:, 0], X_blob[:, 1], c=y_blob, cmap=plt.cm.RdYlBu);
+plt.show()
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+device
+
+torch.manual_seed(42)
+torch.cuda.manual_seed(42)
+
+from torch import nn
+
+class BlobModel(nn.Module):
+    def __init__(self, input_features, output_features, hidden_units=8):
+        """Menginisialisasi model klasifikasi multiclass.
+
+        Args:
+            input_features (int): Jumlah fitur input model.
+            output_features (int): Jumlah fitur output (jumlah kelas).
+            hidden_units (int): Jumlah hidden unit antar layer, bawaan 8.
+        """
+        super().__init__()
+        self.linear_layer_stack = nn.Sequential(
+            nn.Linear(in_features=input_features, out_features=hidden_units),
+            # nn.ReLU(),  # bisa disisipkan di antara layer (apakah data ini perlu?)
+            nn.Linear(in_features=hidden_units, out_features=hidden_units),
+            # nn.ReLU(),
+            nn.Linear(in_features=hidden_units, out_features=output_features)
+        )
+
+    def forward(self, x):
+        return self.linear_layer_stack(x)
+
+model_4 = BlobModel(input_features=2,
+                    output_features=4,
+                    hidden_units=8).to(device)
+model_4
+```
 
 ## Ringkasan
 
