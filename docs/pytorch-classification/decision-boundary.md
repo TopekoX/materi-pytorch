@@ -72,6 +72,32 @@ Isi file ini hanya kode Python biasa. Di dalamnya, fungsi membuat prediksi denga
 biner maupun multiclass. Kamu bisa membacanya langkah demi langkah. Fungsi `plot_predictions` dari bab sebelumnya juga
 ada di sana.
 
+## Apa itu decision boundary?
+
+**Decision boundary** (batas keputusan) adalah garis atau kurva yang dipakai model untuk **memisahkan satu kelas dari
+kelas lain**. Titik di satu sisi batas ditebak sebagai label 1, dan titik di sisi lain sebagai label 0.
+
+Batas itu berasal dari cara model menebak. Untuk tiap titik (`X1`, `X2`), model menghasilkan logit, lalu logit diubah
+menjadi label:
+
+```python
+prob = torch.sigmoid(logit)   # probabilitas, 0 sampai 1
+label = torch.round(prob)     # label, 0 atau 1
+```
+
+Decision boundary berada di kumpulan titik yang probabilitasnya tepat `0.5`, atau logitnya `0`. Di situ model sama
+ragunya terhadap kedua kelas.
+
+Untuk menggambarnya, `plot_decision_boundary` bekerja kira-kira seperti ini:
+
+1. Membuat banyak titik rapat yang memenuhi seluruh bidang plot.
+2. Meminta model menebak label setiap titik tersebut.
+3. Mewarnai bidang sesuai tebakan itu.
+4. Menaruh data asli di atasnya.
+
+Pertemuan dua warna itulah decision boundary. Titik data yang berada di warna yang sesuai berarti ditebak benar,
+sedangkan yang berada di warna yang salah berarti ditebak keliru.
+
 ## Menampilkan decision boundary
 
 ```python
@@ -95,9 +121,6 @@ sekitar 50%: garis lurus hanya membelah data menjadi dua bagian yang sama-sama c
 ## Mengapa garis lurus?
 
 ![Perbandingan decision boundary: garis lurus model linear membelah dua lingkaran sehingga tiap sisi berisi campuran kelas, sedangkan batas melengkung memisahkan lingkaran dalam dari lingkaran luar](../assets/images/decision-boundary.svg)
-
-**Decision boundary** adalah batas yang dipakai model untuk memutuskan kelas sebuah titik. Titik di satu sisi batas
-ditebak sebagai satu kelas, dan titik di sisi lain sebagai kelas lainnya.
 
 Lihat kembali model kita. Isinya hanya dua layer `nn.Linear`. Garis **linear** adalah garis lurus. Pertanyaan renungan:
 bisakah data melingkar dipisahkan dengan garis lurus saja? Mungkin saja jika kita menggambar banyak garis lurus lalu

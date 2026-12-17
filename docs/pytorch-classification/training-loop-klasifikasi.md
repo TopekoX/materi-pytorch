@@ -93,6 +93,39 @@ Bagian yang berbeda dari [training loop regresi](../pytorch-workflow/training-lo
 - Menghitung **akurasi** di samping loss. Akurasi cukup fungsi Python biasa yang kita masukkan ke loop, sama seperti loss
   function di belakang layar. Menampilkan beberapa metrik sekaligus membantu.
 
+??? example "Contoh kode: training loop regresi vs klasifikasi"
+    Training loop regresi (bab PyTorch Workflow):
+
+    ```python
+    # 1. Forward pass: keluaran model langsung menjadi prediksi
+    y_pred = model_0(X_train)
+
+    # 2. Hitung loss
+    loss = loss_fn(y_pred, y_train)
+
+    # 3 sampai 5
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    ```
+
+    Training loop klasifikasi (halaman ini):
+
+    ```python
+    # 1. Forward pass: logit -> probabilitas -> label
+    y_logits = model_0(X_train).squeeze()
+    y_pred = torch.round(torch.sigmoid(y_logits))
+
+    # 2. Hitung loss (memakai logit) dan akurasi (memakai label)
+    loss = loss_fn(y_logits, y_train)
+    acc = accuracy_fn(y_true=y_train, y_pred=y_pred)
+
+    # 3 sampai 5 (tidak berubah)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    ```
+
 ## Urutan argumen
 
 - Loss function PyTorch: **prediksi dulu, baru label** (`loss_fn(y_logits, y_train)`). Urutannya penting.
