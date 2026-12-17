@@ -11511,7 +11511,7 @@
 <li>Memahami perbedaan <code>BCELoss</code> dan <code>BCEWithLogitsLoss</code> pada input loss.</li>
 <li>Menghitung loss dan akurasi sekaligus saat training.</li>
 </ul>
-<p>Langkah training loop sama seperti di bab sebelumnya: forward pass, hitung loss, <code>zero_grad</code>, <code>loss.backward()</code>,
+<p>Langkah training loop sama seperti di bab PyTorch Workflow: forward pass, hitung loss, <code>zero_grad</code>, <code>loss.backward()</code>,
 <code>optimizer.step()</code>. Bedanya ada di forward pass dan input ke loss function, karena keluaran modelnya logit.</p>
 <p><img alt="Training loop klasifikasi biner: X_train masuk model_0 menjadi logit, lalu probabilitas dan label; logit dipakai menghitung loss, label dipakai menghitung akurasi, kemudian gradien dinolkan, backpropagation, dan optimizer memperbarui bobot" src="../../assets/images/classification-training-loop.svg" /></p>
 <div class="admonition info">
@@ -11582,7 +11582,7 @@ di sini. Arah perubahan lebih penting daripada angka yang sama persis.</p>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Epoch: 80 | Loss: 0.69304, Acc: 50.75% | Test loss: 0.69553, Test acc: 46.50%
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>Epoch: 90 | Loss: 0.69303, Acc: 50.38% | Test loss: 0.69547, Test acc: 46.50%
 </span></code></pre></div>
-<p>Bagian yang berbeda dari bab sebelumnya:</p>
+<p>Bagian yang berbeda dari <a href="../../pytorch-workflow/training-loop/">training loop regresi</a> di bab PyTorch Workflow:</p>
 <ul>
 <li><code>squeeze()</code> membuang dimensi tambahan dari keluaran model (<code>[800, 1]</code> menjadi <code>[800]</code>) agar bentuknya sama dengan label.</li>
 <li>Pada forward pass kita membuat <strong>logit</strong>, lalu ke probabilitas dengan <code>torch.sigmoid</code>, lalu ke label dengan <code>torch.round</code>.

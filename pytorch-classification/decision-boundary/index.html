@@ -11576,6 +11576,9 @@ kotak kedua. Docstring fungsi menunjukkan masukannya: model (<code>nn.Module</co
 <p>Hasilnya: model hanya menarik <strong>garis lurus</strong> di antara data. Padahal data kita berbentuk lingkaran. Pantas akurasinya
 sekitar 50%: garis lurus hanya membelah data menjadi dua bagian yang sama-sama campuran merah dan biru.</p>
 <h2 id="mengapa-garis-lurus">Mengapa garis lurus?<a class="headerlink" href="#mengapa-garis-lurus" title="Permanent link">&para;</a></h2>
+<p><img alt="Perbandingan decision boundary: garis lurus model linear membelah dua lingkaran sehingga tiap sisi berisi campuran kelas, sedangkan batas melengkung memisahkan lingkaran dalam dari lingkaran luar" src="../../assets/images/decision-boundary.svg" /></p>
+<p><strong>Decision boundary</strong> adalah batas yang dipakai model untuk memutuskan kelas sebuah titik. Titik di satu sisi batas
+ditebak sebagai satu kelas, dan titik di sisi lain sebagai kelas lainnya.</p>
 <p>Lihat kembali model kita. Isinya hanya dua layer <code>nn.Linear</code>. Garis <strong>linear</strong> adalah garis lurus. Pertanyaan renungan:
 bisakah data melingkar dipisahkan dengan garis lurus saja? Mungkin saja jika kita menggambar banyak garis lurus lalu
 melengkungkannya, tetapi ada cara yang lebih mudah, yang dibahas nanti.</p>
