@@ -11513,6 +11513,7 @@
 </ul>
 <p>Langkah training loop sama seperti di bab sebelumnya: forward pass, hitung loss, <code>zero_grad</code>, <code>loss.backward()</code>,
 <code>optimizer.step()</code>. Bedanya ada di forward pass dan input ke loss function, karena keluaran modelnya logit.</p>
+<p><img alt="Training loop klasifikasi biner: X_train masuk model_0 menjadi logit, lalu probabilitas dan label; logit dipakai menghitung loss, label dipakai menghitung akurasi, kemudian gradien dinolkan, backpropagation, dan optimizer memperbarui bobot" src="../../assets/images/classification-training-loop.svg" /></p>
 <div class="admonition info">
 <p class="admonition-title">Tentang output</p>
 <p>Output di halaman ini berasal dari menjalankan "Kode lengkap" di bagian bawah, memakai GPU dan PyTorch 2.15.
