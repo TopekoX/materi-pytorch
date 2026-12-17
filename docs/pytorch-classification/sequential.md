@@ -12,6 +12,33 @@ Karena model kita sederhana (hanya dua layer), kita bisa membuatnya dengan lebih
     Output di halaman ini berasal dari menjalankan "Kode lengkap" di bagian bawah, memakai GPU dan PyTorch 2.15.
     Angka acak (bobot, logit, loss, akurasi) bisa sedikit berbeda di lingkunganmu.
 
+## Apa itu `nn.Sequential`
+
+`nn.Sequential` adalah wadah (*container*) dari `torch.nn` yang menampung beberapa layer dan menjalankannya **secara
+berurutan**. Data masuk ke layer pertama, keluarannya masuk ke layer kedua, dan seterusnya sampai layer terakhir.
+
+Pada `CircleModelV0` sebelumnya, urutan itu kita tulis sendiri di method `forward`:
+
+```python
+def forward(self, x):
+    return self.layer_2(self.layer_1(x))
+```
+
+Dengan `nn.Sequential`, urutan itu cukup ditentukan dari susunan layer saat membuat model. Hal-hal yang perlu diketahui:
+
+- **Tanpa subclass dan tanpa `forward`.** Kita cukup menyebutkan layer-layernya, dan `nn.Sequential` menyiapkan
+  komputasi maju sendiri.
+- **Urutan penulisan = urutan eksekusi.** Layer yang ditulis pertama dijalankan pertama.
+- **Layer diberi indeks.** Layer-layer itu diberi nama `0`, `1`, dan seterusnya sesuai urutannya. Kita akan melihatnya
+  di output model dan di `state_dict`.
+- **Aturan ukuran tetap berlaku.** `out_features` sebuah layer harus sama dengan `in_features` layer sesudahnya, sama
+  seperti pada subclass `nn.Module`.
+
+Konsekuensinya, `nn.Sequential` dipakai untuk model **sederhana**, yaitu data hanya melewati layer satu per satu secara
+lurus. Makin rumit komputasi majunya, misalnya ada percabangan atau langkah kustom di `forward`, makin kita perlu membuat
+subclass `nn.Module` sendiri. Jadi kerumitan model mengarahkan kita ke subclass, bukan ke `nn.Sequential`. Selengkapnya
+dibahas di bagian "Kapan memakai yang mana".
+
 ## Kodenya
 
 ```python

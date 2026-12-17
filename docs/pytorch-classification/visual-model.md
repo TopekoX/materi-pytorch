@@ -35,6 +35,8 @@ Cara lain memvisualisasikannya adalah menggambar diagram sederhana (bisa dengan 
 - Satu lapis **hidden** berisi lima unit. Setiap input terhubung ke semua unit hidden.
 - Satu **output**, yaitu nilai `y`.
 
+![Diagram CircleModelV0: dua input x1 dan x2, lima hidden unit, dan satu output y, dengan layer_1 Linear(2 ke 5) dan layer_2 Linear(5 ke 1)](../assets/images/visual-model-diagram.svg)
+
 Itulah yang terjadi pada komputasi maju. Pada kode terlihat seolah hanya ada satu input layer, satu hidden layer, dan satu
 output layer, tetapi bentuknya sama persis dengan gambar.
 

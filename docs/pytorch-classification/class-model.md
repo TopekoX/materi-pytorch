@@ -61,6 +61,21 @@ Layer harus mampu menangani bentuk data.
   *shape mismatch error*.
 - `out_features=1` pada layer kedua (output layer): menghasilkan satu angka, bentuknya sama dengan `y`.
 
+### Mengapa `out_features` layer 1 sama dengan `in_features` layer 2
+
+Alasannya sederhana: keluaran `layer_1` langsung menjadi masukan `layer_2`.
+
+![Keluaran layer_1 berbentuk [N, 5] menjadi masukan layer_2 yang harus menerima 5 fitur; jika in_features diubah menjadi 3 terjadi shape mismatch error](../assets/images/class-model-features.svg)
+
+- `layer_1` menerima `[N, 2]` dan menghasilkan `[N, 5]`, dengan `N` jumlah sampel.
+- Tensor `[N, 5]` itu menjadi input `layer_2`, sehingga `layer_2` harus menerima lima fitur: `in_features=5`.
+- Secara teknis, bobot `nn.Linear` berbentuk `[out_features, in_features]`. Perkalian matriks hanya bisa dilakukan jika
+  dimensi dalamnya cocok. Jika `in_features` diubah menjadi 3, PyTorch menolaknya dengan *shape mismatch error*.
+
+Jadi yang terikat hanya **sambungan antar layer**. Angka lima di tengah (jumlah *hidden unit*) bebas dipilih, asalkan
+dipakai konsisten di kedua sisi. Dua ujungnya ditentukan oleh data: `in_features=2` mengikuti jumlah fitur input, dan
+`out_features=1` mengikuti bentuk target `y`.
+
 Setiap `nn.Linear` menerapkan transformasi linear pada input, dengan rumus yang sama dengan yang kita temui di bab
 sebelumnya.
 

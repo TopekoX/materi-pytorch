@@ -9,6 +9,29 @@
 Model sudah dibangun, sekarang kita memilih loss function dan optimizer. Ingat: loss function mengukur seberapa
 salah prediksi model.
 
+## Tiga komponen sebelum training
+
+Bayangkan kamu belajar untuk ujian. Kamu mengerjakan soal latihan, memeriksa jawabanmu, lalu memperbaiki cara belajarmu.
+Training model berjalan dengan cara yang sama, dan ada tiga alat yang kita siapkan:
+
+| Alat | Seperti apa | Tugasnya |
+| --- | --- | --- |
+| **Loss function** | Pemeriksa jawaban | Menghitung seberapa salah tebakan model. Makin salah, makin besar angkanya |
+| **Optimizer** | Pelajaran perbaikan | Mengubah isi model sedikit demi sedikit supaya tebakan berikutnya lebih baik |
+| **Akurasi** | Nilai akhir | Menunjukkan berapa persen tebakan yang benar |
+
+Cara kerjanya:
+
+1. Model menebak.
+2. **Loss function** menghitung seberapa salah tebakan itu. Angka ini yang ingin kita buat sekecil mungkin.
+3. **Optimizer** memperbaiki model berdasarkan angka tersebut.
+4. Ulangi. Dengan begitu tebakan model makin lama makin baik.
+
+**Akurasi** tidak ikut memperbaiki model. Ia hanya angka yang mudah dibaca, misalnya "benar 90 dari 100 tebakan berarti 90%",
+supaya kita tahu model sudah cukup baik atau belum.
+
+Bagian-bagian berikut membahas pilihan untuk masing-masing alat.
+
 ## Memilih loss function
 
 `nn.L1Loss` (mean absolute error) yang kita pakai untuk regresi **tidak cocok** untuk klasifikasi. Pilihan bergantung
