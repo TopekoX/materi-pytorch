@@ -94,6 +94,11 @@ sekitar 50%: garis lurus hanya membelah data menjadi dua bagian yang sama-sama c
 
 ## Mengapa garis lurus?
 
+![Perbandingan decision boundary: garis lurus model linear membelah dua lingkaran sehingga tiap sisi berisi campuran kelas, sedangkan batas melengkung memisahkan lingkaran dalam dari lingkaran luar](../assets/images/decision-boundary.svg)
+
+**Decision boundary** adalah batas yang dipakai model untuk memutuskan kelas sebuah titik. Titik di satu sisi batas
+ditebak sebagai satu kelas, dan titik di sisi lain sebagai kelas lainnya.
+
 Lihat kembali model kita. Isinya hanya dua layer `nn.Linear`. Garis **linear** adalah garis lurus. Pertanyaan renungan:
 bisakah data melingkar dipisahkan dengan garis lurus saja? Mungkin saja jika kita menggambar banyak garis lurus lalu
 melengkungkannya, tetapi ada cara yang lebih mudah, yang dibahas nanti.

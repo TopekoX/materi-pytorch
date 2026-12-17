@@ -6,7 +6,7 @@
 - Memahami perbedaan `BCELoss` dan `BCEWithLogitsLoss` pada input loss.
 - Menghitung loss dan akurasi sekaligus saat training.
 
-Langkah training loop sama seperti di bab sebelumnya: forward pass, hitung loss, `zero_grad`, `loss.backward()`,
+Langkah training loop sama seperti di bab PyTorch Workflow: forward pass, hitung loss, `zero_grad`, `loss.backward()`,
 `optimizer.step()`. Bedanya ada di forward pass dan input ke loss function, karena keluaran modelnya logit.
 
 ![Training loop klasifikasi biner: X_train masuk model_0 menjadi logit, lalu probabilitas dan label; logit dipakai menghitung loss, label dipakai menghitung akurasi, kemudian gradien dinolkan, backpropagation, dan optimizer memperbarui bobot](../assets/images/classification-training-loop.svg)
@@ -85,7 +85,7 @@ Epoch: 80 | Loss: 0.69304, Acc: 50.75% | Test loss: 0.69553, Test acc: 46.50%
 Epoch: 90 | Loss: 0.69303, Acc: 50.38% | Test loss: 0.69547, Test acc: 46.50%
 ```
 
-Bagian yang berbeda dari bab sebelumnya:
+Bagian yang berbeda dari [training loop regresi](../pytorch-workflow/training-loop.md) di bab PyTorch Workflow:
 
 - `squeeze()` membuang dimensi tambahan dari keluaran model (`[800, 1]` menjadi `[800]`) agar bentuknya sama dengan label.
 - Pada forward pass kita membuat **logit**, lalu ke probabilitas dengan `torch.sigmoid`, lalu ke label dengan `torch.round`.
