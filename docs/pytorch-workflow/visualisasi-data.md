@@ -75,6 +75,8 @@ plot_predictions();
 
 Hasilnya berupa titik-titik pada garis lurus: biru untuk data latih dan hijau untuk data uji. Tidak ada titik merah karena belum ada prediksi.
 
+![Plot data latih (biru) dan data uji (hijau) yang membentuk satu garis lurus](../assets/images/plot-data-latih-uji.png)
+
 ## Membaca plotnya
 
 Dataset ini sesederhana mungkin: satu garis lurus. Kita sebenarnya tidak perlu machine learning untuk

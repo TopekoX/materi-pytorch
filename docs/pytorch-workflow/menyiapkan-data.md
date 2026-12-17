@@ -22,33 +22,63 @@ bisa dipahami manusia, misalnya apakah gambar ini ramen atau spaghetti.
 
 ## Rumus regresi linear
 
-Untuk mencontohkannya, kita buat data dengan rumus **regresi linear**:
+Bayangkan tarif ojek. Ada **biaya awal** Rp3.000, lalu setiap kilometer bertambah Rp7.000:
+
+```text
+ongkos = 7000 * jarak + 3000
+```
+
+| Jarak | Ongkos |
+|---|---|
+| 0 km | Rp3.000 |
+| 1 km | Rp10.000 |
+| 2 km | Rp17.000 |
+
+Kalau digambar, titik-titik ini membentuk **garis lurus**. Rumus garis lurus seperti inilah yang disebut
+**regresi linear**:
 
 \[
 y = a + bx
 \]
 
-Di sini \(x\) adalah variabel penjelas dan \(y\) variabel yang dijelaskan. \(b\) adalah kemiringan garis
-(*slope* atau gradien), sedangkan \(a\) adalah *intercept*, yaitu nilai \(y\) saat \(x = 0\).
+| Huruf | Di contoh ojek | Nama di kode | Nilai di kode |
+|---|---|---|---|
+| \(x\) | jarak (yang kita masukkan) | `X` | 0 sampai 0.98 |
+| \(y\) | ongkos (hasilnya) | `y` | dihitung dari `X` |
+| \(b\) | tambahan per kilometer | `weight` | 0.7 |
+| \(a\) | biaya awal | `bias` | 0.3 |
 
-Nilai-nilai yang menentukan garis ini disebut **parameter**. Dalam machine learning, parameter adalah sesuatu
-yang dipelajari oleh model. Di contoh ini kita sengaja membuat data dari parameter yang **sudah diketahui**,
-lalu nanti meminta model menebak parameter itu hanya dengan melihat data.
+`weight` dan `bias` disebut **parameter**, yaitu angka yang menentukan bentuk garisnya.
 
-Kita pakai nama `weight` untuk \(b\) dan `bias` untuk \(a\). Kedua istilah ini sangat umum di neural network.
+### Untuk apa kodenya?
+
+Untuk membuat **soal latihan** bagi model, lengkap dengan kunci jawabannya.
+
+- Kita tahu rahasianya: `weight = 0.7` dan `bias = 0.3`.
+- Model nanti hanya melihat daftar `X` dan `y`.
+- Tugas model adalah **menebak** angka rahasia tadi.
+
+Sama seperti orang yang melihat daftar jarak dan ongkos, lalu menebak berapa biaya awal dan tarif per kilometernya.
+
+### Kodenya
+
+Pastikan `torch` sudah diimpor (`import torch`) sebelum menjalankan kode berikut.
 
 ```python
-# Parameter yang diketahui
+# Angka rahasia yang nanti ditebak model
 weight = 0.7
 bias = 0.3
 
-# Buat data
+# Buat daftar input: dari 0 sampai sebelum 1, loncat 0.02
 start = 0
 end = 1
 step = 0.02
 X = torch.arange(start, end, step).unsqueeze(dim=1)
+
+# Hitung jawabannya
 y = weight * X + bias
 
+# Lihat 10 data pertama
 X[:10], y[:10]
 ```
 
@@ -75,6 +105,41 @@ X[:10], y[:10]
          [0.4260]]))
 ```
 
+### Membaca kodenya pelan-pelan
+
+**1. Membuat input `X`**
+
+`torch.arange(0, 1, 0.02)` artinya: mulai dari 0, tambah 0.02 terus, berhenti **sebelum** 1.
+Hasilnya 50 angka: `0.00, 0.02, 0.04, ... 0.98`.
+
+**2. Merapikan bentuknya dengan `unsqueeze`**
+
+`unsqueeze(dim=1)` membungkus setiap angka dengan kurung sendiri. Angkanya tidak berubah, hanya susunannya:
+
+```text
+Sebelum: [0.00, 0.02, 0.04]          bentuk [3]
+Sesudah: [[0.00], [0.02], [0.04]]    bentuk [3, 1]
+```
+
+Data asli kita berisi 50 angka, jadi bentuknya berubah dari `[50]` menjadi `[50, 1]`: 50 baris, 1 kolom.
+Model yang kita buat nanti memerlukan susunan seperti ini.
+
+**3. Menghitung jawaban `y`**
+
+`y = weight * X + bias` berarti setiap angka di `X` dikali 0.7 lalu ditambah 0.3. PyTorch menghitung
+semuanya sekaligus:
+
+| `X` | Hitungan | `y` |
+|---|---|---|
+| 0.00 | 0.7 × 0.00 + 0.3 | 0.300 |
+| 0.02 | 0.7 × 0.02 + 0.3 | 0.314 |
+| 0.04 | 0.7 × 0.04 + 0.3 | 0.328 |
+
+**4. Memeriksa hasil**
+
+- `X[:10]` artinya ambil 10 data pertama. Begitu juga `y[:10]`.
+- `len(X), len(y)` menghitung jumlah datanya:
+
 ```python
 len(X), len(y)
 ```
@@ -82,14 +147,6 @@ len(X), len(y)
 ```text title="Output"
 (50, 50)
 ```
-
-Beberapa catatan tentang kode di atas:
-
-- `X` ditulis dengan huruf kapital karena di machine learning ia biasanya matriks atau tensor.
-  Seperti di bab sebelumnya, huruf kapital untuk matriks atau tensor dan huruf kecil untuk vektor.
-- `unsqueeze(dim=1)` menambahkan satu dimensi, sehingga bentuk `X` menjadi `[50, 1]`. Dimensi ekstra ini
-  diperlukan nanti saat membangun model. Tanpa `unsqueeze`, tidak ada kurung siku tambahan.
-- Ada 50 nilai `X` dan 50 nilai `y`, satu `X` berpasangan dengan satu `y`.
 
 ## Inti permainannya
 
