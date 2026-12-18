@@ -11454,6 +11454,9 @@ ditemui pada model yang lebih kompleks.</p>
 <li>Layer dari 2 menjadi <strong>3</strong>.</li>
 <li>Epoch dari 100 menjadi <strong>1000</strong> (dilakukan saat training).</li>
 </ol>
+<p><img alt="Perbandingan model_0 (2 layer, 5 hidden unit, 21 parameter) dengan model_1 (3 layer, dua hidden layer masing-masing 10 unit, 151 parameter); bagian yang berubah diberi warna oranye" src="../../assets/images/model-v0-v1.svg" /></p>
+<p>Jumlah parameter model_0: layer_1 punya 2×5+5 = 15, layer_2 punya 5×1+1 = 6, total 21. Pada model_1: 2×10+10 = 30,
+10×10+10 = 110, dan 10×1+1 = 11, total 151. Angka yang bisa disesuaikan optimizer naik sekitar tujuh kali lipat.</p>
 <div class="admonition warning">
 <p class="admonition-title">Satu perubahan per eksperimen</p>
 <p>Mengubah tiga hal sekaligus punya kelemahan: kalau hasilnya membaik atau memburuk, kita tidak tahu mana
