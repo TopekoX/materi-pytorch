@@ -122,8 +122,8 @@ menyelidikinya. Penyebabnya di sini: variabel label uji tertimpa oleh nilai lain
 ## Hasil
 
 Loss turun dan akurasi naik pada training dan testing, jadi model multiclass kita belajar. Pemecahan masalah dilakukan
-dengan eksperimen: jalankan kode, lihat error, cari di internet atau dokumentasi, lalu coba lagi. Evaluasi visual ada di
-sub-bab berikutnya.
+dengan eksperimen: jalankan kode, lihat error, cari di internet atau dokumentasi, lalu coba lagi. Grafik loss dan akurasi serta evaluasi
+visual ada di sub-bab berikutnya.
 
 ## Kode lengkap
 

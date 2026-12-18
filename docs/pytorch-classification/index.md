@@ -51,12 +51,13 @@ non-linearitas, sampai klasifikasi multiclass. Alur kerja dari bab sebelumnya di
 27. [Loss dan Optimizer Multiclass](loss-optimizer-multiclass.md)
 28. [Logit ke Softmax](logit-softmax.md)
 29. [Training Loop Multiclass](training-loop-multiclass.md)
-30. [Evaluasi Multiclass](evaluasi-multiclass.md)
+30. [Grafik Loss dan Akurasi](kurva-multiclass.md)
+31. [Evaluasi Multiclass](evaluasi-multiclass.md)
 
 ### Penutup
 
-31. [Metrik Klasifikasi](metrik-klasifikasi.md)
-32. [Latihan](latihan.md)
+32. [Metrik Klasifikasi](metrik-klasifikasi.md)
+33. [Latihan](latihan.md)
 
 !!! tip "Cara membaca"
     Ikuti urutannya dan ketik kodenya sendiri di Google Colab. Beberapa sub-bab sengaja memperlihatkan model yang gagal

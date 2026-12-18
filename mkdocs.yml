@@ -141,6 +141,7 @@ nav:
       - Loss dan Optimizer Multiclass: pytorch-classification/loss-optimizer-multiclass.md
       - Logit ke Softmax: pytorch-classification/logit-softmax.md
       - Training Loop Multiclass: pytorch-classification/training-loop-multiclass.md
+      - Grafik Loss dan Akurasi: pytorch-classification/kurva-multiclass.md
       - Evaluasi Multiclass: pytorch-classification/evaluasi-multiclass.md
       - Metrik Klasifikasi: pytorch-classification/metrik-klasifikasi.md
       - Latihan: pytorch-classification/latihan.md

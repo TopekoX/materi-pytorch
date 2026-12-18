@@ -119,7 +119,33 @@ tensor([[0.1872, 0.2918, 0.1495, 0.3715],
         [0.1945, 0.0598, 0.1506, 0.5951]], device='cuda:0')
 ```
 
-`dim=1` berarti softmax dihitung sepanjang dimensi kedua (di antara keempat kelas pada tiap sampel).
+#### Apa arti `dim=1`?
+
+`dim` menentukan **arah mana yang dihitung** oleh softmax. Lihat `y_logits` sebagai tabel: baris adalah satu sampel,
+kolom adalah satu kelas. Misalnya tiga sampel dan empat kelas, bentuknya `[3, 4]`:
+
+```text
+                kelas 0  kelas 1  kelas 2  kelas 3
+sampel 0   →      2.0      1.0      0.0     -1.0
+sampel 1   →      0.5      0.5      3.0      0.0
+sampel 2   →     -1.0      2.0      1.0      0.0
+```
+
+Setiap **sampel** membutuhkan probabilitas untuk keempat kelasnya, dan jumlahnya harus 1. Jadi softmax harus dihitung
+**per baris**, yaitu ke samping di antara kelas-kelas milik satu sampel. Nomor dimensi di PyTorch dimulai dari 0:
+
+| Arah | Artinya | Nilai `dim` |
+| --- | --- | --- |
+| Turun (antar sampel) | Membandingkan sampel berbeda pada satu kelas | `dim=0` |
+| Ke samping (antar kelas) | Membandingkan kelas-kelas pada satu sampel | `dim=1` |
+
+Karena yang kita mau adalah probabilitas antar kelas pada tiap sampel, dipakai `dim=1` (dimensi kedua). Untuk baris
+sampel 0 pada tabel di atas, hasilnya sekitar `[0.644, 0.237, 0.087, 0.032]`, dan jumlahnya 1.
+
+Jika salah memakai `dim=0`, tidak ada error, tetapi yang berjumlah 1 menjadi **kolomnya**, bukan barisnya. Hasilnya
+tidak berarti, karena probabilitas antar kelas untuk satu sampel tidak lagi berjumlah 1.
+
+Cara mengingatnya: **`dim=1` berarti hitung di dalam satu baris (satu sampel), di antara kelas-kelasnya.**
 
 Beberapa hal yang bisa diamati pada `y_pred_probs`:
 
@@ -132,7 +158,29 @@ Cara kerja softmax: eksponen setiap elemen dibagi jumlah eksponen semua elemen, 
 
 ### Argmax
 
-Indeks dengan nilai terbesar adalah kelas prediksi:
+**Argmax** menjawab pertanyaan: *di urutan (indeks) ke berapa nilai yang paling besar?* Ia mengembalikan **nomor posisinya**,
+bukan nilainya. Karena indeks kelas sama dengan nomor kelas (kelas 0, 1, 2, 3), indeks itulah label prediksi.
+
+Perbandingannya dengan `max`:
+
+- `torch.max(...)` mengembalikan **nilai** terbesar (misalnya probabilitas 0.3715).
+- `torch.argmax(...)` mengembalikan **posisi** nilai terbesar (misalnya 3).
+
+Contoh dari `y_pred_probs` di atas, untuk tiga sampel pertama (indeks dihitung dari 0):
+
+| Sampel | Probabilitas kelas 0, 1, 2, 3 | Nilai terbesar | `argmax` (label prediksi) |
+| --- | --- | --- | --- |
+| 0 | 0.1872, 0.2918, 0.1495, **0.3715** | 0.3715 | 3 |
+| 1 | 0.2824, 0.0149, 0.2881, **0.4147** | 0.4147 | 3 |
+| 2 | 0.3380, 0.0778, **0.4854**, 0.0989 | 0.4854 | 2 |
+
+Sama seperti softmax, argmax memakai `dim=1` agar dihitung **per baris**, yaitu di antara kelas-kelas pada satu sampel.
+Tanpa `dim`, PyTorch meratakan seluruh tensor menjadi satu deret dan hanya memberi satu angka untuk semua sampel.
+
+Karena softmax tidak mengubah urutan nilai, `torch.argmax(y_logits, dim=1)` memberi label yang sama dengan
+`torch.argmax(y_pred_probs, dim=1)`. Softmax baru diperlukan jika kamu ingin melihat nilai probabilitasnya.
+
+Kodenya:
 
 ```python
 torch.max(y_pred_probs[0])      # nilai probabilitas terbesar sampel pertama
@@ -257,6 +305,7 @@ y_preds
 
 - Model multiclass mengeluarkan satu logit per kelas untuk setiap sampel.
 - Softmax mengubah logit menjadi probabilitas yang tidak negatif dan berjumlah 1.
+- `argmax` mengembalikan posisi (indeks) nilai terbesar, dan itulah nomor kelas prediksi; pakai `dim=1` agar dihitung per sampel.
 - Softmax dipakai karena membuat kelas saling bersaing (jumlah 1) dan mudah dibaca sebagai keyakinan; saat training, `CrossEntropyLoss` sudah memuat softmax sehingga model cukup mengeluarkan logit.
 - `argmax` mengambil indeks probabilitas terbesar sebagai label prediksi.
 - Data dan model harus berada di device yang sama.

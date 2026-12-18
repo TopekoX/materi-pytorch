@@ -4,6 +4,7 @@
 
 - Mengenal metrik evaluasi klasifikasi selain akurasi.
 - Mengetahui kapan akurasi kurang cocok dipakai.
+- Membaca confusion matrix dan classification report dari model multiclass kita.
 - Memakai `torchmetrics` dan memahami syarat device-nya.
 
 Mengevaluasi model sama pentingnya dengan melatihnya. Sejauh ini kita memakai **akurasi**, yaitu dari 100 sampel
@@ -18,7 +19,7 @@ Berikut metrik lain yang umum dipakai.
 | **Precision** | Makin tinggi, makin sedikit *false positive* | `torchmetrics.Precision()` atau `sklearn.metrics.precision_score()` |
 | **Recall** | Makin tinggi, makin sedikit *false negative* | `torchmetrics.Recall()` atau `sklearn.metrics.recall_score()` |
 | **F1-score** | Menggabungkan precision dan recall, jalan tengah antara keduanya | `torchmetrics.F1Score()` atau `sklearn.metrics.f1_score()` |
-| **Confusion matrix** | Tabel prediksi benar dan salah per kelas | `torchmetrics.ConfusionMatrix` atau `sklearn.metrics.plot_confusion_matrix()` |
+| **Confusion matrix** | Tabel prediksi benar dan salah per kelas | `torchmetrics.ConfusionMatrix` atau `sklearn.metrics.confusion_matrix()` |
 | **Classification report** | Mengumpulkan beberapa metrik sekaligus | `sklearn.metrics.classification_report()` |
 
 Istilah di rumusnya:
@@ -41,6 +42,79 @@ Rumusnya: `akurasi = (TP + TN) / (TP + TN + FP + FN)`, `precision = TP / (TP + F
 - **F1-score** menggabungkan keduanya jika kamu ingin sesuatu di antaranya.
 
 Untuk bacaan tambahan tentang kapan memakai precision dan recall, cari artikel *Beyond Accuracy: Precision and Recall*.
+
+## Confusion matrix
+
+Akurasi hanya memberi satu angka. Ia tidak memberi tahu **di mana** model salah. **Confusion matrix** adalah tabel yang
+menjawabnya: untuk setiap kelas sebenarnya, model menebak kelas apa saja.
+
+```python
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+
+# Pindahkan ke CPU karena Scikit-Learn tidak bekerja dengan tensor di GPU
+cm = confusion_matrix(y_blob_test.cpu(), y_preds.cpu())
+print(cm)
+
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=[0, 1, 2, 3])
+disp.plot(cmap="Blues")
+plt.title("Confusion matrix model_4 (data uji)")
+plt.show()
+```
+
+```text title="Output"
+[[49  0  0  0]
+ [ 0 41  0  0]
+ [ 0  0 53  0]
+ [ 1  0  0 56]]
+```
+
+![Confusion matrix model_4 pada data uji: hampir seluruh angka berada di diagonal, hanya satu sampel kelas 3 yang ditebak sebagai kelas 0](../assets/images/output-metrik-klasifikasi-1.png)
+
+Cara membacanya:
+
+- **Baris** adalah kelas yang **sebenarnya** (*True label*), **kolom** adalah kelas yang **ditebak** model (*Predicted label*).
+- **Diagonal** (kiri atas ke kanan bawah) adalah tebakan yang **benar**. Di sini 49 + 41 + 53 + 56 = 199 dari 200
+  sampel uji, sesuai akurasi 99,5%.
+- **Di luar diagonal** adalah kesalahan. Hanya ada satu: satu sampel yang sebenarnya kelas 3 ditebak sebagai kelas 0
+  (baris 3, kolom 0).
+
+Pada model yang lebih lemah, kamu akan melihat pola kesalahannya, misalnya kelas tertentu yang sering tertukar dengan
+kelas lain. Karena modelnya sudah sangat baik, matriks ini hampir diagonal sempurna.
+
+`.cpu()` diperlukan karena `y_blob_test` dan `y_preds` ada di GPU, sedangkan Scikit-Learn bekerja dengan data di CPU.
+
+## Classification report
+
+`classification_report` mengumpulkan precision, recall, dan F1-score **per kelas** sekaligus:
+
+```python
+from sklearn.metrics import classification_report
+
+print(classification_report(y_blob_test.cpu(), y_preds.cpu()))
+```
+
+```text title="Output"
+              precision    recall  f1-score   support
+
+           0       0.98      1.00      0.99        49
+           1       1.00      1.00      1.00        41
+           2       1.00      1.00      1.00        53
+           3       1.00      0.98      0.99        57
+
+    accuracy                           0.99       200
+   macro avg       0.99      1.00      1.00       200
+weighted avg       1.00      0.99      1.00       200
+```
+
+`support` adalah jumlah sampel sebenarnya pada tiap kelas. Hubungkan dengan confusion matrix tadi, yaitu satu sampel kelas 3
+yang ditebak sebagai kelas 0:
+
+- **Kelas 0, precision 0,98.** Dari 50 tebakan "kelas 0", satu salah (*false positive*), sehingga 49 / 50 = 0,98.
+- **Kelas 3, recall 0,98.** Dari 57 sampel kelas 3 yang sebenarnya, satu terlewat (*false negative*), sehingga 56 / 57 ≈ 0,98.
+- Kelas lain sempurna (1,00) karena tidak ada kesalahan.
+
+Inilah arti precision dan recall dalam praktik: satu kesalahan yang sama muncul sebagai *false positive* untuk kelas yang
+ditebak (kelas 0) dan *false negative* untuk kelas yang sebenarnya (kelas 3).
 
 ## Memakai `torchmetrics`
 
@@ -222,11 +296,26 @@ torchmetric_accuracy = Accuracy(task="multiclass", num_classes=4).to(device)
 
 # Hitung akurasi model multiclass kita
 torchmetric_accuracy(y_preds, y_blob_test)
+
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, classification_report
+
+# Confusion matrix
+cm = confusion_matrix(y_blob_test.cpu(), y_preds.cpu())
+print(cm)
+
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=[0, 1, 2, 3])
+disp.plot(cmap="Blues")
+plt.title("Confusion matrix model_4 (data uji)")
+plt.show()
+
+# Classification report
+print(classification_report(y_blob_test.cpu(), y_preds.cpu()))
 ```
 
 ## Ringkasan
 
 - Akurasi baik untuk kelas seimbang. Untuk kelas tidak seimbang, lihat precision, recall, dan F1-score.
 - Precision menekan *false positive*, recall menekan *false negative*, dan keduanya saling tarik-menarik.
+- Confusion matrix menunjukkan kelas mana yang tertukar; diagonalnya adalah tebakan benar. `classification_report` memberi precision, recall, dan F1 per kelas.
 - `torchmetrics` dan Scikit-Learn menyediakan banyak metrik klasifikasi siap pakai.
 - Objek metrik `torchmetrics` harus berada di device yang sama dengan datanya.
