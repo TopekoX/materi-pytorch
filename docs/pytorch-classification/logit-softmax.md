@@ -3,6 +3,7 @@
 ## Learning objectives
 
 - Melihat keluaran mentah model multiclass (logit) dan bentuknya.
+- Memahami apa itu softmax dan mengapa dipakai pada klasifikasi multiclass.
 - Mengubah logit menjadi probabilitas dengan softmax.
 - Mengubah probabilitas menjadi label dengan `argmax`.
 
@@ -58,7 +59,45 @@ Pada klasifikasi biner kita memakai sigmoid. Pada multiclass, ini dua perbedaan 
 
 Dibutuhkan sedikit latihan untuk menghafalnya. Tabel arsitektur membantu mengingat.
 
-### Softmax
+### Apa itu softmax, dan mengapa dipakai?
+
+**Softmax** adalah fungsi yang mengubah sekumpulan angka mentah (logit) menjadi **probabilitas yang jumlahnya tepat 1**.
+Rumusnya, untuk logit `z` kelas ke-`i`:
+
+```text
+softmax(z_i) = exp(z_i) / jumlah semua exp(z_j)
+```
+
+Sebagai gambaran, ambil tiga kelas (pizza, steak, sushi) dengan logit `[2.0, 1.0, 0.0]`:
+
+| Kelas | Logit | exp(logit) | Probabilitas |
+| --- | --- | --- | --- |
+| pizza | 2.0 | 7.389 | 0.665 |
+| steak | 1.0 | 2.718 | 0.245 |
+| sushi | 0.0 | 1.000 | 0.090 |
+| Total | | 11.107 | 1.000 |
+
+Prediksinya pizza, karena probabilitasnya tertinggi. Ada tiga alasan softmax dipakai:
+
+1. **Logit mentah sulit ditafsirkan.** Keluaran layer terakhir bisa berupa angka apa saja: negatif, positif, besar,
+   atau kecil. Setelah softmax, setiap angka berada di antara 0 dan 1 dan bisa dibaca sebagai tingkat keyakinan model
+   pada kelas itu.
+2. **Cocok untuk memilih satu dari banyak kelas.** Karena jumlahnya selalu 1, kelas-kelas saling bersaing: jika
+   probabilitas satu kelas naik, yang lain turun. Ini sesuai dengan multiclass, yaitu satu label per sampel. Sigmoid
+   tidak punya sifat ini, karena ia menilai tiap kelas sendiri-sendiri dan jumlahnya tidak harus 1.
+3. **Perbedaan antarkelas diperjelas.** Fungsi `exp` memberi porsi lebih besar pada logit yang lebih besar, sehingga
+   kelas dengan logit tertinggi menonjol.
+
+Beberapa catatan penting:
+
+- **Urutan kelas tidak berubah.** Softmax tidak mengubah kelas mana yang tertinggi, jadi `argmax` pada logit dan pada
+  probabilitas memberi label yang sama. Softmax diperlukan terutama ketika kamu butuh nilai probabilitasnya.
+- **Saat training, softmax tidak dipasang di dalam model.** `nn.CrossEntropyLoss` sudah memasukkan softmax di dalamnya
+  dan meminta **logit**. Jadi model cukup mengeluarkan logit, sama seperti `BCEWithLogitsLoss` pada kasus biner.
+- **Sigmoid untuk biner, softmax untuk multiclass.** Sigmoid menghasilkan satu probabilitas, softmax satu probabilitas
+  per kelas.
+
+### Softmax di PyTorch
 
 ```python
 y_pred_probs = torch.softmax(y_logits, dim=1)
@@ -218,5 +257,6 @@ y_preds
 
 - Model multiclass mengeluarkan satu logit per kelas untuk setiap sampel.
 - Softmax mengubah logit menjadi probabilitas yang tidak negatif dan berjumlah 1.
+- Softmax dipakai karena membuat kelas saling bersaing (jumlah 1) dan mudah dibaca sebagai keyakinan; saat training, `CrossEntropyLoss` sudah memuat softmax sehingga model cukup mengeluarkan logit.
 - `argmax` mengambil indeks probabilitas terbesar sebagai label prediksi.
 - Data dan model harus berada di device yang sama.

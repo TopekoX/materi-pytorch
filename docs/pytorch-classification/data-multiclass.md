@@ -14,6 +14,36 @@ Kita ulangi alur kerja yang sama, kali ini untuk masalah **multiclass**.
 Perbedaan besar pada arsitektur: output memakai **softmax** (bukan sigmoid) dan loss-nya **cross entropy** (bukan binary
 cross entropy). Selebihnya hampir sama.
 
+## Mengapa perlu multiclass?
+
+Klasifikasi biner hanya menjawab "ini A atau bukan A". Banyak masalah nyata punya lebih dari dua pilihan:
+
+- Apakah foto ini pizza, steak, atau sushi?
+- Angka tulisan tangan ini 0 sampai 9?
+- Objek mana dari seribu kelas pada dataset ImageNet?
+
+Jika foto ayam ditambahkan ke model kucing-vs-anjing, masalahnya langsung menjadi multiclass karena pilihannya sudah
+lebih dari dua. Model biner tidak bisa menanganinya.
+
+Alur kerjanya tetap sama (data, model, loss, training loop, evaluasi). Yang berbeda hanya tiga bagian:
+
+| Bagian | Biner | Multiclass |
+| --- | --- | --- |
+| Output layer | 1 nilai (`out_features=1`) | Satu nilai per kelas (`out_features=jumlah kelas`) |
+| Aktivasi output | Sigmoid | **Softmax** |
+| Loss function | `BCEWithLogitsLoss` | **`CrossEntropyLoss`** |
+
+Sigmoid menghasilkan satu probabilitas untuk satu kelas. Softmax menghasilkan **satu probabilitas per kelas, dan
+jumlahnya 1**, lalu kelas dengan probabilitas tertinggi dipilih. Itu yang dibutuhkan ketika kelasnya banyak.
+
+Biner dipelajari lebih dulu karena ia kasus paling sederhana untuk membangun alur kerja. Setelah alurnya dipahami,
+multiclass cukup mengganti output layer, aktivasi output, dan loss. Prinsip yang sama dipakai nanti pada computer
+vision.
+
+!!! note "Multiclass bukan multi-label"
+    Multiclass punya banyak kelas tetapi **satu label per sampel** (satu foto hanya satu makanan). Pada multi-label,
+    satu sampel bisa punya **beberapa label** sekaligus. Bab ini membahas multiclass.
+
 ## Membuat data
 
 `make_blobs` dari Scikit-Learn membuat gugus (*blob*) titik:

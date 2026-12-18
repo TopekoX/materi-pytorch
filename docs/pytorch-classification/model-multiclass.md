@@ -2,6 +2,7 @@
 
 ## Learning objectives
 
+- Menjelaskan mengapa output layer berisi satu nilai per kelas dan mengapa model mengeluarkan logit.
 - Menentukan bentuk input, hidden layer, dan output untuk model multiclass.
 - Membuat class model yang menerima parameter (`input_features`, `output_features`, `hidden_units`).
 - Menyusun layer dengan `nn.Sequential` di dalam subclass `nn.Module`.
@@ -21,6 +22,35 @@ ini butuh non-linearitas, atau cukup garis lurus? Kita bangun modelnya dulu, lal
 | Optimizer | SGD atau Adam |
 
 Jumlah kelas diperiksa dengan `torch.unique(y_blob_train)`, yang menghasilkan empat nilai unik.
+
+## Mengapa bentuknya begini?
+
+Perbedaan utama dari model biner ada di **output layer**.
+
+- **Input = jumlah fitur.** Setiap titik punya dua koordinat (`x1`, `x2`), jadi `in_features=2`.
+- **Output = jumlah kelas.** Pada klasifikasi biner, satu nilai cukup: mendekati 1 berarti kelas A, mendekati 0 berarti
+  kelas B. Pada multiclass, model harus menilai **setiap kelas**. Dengan empat kelas, model mengeluarkan empat angka
+  (logit), satu angka per kelas. Kelas dengan angka tertinggi menjadi prediksi.
+- **Hidden unit adalah pilihan kita.** Angkanya hyperparameter, bukan ditentukan data. Dataset ini kecil (1000 titik,
+  4 kelas), jadi 8 unit cukup.
+
+Bentuk tensor yang mengalir di dalam model, untuk `N` sampel:
+
+```text
+input         [N, 2]
+layer 1       [N, 8]   (Linear 2 → 8)
+layer 2       [N, 8]   (Linear 8 → 8)
+layer 3       [N, 4]   (Linear 8 → 4)  → empat logit per sampel
+```
+
+![Diagram BlobModel: input dua fitur, dua hidden layer masing-masing delapan unit, empat logit keluaran z0 sampai z3; softmax dan argmax dilakukan di luar model](../assets/images/model-multiclass.svg)
+
+Perhatikan bahwa model **tidak memiliki softmax di dalamnya**. Ia berhenti pada logit. Softmax dipakai terpisah saat
+kita butuh probabilitas (dibahas di sub-bab logit ke softmax), dan `nn.CrossEntropyLoss` sudah memuat softmax di dalamnya
+sehingga memang meminta logit.
+
+Dibandingkan model biner sebelumnya, hanya dua hal yang berubah: `out_features` dari 1 menjadi jumlah kelas, dan jumlah
+fitur input yang mengikuti data. Struktur layer dan cara menulis `forward` tetap sama.
 
 ## Device agnostic
 
@@ -168,6 +198,7 @@ model_4
 
 ## Ringkasan
 
+- Output layer berisi satu logit per kelas, dan model berhenti di logit karena softmax ditangani terpisah atau oleh `CrossEntropyLoss`.
 - Input = jumlah fitur (2); output = jumlah kelas (4); hidden unit adalah hyperparameter.
 - Class model bisa menerima parameter agar fleksibel.
 - `nn.Sequential` di dalam `nn.Module` menyederhanakan `forward`.
