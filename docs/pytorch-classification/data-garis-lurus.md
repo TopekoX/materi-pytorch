@@ -19,6 +19,34 @@ bertahap sampai masalah besarnya terpecahkan.
 Prinsip yang sama berlaku untuk dataset besar. Mulailah dari sebagian kecilnya. Untuk model besar, mulailah dari model
 kecil.
 
+## Mengapa datanya berbentuk regresi?
+
+Data garis lurus ini sengaja dibuat sebagai masalah **regresi**, bukan klasifikasi. Ada dua alasan.
+
+**1. Memisahkan penyebab kegagalan.** `model_1` gagal pada data lingkaran (akurasi sekitar 50%). Ada dua kemungkinan
+penyebabnya:
+
+- kodenya yang salah (training loop, loss function, optimizer, atau bentuk tensor), atau
+- modelnya memang tidak cocok untuk data melingkar.
+
+Jika model dengan arsitektur yang sama bisa belajar pada masalah yang sangat mudah, berarti kodenya benar. Dengan begitu
+sumber masalahnya menyempit ke kemampuan model terhadap data lingkaran.
+
+**2. Garis lurus memang masalah regresi.** Rumus `y = 0.7 * X + 0.3` menghasilkan **angka kontinu**, bukan pilihan kelas 0
+atau 1. Konsekuensinya, beberapa bagian kode ikut berubah:
+
+| Bagian | Klasifikasi (lingkaran) | Regresi (garis lurus) |
+| --- | --- | --- |
+| Loss function | `nn.BCEWithLogitsLoss` | `nn.L1Loss` |
+| Sigmoid dan pembulatan ke label | dipakai | tidak dipakai |
+| `in_features` layer pertama | 2 (dua fitur) | 1 (satu fitur) |
+
+Kita sudah tahu dari bab sebelumnya bahwa model linear bisa mempelajari garis ini. Jadi jika `model_2` berhasil di sini,
+itu bukti bahwa kode dan alur training sehat, dan `model_1` gagal pada lingkaran karena **semua layernya linear**,
+sedangkan datanya non-linear. Penyebabnya bukan kurangnya parameter.
+
+Alurnya: kecilkan masalah, uji pada kasus yang pasti bisa, lalu naikkan kerumitan lagi.
+
 ## Membuat data
 
 Datanya sama seperti bab sebelumnya, tetapi diberi nama `X_regression` dan `y_regression` karena ini regresi
@@ -135,5 +163,6 @@ plt.show()
 ## Ringkasan
 
 - Cara memecahkan masalah besar: uji masalah yang lebih kecil dan sudah diketahui berhasil.
+- Data dibuat sebagai regresi agar bisa memastikan kode sehat: jika model bisa belajar garis lurus, kegagalan pada lingkaran berasal dari kelinearan model.
 - Dataset garis lurus (100 sampel, 80 latih dan 20 uji) dibuat ulang untuk menguji kemampuan belajar model.
 - `helper_functions.py` menyimpan fungsi yang bisa dipakai ulang, seperti `plot_predictions`.

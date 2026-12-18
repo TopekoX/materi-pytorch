@@ -16,6 +16,11 @@ ditemui pada model yang lebih kompleks.
 2. Layer dari 2 menjadi **3**.
 3. Epoch dari 100 menjadi **1000** (dilakukan saat training).
 
+![Perbandingan model_0 (2 layer, 5 hidden unit, 21 parameter) dengan model_1 (3 layer, dua hidden layer masing-masing 10 unit, 151 parameter); bagian yang berubah diberi warna oranye](../assets/images/model-v0-v1.svg)
+
+Jumlah parameter model_0: layer_1 punya 2×5+5 = 15, layer_2 punya 5×1+1 = 6, total 21. Pada model_1: 2×10+10 = 30,
+10×10+10 = 110, dan 10×1+1 = 11, total 151. Angka yang bisa disesuaikan optimizer naik sekitar tujuh kali lipat.
+
 !!! warning "Satu perubahan per eksperimen"
     Mengubah tiga hal sekaligus punya kelemahan: kalau hasilnya membaik atau memburuk, kita tidak tahu mana
     penyebabnya. Seorang ilmuwan biasanya mengubah satu variabel dalam satu waktu dan mencatat hasilnya. Itu
