@@ -2985,6 +2985,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mengapa-perlu-multiclass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa perlu multiclass?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#membuat-data" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11319,6 +11330,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mengapa-perlu-multiclass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa perlu multiclass?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#membuat-data" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -11430,6 +11452,52 @@
 </ul>
 <p>Perbedaan besar pada arsitektur: output memakai <strong>softmax</strong> (bukan sigmoid) dan loss-nya <strong>cross entropy</strong> (bukan binary
 cross entropy). Selebihnya hampir sama.</p>
+<h2 id="mengapa-perlu-multiclass">Mengapa perlu multiclass?<a class="headerlink" href="#mengapa-perlu-multiclass" title="Permanent link">&para;</a></h2>
+<p>Klasifikasi biner hanya menjawab "ini A atau bukan A". Banyak masalah nyata punya lebih dari dua pilihan:</p>
+<ul>
+<li>Apakah foto ini pizza, steak, atau sushi?</li>
+<li>Angka tulisan tangan ini 0 sampai 9?</li>
+<li>Objek mana dari seribu kelas pada dataset ImageNet?</li>
+</ul>
+<p>Jika foto ayam ditambahkan ke model kucing-vs-anjing, masalahnya langsung menjadi multiclass karena pilihannya sudah
+lebih dari dua. Model biner tidak bisa menanganinya.</p>
+<p>Alur kerjanya tetap sama (data, model, loss, training loop, evaluasi). Yang berbeda hanya tiga bagian:</p>
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Biner</th>
+<th>Multiclass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output layer</td>
+<td>1 nilai (<code>out_features=1</code>)</td>
+<td>Satu nilai per kelas (<code>out_features=jumlah kelas</code>)</td>
+</tr>
+<tr>
+<td>Aktivasi output</td>
+<td>Sigmoid</td>
+<td><strong>Softmax</strong></td>
+</tr>
+<tr>
+<td>Loss function</td>
+<td><code>BCEWithLogitsLoss</code></td>
+<td><strong><code>CrossEntropyLoss</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p>Sigmoid menghasilkan satu probabilitas untuk satu kelas. Softmax menghasilkan <strong>satu probabilitas per kelas, dan
+jumlahnya 1</strong>, lalu kelas dengan probabilitas tertinggi dipilih. Itu yang dibutuhkan ketika kelasnya banyak.</p>
+<p>Biner dipelajari lebih dulu karena ia kasus paling sederhana untuk membangun alur kerja. Setelah alurnya dipahami,
+multiclass cukup mengganti output layer, aktivasi output, dan loss. Prinsip yang sama dipakai nanti pada computer
+vision.</p>
+<div class="admonition note">
+<p class="admonition-title">Multiclass bukan multi-label</p>
+<p>Multiclass punya banyak kelas tetapi <strong>satu label per sampel</strong> (satu foto hanya satu makanan). Pada multi-label,
+satu sampel bisa punya <strong>beberapa label</strong> sekaligus. Bab ini membahas multiclass.</p>
+</div>
 <h2 id="membuat-data">Membuat data<a class="headerlink" href="#membuat-data" title="Permanent link">&para;</a></h2>
 <p><code>make_blobs</code> dari Scikit-Learn membuat gugus (<em>blob</em>) titik:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
