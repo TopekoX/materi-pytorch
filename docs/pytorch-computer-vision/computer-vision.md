@@ -35,12 +35,32 @@ Cakupannya luas. Beberapa contoh konkret:
 | **Deteksi objek** | Di mana letak mobil tertentu pada rekaman kamera? | Pertanyaannya: *di mana* benda yang dicari berada dalam gambar |
 | **Segmentasi** | Bagian mana dari foto yang langit, kulit, rambut, atau latar belakang? | Gambar dibagi menjadi beberapa bagian lalu tiap bagian diolah dengan cara berbeda. Itu dipakai dalam *computational photography* di ponsel untuk memperbaiki langit, warna kulit, atau menghapus latar |
 
+### Klasifikasi biner
+
+![Foto pizza dan steak masuk ke model, lalu model memilih steak atau pizza](../assets/images/cv-klasifikasi-biner.svg)
+
+### Klasifikasi multiclass
+
+![Foto sushi masuk ke model, lalu model memilih sushi dari kelas sushi, steak, dan pizza](../assets/images/cv-klasifikasi-multiclass.svg)
+
+### Deteksi objek
+
+![Gambar jalan dengan kotak penanda di sekitar mobil yang dicari](../assets/images/cv-deteksi-objek.svg)
+
+### Segmentasi
+
+![Foto orang dibagi menjadi bagian langit, rambut, kulit, dan pakaian](../assets/images/cv-segmentasi.svg)
+
+### Mobil swakemudi
+
 Contoh lain adalah mobil swakemudi. Mobil Tesla memakai delapan kamera untuk perangkat lunak *full self-driving*. Gambar
 dari kamera-kamera itu dilewatkan ke jaringan saraf dan diubah menjadi representasi lingkungan di sekitar mobil dalam
 bentuk **vektor**, yaitu deretan angka panjang. Alasannya, komputer memahami angka jauh lebih baik daripada gambar.
 Hasil persepsi itu lalu dipakai untuk merencanakan ke mana mobil harus bergerak (misalnya berhenti di rambu stop).
 Tesla menggunakan PyTorch untuk melatih model-modelnya, dengan kode yang mirip dengan yang kita tulis, tentu disesuaikan
 dengan masalah mereka. Banyak perusahaan juga membagikan riset machine learning mereka di situs masing-masing.
+
+![Delapan kamera mobil, jaringan saraf, vektor, lalu perencanaan gerak](../assets/images/cv-swakemudi.svg)
 
 Untuk melihat ragam kegunaan computer vision, cari "apa saja aplikasi computer vision" di internet.
 

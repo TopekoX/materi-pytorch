@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="440" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Segmentasi: bagian mana yang langit, rambut, atau kulit?</text>
+<rect x="60" y="70" width="300" height="290" rx="12" fill="#bae6fd" stroke="#475569" stroke-width="2"/><path d="M115,358 C120,270 165,255 210,255 C255,255 300,270 305,358 z" fill="#475569" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="190" y="225" width="40" height="45" rx="8" fill="#fcd3a8" stroke="none" stroke-width="2"/><circle cx="210" cy="180" r="62" fill="#fcd3a8" stroke="none" stroke-width="2"/><path d="M144,205 C125,85 295,85 276,205 C265,160 255,150 245,143 C220,165 180,165 160,160 C155,175 150,185 144,205 z" fill="#78350f" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="188" cy="185" r="5" fill="#1e293b" stroke="none" stroke-width="2"/><circle cx="232" cy="185" r="5" fill="#1e293b" stroke="none" stroke-width="2"/><path d="M192,210 Q210,224 228,210" fill="none" stroke="#9a3412" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="210" y="388" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Foto asli</text>
+<line x1="375" y1="215" x2="425" y2="215" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="440" y="70" width="300" height="290" rx="12" fill="#3b82f6" stroke="#475569" stroke-width="2"/><path d="M495,358 C500,270 545,255 590,255 C635,255 680,270 685,358 z" fill="#22c55e" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="570" y="225" width="40" height="45" rx="8" fill="#f97316" stroke="none" stroke-width="2"/><circle cx="590" cy="180" r="62" fill="#f97316" stroke="none" stroke-width="2"/><path d="M524,205 C505,85 675,85 656,205 C645,160 635,150 625,143 C600,165 560,165 540,160 C535,175 530,185 524,205 z" fill="#a855f7" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="590" y="388" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Hasil segmentasi</text>
+<rect x="758" y="130" width="20" height="20" rx="4" fill="#3b82f6" stroke="none" stroke-width="2"/>
+<text x="786" y="145" text-anchor="start" font-size="14" font-weight="400" fill="#0f172a">langit (latar)</text>
+<rect x="758" y="175" width="20" height="20" rx="4" fill="#a855f7" stroke="none" stroke-width="2"/>
+<text x="786" y="190" text-anchor="start" font-size="14" font-weight="400" fill="#0f172a">rambut</text>
+<rect x="758" y="220" width="20" height="20" rx="4" fill="#f97316" stroke="none" stroke-width="2"/>
+<text x="786" y="235" text-anchor="start" font-size="14" font-weight="400" fill="#0f172a">kulit</text>
+<rect x="758" y="265" width="20" height="20" rx="4" fill="#22c55e" stroke="none" stroke-width="2"/>
+<text x="786" y="280" text-anchor="start" font-size="14" font-weight="400" fill="#0f172a">pakaian</text>
+<text x="450" y="420" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">Tiap bagian gambar diberi label sehingga bisa diolah dengan cara berbeda</text>
+</svg>
