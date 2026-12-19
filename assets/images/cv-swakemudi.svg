@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 405" width="900" height="405" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="405" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Persepsi pada mobil swakemudi</text>
+<rect x="30" y="75" width="190" height="250" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="90" y="125" width="70" height="150" rx="28" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<rect x="100" y="165" width="50" height="35" rx="8" fill="#bae6fd" stroke="none" stroke-width="2"/>
+<rect x="100" y="228" width="50" height="24" rx="8" fill="#bae6fd" stroke="none" stroke-width="2"/>
+<rect x="99" y="103" width="18" height="14" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/><circle cx="108" cy="110" r="4" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="133" y="103" width="18" height="14" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/><circle cx="142" cy="110" r="4" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="59" y="153" width="18" height="14" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/><circle cx="68" cy="160" r="4" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="173" y="153" width="18" height="14" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/><circle cx="182" cy="160" r="4" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="59" y="223" width="18" height="14" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/><circle cx="68" cy="230" r="4" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="173" y="223" width="18" height="14" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/><circle cx="182" cy="230" r="4" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="99" y="283" width="18" height="14" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/><circle cx="108" cy="290" r="4" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="133" y="283" width="18" height="14" rx="3" fill="#2563eb" stroke="none" stroke-width="2"/><circle cx="142" cy="290" r="4" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="125" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">8 kamera</text>
+<line x1="228" y1="200" x2="262" y2="200" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="272" y="155" width="150" height="90" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+<text x="347" y="197" text-anchor="middle" font-size="18" font-weight="700" fill="#581c87">Jaringan</text>
+<text x="347" y="221" text-anchor="middle" font-size="18" font-weight="700" fill="#581c87">saraf</text>
+<line x1="430" y1="200" x2="464" y2="200" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="474" y="100" width="140" height="200" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+<text x="544" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#713f12" font-family="Consolas, monospace">0.21</text>
+<text x="544" y="174" text-anchor="middle" font-size="18" font-weight="700" fill="#713f12" font-family="Consolas, monospace">0.87</text>
+<text x="544" y="208" text-anchor="middle" font-size="18" font-weight="700" fill="#713f12" font-family="Consolas, monospace">0.05</text>
+<text x="544" y="242" text-anchor="middle" font-size="18" font-weight="700" fill="#713f12" font-family="Consolas, monospace">0.64</text>
+<text x="544" y="276" text-anchor="middle" font-size="18" font-weight="700" fill="#713f12" font-family="Consolas, monospace">...</text>
+<text x="544" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Vektor</text>
+<text x="544" y="346" text-anchor="middle" font-size="12" font-weight="400" fill="#334155">(contoh angka)</text>
+<line x1="622" y1="200" x2="656" y2="200" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="666" y="100" width="204" height="200" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<path d="M741,125 L765,125 L782,142 L782,166 L765,183 L741,183 L724,166 L724,142 z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="753" y="161" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">STOP</text>
+<rect x="751" y="183" width="5" height="40" rx="2" fill="#64748b" stroke="none" stroke-width="2"/>
+<text x="768" y="260" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">berhenti di</text>
+<text x="768" y="282" text-anchor="middle" font-size="15" font-weight="400" fill="#334155">rambu stop</text>
+<text x="768" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Perencanaan gerak</text>
+<text x="450" y="385" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">Gambar kamera diubah menjadi angka, lalu dipakai untuk merencanakan gerak mobil</text>
+</svg>
